@@ -17,6 +17,216 @@
     "source_path": "reduce_links.lua",
     "source_revision": "8be74ad4b68399a17013dd729b0120a462d95629"
   },
+  "magenesis-unity/Assets/Scenes.meta": {
+    "original_sha256": "2be93366739f080594f9023b041c4d7fc143518ae69b49206ee09d26594c1ac1",
+    "released_sha256": "2be93366739f080594f9023b041c4d7fc143518ae69b49206ee09d26594c1ac1",
+    "source_path": "Assets/Scenes.meta",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scenes/VerticalSlice.unity": {
+    "original_sha256": "d40cb8d63fc9977889151a6116199938399534a8e8eb885ace4e3bc90ed7e960",
+    "released_sha256": "d40cb8d63fc9977889151a6116199938399534a8e8eb885ace4e3bc90ed7e960",
+    "source_path": "Assets/Scenes/VerticalSlice.unity",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scenes/VerticalSlice.unity.meta": {
+    "original_sha256": "4187c510dde96793a4203fd031d6eb33e6447696aa3c3a67f3ebdf315dadc09b",
+    "released_sha256": "4187c510dde96793a4203fd031d6eb33e6447696aa3c3a67f3ebdf315dadc09b",
+    "source_path": "Assets/Scenes/VerticalSlice.unity.meta",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts.meta": {
+    "original_sha256": "93ce51fd14bc9701db25d2b0bac77aad9e3c5038929ed8fbc5eed83d72a599ff",
+    "released_sha256": "93ce51fd14bc9701db25d2b0bac77aad9e3c5038929ed8fbc5eed83d72a599ff",
+    "source_path": "Assets/Scripts.meta",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/Core.meta": {
+    "original_sha256": "48bd162a35f224f8932a381965a005a123f255c631633bb317d505f92e79bc10",
+    "released_sha256": "48bd162a35f224f8932a381965a005a123f255c631633bb317d505f92e79bc10",
+    "source_path": "Assets/Scripts/Core.meta",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/Core/CombatEngine.cs": {
+    "original_sha256": "59c66b12ee9813035892f43aec39f6855ea5dde36f5941c049ccb66cabf5e1d7",
+    "released_sha256": "59c66b12ee9813035892f43aec39f6855ea5dde36f5941c049ccb66cabf5e1d7",
+    "source_path": "Assets/Scripts/Core/CombatEngine.cs",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/Core/CombatEngine.cs.meta": {
+    "original_sha256": "0778007a7f7e257d45118b4b7461353f83dcab1501ae48be8550cae9fc70b7fa",
+    "released_sha256": "0778007a7f7e257d45118b4b7461353f83dcab1501ae48be8550cae9fc70b7fa",
+    "source_path": "Assets/Scripts/Core/CombatEngine.cs.meta",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/Core/ExpeditionSession.cs": {
+    "original_sha256": "7344cfe5618ba019df4eaa769565380eeff547f7aa442823334e64b4b046c381",
+    "released_sha256": "7344cfe5618ba019df4eaa769565380eeff547f7aa442823334e64b4b046c381",
+    "source_path": "Assets/Scripts/Core/ExpeditionSession.cs",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/Core/ExpeditionSession.cs.meta": {
+    "original_sha256": "13a929d309f4ad1b4bdbc0204c1530e7e66a0c3d4d6689e9c71e0912dc475622",
+    "released_sha256": "13a929d309f4ad1b4bdbc0204c1530e7e66a0c3d4d6689e9c71e0912dc475622",
+    "source_path": "Assets/Scripts/Core/ExpeditionSession.cs.meta",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/Core/Rules.cs": {
+    "original_sha256": "9eba20f5d5c1252b79d525c0d4a0a3591370bf0a664496b545d3dea0ec8430fa",
+    "released_sha256": "9eba20f5d5c1252b79d525c0d4a0a3591370bf0a664496b545d3dea0ec8430fa",
+    "source_path": "Assets/Scripts/Core/Rules.cs",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/Core/Rules.cs.meta": {
+    "original_sha256": "2e167318f467f6f5a77c1fc6d6ad29a4bbc7317ce966cdbea15c2a87be3cbfce",
+    "released_sha256": "2e167318f467f6f5a77c1fc6d6ad29a4bbc7317ce966cdbea15c2a87be3cbfce",
+    "source_path": "Assets/Scripts/Core/Rules.cs.meta",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/Core/RunMap.cs": {
+    "original_sha256": "94ecbf13d769cbfe730374b62e01d8b19f53fc207c31833f7ba51526e77a8a1a",
+    "released_sha256": "94ecbf13d769cbfe730374b62e01d8b19f53fc207c31833f7ba51526e77a8a1a",
+    "source_path": "Assets/Scripts/Core/RunMap.cs",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/Core/RunMap.cs.meta": {
+    "original_sha256": "ff16535304010f60d82635e1e9292bfaa5e95930840acbbc2d49de890a6dc1f9",
+    "released_sha256": "ff16535304010f60d82635e1e9292bfaa5e95930840acbbc2d49de890a6dc1f9",
+    "source_path": "Assets/Scripts/Core/RunMap.cs.meta",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/Core/Types.cs": {
+    "original_sha256": "ab77a61acb8383d7290ecac07aba5e28d7b4367de126a577082e464f63692049",
+    "released_sha256": "ab77a61acb8383d7290ecac07aba5e28d7b4367de126a577082e464f63692049",
+    "source_path": "Assets/Scripts/Core/Types.cs",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/Core/Types.cs.meta": {
+    "original_sha256": "73ece40ea10420a1ebfca26294cb878a723ff41ba68ec6befd0dc3c6f80f4b84",
+    "released_sha256": "73ece40ea10420a1ebfca26294cb878a723ff41ba68ec6befd0dc3c6f80f4b84",
+    "source_path": "Assets/Scripts/Core/Types.cs.meta",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/Editor.meta": {
+    "original_sha256": "dbbfdf3b7fc43f4c34981af91fc81fe0280361503be7c3c36e295f97ffff29bc",
+    "released_sha256": "dbbfdf3b7fc43f4c34981af91fc81fe0280361503be7c3c36e295f97ffff29bc",
+    "source_path": "Assets/Scripts/Editor.meta",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/Editor/VerticalSliceBuild.cs": {
+    "original_sha256": "22c449f48165ca00545cf6ce091424af364d3374b1f4fc8ca48c791103c3e4a4",
+    "released_sha256": "22c449f48165ca00545cf6ce091424af364d3374b1f4fc8ca48c791103c3e4a4",
+    "source_path": "Assets/Scripts/Editor/VerticalSliceBuild.cs",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/Editor/VerticalSliceBuild.cs.meta": {
+    "original_sha256": "708109c182050848f503a122a3ded79a943ae193304316c73c147d5a0dbefcd6",
+    "released_sha256": "708109c182050848f503a122a3ded79a943ae193304316c73c147d5a0dbefcd6",
+    "source_path": "Assets/Scripts/Editor/VerticalSliceBuild.cs.meta",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/UI.meta": {
+    "original_sha256": "23321004852e0435cae8769a99bdaf92dede81b27eacaa23f4b34e4bdfbd06fa",
+    "released_sha256": "23321004852e0435cae8769a99bdaf92dede81b27eacaa23f4b34e4bdfbd06fa",
+    "source_path": "Assets/Scripts/UI.meta",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/UI/ArenaFx.cs": {
+    "original_sha256": "ceccaca29dfbbed1a2bb70d4b43ef703b55451d393277cee456a842d728383f5",
+    "released_sha256": "ceccaca29dfbbed1a2bb70d4b43ef703b55451d393277cee456a842d728383f5",
+    "source_path": "Assets/Scripts/UI/ArenaFx.cs",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/UI/ArenaFx.cs.meta": {
+    "original_sha256": "4a22ee70e064bb942950a5ae8ab441d1eb55c484eb3c40206d90d277b46250cc",
+    "released_sha256": "4a22ee70e064bb942950a5ae8ab441d1eb55c484eb3c40206d90d277b46250cc",
+    "source_path": "Assets/Scripts/UI/ArenaFx.cs.meta",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/UI/ExpeditionScreens.cs": {
+    "original_sha256": "98bc7feb18edc574d65e0d3e9367734b2a3892b6340972b5cddbe29d25934f7f",
+    "released_sha256": "98bc7feb18edc574d65e0d3e9367734b2a3892b6340972b5cddbe29d25934f7f",
+    "source_path": "Assets/Scripts/UI/ExpeditionScreens.cs",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/UI/ExpeditionScreens.cs.meta": {
+    "original_sha256": "58be3b4d6fd5ecfc18a039ff729dd5a1e957bf7edb4e377fc5bce751877c5e4d",
+    "released_sha256": "58be3b4d6fd5ecfc18a039ff729dd5a1e957bf7edb4e377fc5bce751877c5e4d",
+    "source_path": "Assets/Scripts/UI/ExpeditionScreens.cs.meta",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/UI/ProceduralArt.cs": {
+    "original_sha256": "0520b3db55baa441d11315346ba54f7b6817ee8c58737ba51c12bb676be1d996",
+    "released_sha256": "0520b3db55baa441d11315346ba54f7b6817ee8c58737ba51c12bb676be1d996",
+    "source_path": "Assets/Scripts/UI/ProceduralArt.cs",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/UI/ProceduralArt.cs.meta": {
+    "original_sha256": "5f5926cd2db298da303d7a32f3fe49116bf82afeeb81092760c30cb5325f5fb1",
+    "released_sha256": "5f5926cd2db298da303d7a32f3fe49116bf82afeeb81092760c30cb5325f5fb1",
+    "source_path": "Assets/Scripts/UI/ProceduralArt.cs.meta",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/UI/ProceduralSfx.cs": {
+    "original_sha256": "0df478b635bfe8aac9e19693a395c1d1303fb42290e0859b5f1e0122e34d6dbf",
+    "released_sha256": "0df478b635bfe8aac9e19693a395c1d1303fb42290e0859b5f1e0122e34d6dbf",
+    "source_path": "Assets/Scripts/UI/ProceduralSfx.cs",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/UI/ProceduralSfx.cs.meta": {
+    "original_sha256": "507c45ee3b8107619686476d07251f6e2c4e88124de023d31e5cfff11da90c75",
+    "released_sha256": "507c45ee3b8107619686476d07251f6e2c4e88124de023d31e5cfff11da90c75",
+    "source_path": "Assets/Scripts/UI/ProceduralSfx.cs.meta",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/UI/TabletopDrag.cs": {
+    "original_sha256": "d21c3b5d197ab7eab33f372c8affd2037790e16ed56ec8480699590cfce45834",
+    "released_sha256": "d21c3b5d197ab7eab33f372c8affd2037790e16ed56ec8480699590cfce45834",
+    "source_path": "Assets/Scripts/UI/TabletopDrag.cs",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/UI/TabletopDrag.cs.meta": {
+    "original_sha256": "2659e6561543ebe6ca354ba8fb38f51e3f9d80b33f8ebc82f1e5eb6648af397a",
+    "released_sha256": "2659e6561543ebe6ca354ba8fb38f51e3f9d80b33f8ebc82f1e5eb6648af397a",
+    "source_path": "Assets/Scripts/UI/TabletopDrag.cs.meta",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/UI/UiFactory.cs": {
+    "original_sha256": "2d52180c241bece4d248b0b2e0bff15f8632ae73f433898573e3b02bc8968c99",
+    "released_sha256": "2d52180c241bece4d248b0b2e0bff15f8632ae73f433898573e3b02bc8968c99",
+    "source_path": "Assets/Scripts/UI/UiFactory.cs",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/UI/UiFactory.cs.meta": {
+    "original_sha256": "ec60650c69a5b5541306318d431ad3b6726799410aef623b6f0d3f946fc538a2",
+    "released_sha256": "ec60650c69a5b5541306318d431ad3b6726799410aef623b6f0d3f946fc538a2",
+    "source_path": "Assets/Scripts/UI/UiFactory.cs.meta",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/UI/VerticalSliceApp.cs": {
+    "original_sha256": "6d47fcc26f35457c7c58f734492a20431677f5424cdc0d62a9bb4f223cdcc381",
+    "released_sha256": "6d47fcc26f35457c7c58f734492a20431677f5424cdc0d62a9bb4f223cdcc381",
+    "source_path": "Assets/Scripts/UI/VerticalSliceApp.cs",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Assets/Scripts/UI/VerticalSliceApp.cs.meta": {
+    "original_sha256": "1967952c3ccec403a71f29f302134d76ea61fe059e579ce67dc76c6fc3f274c6",
+    "released_sha256": "1967952c3ccec403a71f29f302134d76ea61fe059e579ce67dc76c6fc3f274c6",
+    "source_path": "Assets/Scripts/UI/VerticalSliceApp.cs.meta",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/Packages/manifest.json": {
+    "original_sha256": "f43b7b14d043c4de6cac88a246efa50590ad4f6c905e5206c75e0e44ae27d267",
+    "released_sha256": "f43b7b14d043c4de6cac88a246efa50590ad4f6c905e5206c75e0e44ae27d267",
+    "source_path": "Packages/manifest.json",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "magenesis-unity/ProjectSettings/ProjectVersion.txt": {
+    "original_sha256": "de23d239977e192dcc5e623838625a758578b2fa464750df2f1bca3e47073e1e",
+    "released_sha256": "de23d239977e192dcc5e623838625a758578b2fa464750df2f1bca3e47073e1e",
+    "source_path": "ProjectSettings/ProjectVersion.txt",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
   "procedural-art/fluid_atlas.py": {
     "original_sha256": "d0809f6a1a7b76ac39c9af39f792984b4b0c58ddc044e32c25997ff47a4c7313",
     "released_sha256": "0d53f93b5d4a4f5126b9d9d85b07cf626e562378da0c02e33bb2cd0b78886126",
