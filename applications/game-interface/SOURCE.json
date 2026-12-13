@@ -1,0 +1,38 @@
+{
+  "unity/Editor/WorldSurfaceTextureImport.cs": {
+    "original_sha256": "858059cbe64d08bc12dc14772e114ff7b5fc76368cc7d3f7606a9d066fd498e5",
+    "released_sha256": "858059cbe64d08bc12dc14772e114ff7b5fc76368cc7d3f7606a9d066fd498e5",
+    "revision": "7aee29bdf2057feb93e157bcc51a4ae4b6efce77",
+    "source_path": "Assets/Editor/WorldSurfaceTextureImport.cs"
+  },
+  "unity/Runtime/ControlBinding.cs": {
+    "original_sha256": "f4e8cbcccdf5d7bb3b0eb01efdba5188ae52a7b59102e659808ae1a39b3a6eb3",
+    "released_sha256": "dafcac3c27d8e7de8b4c283f08012fd66cf306ced185938639d1a5de77b024e7",
+    "revision": "7aee29bdf2057feb93e157bcc51a4ae4b6efce77",
+    "source_path": "Assets/Game/ControllerProfiles.cs"
+  },
+  "unity/Runtime/DirectionalFocus.cs": {
+    "original_sha256": "ef070d622cd0af43358a9517732a4ea587cbf01c780a21f0231febdf3733cb47",
+    "released_sha256": "2e4002d5bd20bb1a063a3767d4091282160bfd20ba406c144ee44f9b3222451d",
+    "revision": "7aee29bdf2057feb93e157bcc51a4ae4b6efce77",
+    "source_path": "Assets/Game/GamepadMenu.cs"
+  },
+  "unity/Runtime/ProgressJournal.cs": {
+    "original_sha256": "4c135118a1454070df02a8fd3cb5f6fb4e84f268ab51344db6c9e62568c38338",
+    "released_sha256": "59053f71d889e1d82a1f95d1a47d5134e6d339a3c6cac4d70e14b77625f89b87",
+    "revision": "7aee29bdf2057feb93e157bcc51a4ae4b6efce77",
+    "source_path": "Assets/Game/OperationJournal.cs"
+  },
+  "unreal/OpenGameProfile/Source/OpenGameProfile/Private/OpenGameSave.cpp": {
+    "original_sha256": "c04791e73d6281b966fa4c08c9aaa01a5e04ec41ec95a3e31e3768c2d8031d24",
+    "released_sha256": "061a486d58d94e0bbfe59f40f00337d063059c0d26d39ec76a02624fc7448521",
+    "revision": "f933e4c1ff8b8bbdb9f127e8616141ba57e85d07",
+    "source_path": "Source/Slingers/Private/Core/SlingersSaveGame.cpp"
+  },
+  "unreal/OpenGameProfile/Source/OpenGameProfile/Public/OpenGameSave.h": {
+    "original_sha256": "791b9f7759507517ff978a61181dbdd478d893cca928927799f03b39973f849a",
+    "released_sha256": "88c66df3a1bd9220b4885243644d5508060a7c35412d5abe5688305f828f2575",
+    "revision": "f933e4c1ff8b8bbdb9f127e8616141ba57e85d07",
+    "source_path": "Source/Slingers/Public/Core/SlingersSaveGame.h"
+  }
+}

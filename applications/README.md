@@ -2,6 +2,8 @@
 
 These standalone exports include the SPARE web application, two procedural game-art generators and the edition builder used to create EPUB proofs. The source is distributed under Apache License 2.0. Dependencies retain their original licenses. The source inventory in `SOURCE.json` includes the input revision and original and released hashes.
 
+The [game input, menus and saved progress](game-interface/README.md) package supplies Unity controller remapping and directional focus, progress recovery, an editor texture preset, and an Unreal save-profile plugin.
+
 ## SPARE web
 
 In `spare-web`, install Node 22.12 or later and run `npm ci`, `npm test` and `npm run build`. Use `npm run dev` to view the personalized-goal and sponsorship application with a blank installation. The default configuration connects to no account. The public shell, local rules and build run without a provider account.

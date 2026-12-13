@@ -1,0 +1,10 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1",
+  "FriendlyName": "Open Game Profile",
+  "Description": "Local save slot for view, audio and progress preferences.",
+  "Category": "Game",
+  "CanContainContent": false,
+  "Modules": [{"Name": "OpenGameProfile", "Type": "Runtime", "LoadingPhase": "Default"}]
+}
