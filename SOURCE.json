@@ -1,0 +1,188 @@
+{
+  "LICENSE": {
+    "original_sha256": "8950e73b9019865d6cf7ff3f772f27e427e3e8af4ab00970a9646ded0c7cd488",
+    "released_sha256": "8950e73b9019865d6cf7ff3f772f27e427e3e8af4ab00970a9646ded0c7cd488",
+    "source_path": "LICENSE",
+    "source_revision": "4d94db791e9d5af65be6d15e315a9524e88512b2"
+  },
+  "alchemy-game/src/CombatEngine.cs": {
+    "original_sha256": "59c66b12ee9813035892f43aec39f6855ea5dde36f5941c049ccb66cabf5e1d7",
+    "released_sha256": "59c66b12ee9813035892f43aec39f6855ea5dde36f5941c049ccb66cabf5e1d7",
+    "source_path": "Assets/Scripts/Core/CombatEngine.cs",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "alchemy-game/src/ExpeditionSession.cs": {
+    "original_sha256": "7344cfe5618ba019df4eaa769565380eeff547f7aa442823334e64b4b046c381",
+    "released_sha256": "7344cfe5618ba019df4eaa769565380eeff547f7aa442823334e64b4b046c381",
+    "source_path": "Assets/Scripts/Core/ExpeditionSession.cs",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "alchemy-game/src/Rules.cs": {
+    "original_sha256": "9eba20f5d5c1252b79d525c0d4a0a3591370bf0a664496b545d3dea0ec8430fa",
+    "released_sha256": "9eba20f5d5c1252b79d525c0d4a0a3591370bf0a664496b545d3dea0ec8430fa",
+    "source_path": "Assets/Scripts/Core/Rules.cs",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "alchemy-game/src/RunMap.cs": {
+    "original_sha256": "94ecbf13d769cbfe730374b62e01d8b19f53fc207c31833f7ba51526e77a8a1a",
+    "released_sha256": "94ecbf13d769cbfe730374b62e01d8b19f53fc207c31833f7ba51526e77a8a1a",
+    "source_path": "Assets/Scripts/Core/RunMap.cs",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "alchemy-game/src/Types.cs": {
+    "original_sha256": "ab77a61acb8383d7290ecac07aba5e28d7b4367de126a577082e464f63692049",
+    "released_sha256": "ab77a61acb8383d7290ecac07aba5e28d7b4367de126a577082e464f63692049",
+    "source_path": "Assets/Scripts/Core/Types.cs",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "alchemy-game/tests/Program.cs": {
+    "original_sha256": "d4df08f383db277f7d5fd12401e76b1f394cdd1f230a79e155d6d5a88af2d025",
+    "released_sha256": "d4df08f383db277f7d5fd12401e76b1f394cdd1f230a79e155d6d5a88af2d025",
+    "source_path": "Tests/MagenesisCore.Tests/Program.cs",
+    "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
+  },
+  "ladder/ladder2x6.json": {
+    "original_sha256": "d2e784adb5e0f179559b4712e9374ed032b67e858e18d32e9d92432ca4a88d99",
+    "released_sha256": "d2e784adb5e0f179559b4712e9374ed032b67e858e18d32e9d92432ca4a88d99",
+    "source_path": "research/r34_four_cube/round7/ladder2x6.json",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "ladder/ladder2x7.json": {
+    "original_sha256": "f4b281a038309e36514c5eddc3c63758bcb73bbc3317b45e0ec457fe86c4281c",
+    "released_sha256": "f4b281a038309e36514c5eddc3c63758bcb73bbc3317b45e0ec457fe86c4281c",
+    "source_path": "research/r34_four_cube/round7/dyadic/ladder2x7.json",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "ladder/ladder2x8.json": {
+    "original_sha256": "547ea220b161d25b310da7692f723725963d1c314c20e915effd3d9263491c05",
+    "released_sha256": "547ea220b161d25b310da7692f723725963d1c314c20e915effd3d9263491c05",
+    "source_path": "research/r34_four_cube/round7/dyadic/ladder2x8.json",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "ladder/proof37.json.gz": {
+    "original_sha256": "5a4e1027c496b9398a559bde536732ed5e9ecf13d2cc993f5678c5a54a9fb0c1",
+    "released_sha256": "5a4e1027c496b9398a559bde536732ed5e9ecf13d2cc993f5678c5a54a9fb0c1",
+    "source_path": "research/r34_four_cube/round7/proof37.json.gz",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "ladder/proof44.json.gz": {
+    "original_sha256": "35aaab2547ad615e95925f19b252b2288676d3e7a51c7aa5dda18e62c92f2929",
+    "released_sha256": "35aaab2547ad615e95925f19b252b2288676d3e7a51c7aa5dda18e62c92f2929",
+    "source_path": "research/r34_four_cube/round7/dyadic/proof44.json.gz",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "ladder/proof51.json.gz": {
+    "original_sha256": "23aba1e330d4662fbf7faf6e69522994c2e5229feb879134397c04037be1c43f",
+    "released_sha256": "23aba1e330d4662fbf7faf6e69522994c2e5229feb879134397c04037be1c43f",
+    "source_path": "research/r34_four_cube/round7/dyadic/proof51.json.gz",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "ladder/read_proof.py": {
+    "original_sha256": "79b78643357e1e0328896be4885f7f5ad5d873e0e6165d8b69cdcbc2f960faa9",
+    "released_sha256": "79b78643357e1e0328896be4885f7f5ad5d873e0e6165d8b69cdcbc2f960faa9",
+    "source_path": "research/r34_four_cube/round7/read_proof.py",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "ladder/upper.py": {
+    "original_sha256": "a81f0f76020f6484d25c438e9fa5746e5732cb059f1252a85033a26a1344cb39",
+    "released_sha256": "a81f0f76020f6484d25c438e9fa5746e5732cb059f1252a85033a26a1344cb39",
+    "source_path": "research/r34_four_cube/round7/upper.py",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "ladder/verify.js": {
+    "original_sha256": "de3448b877c7318f3987637104efcc9b2588f0b13b7b7302e6bd1f38be2d4ad2",
+    "released_sha256": "de3448b877c7318f3987637104efcc9b2588f0b13b7b7302e6bd1f38be2d4ad2",
+    "source_path": "research/r34_four_cube/round7/verify.js",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "ladder/verify_upper.py": {
+    "original_sha256": "695ee4b97be1f8822a39f8731ebe01590699fdbbd3656272f481dbe2965748d7",
+    "released_sha256": "695ee4b97be1f8822a39f8731ebe01590699fdbbd3656272f481dbe2965748d7",
+    "source_path": "research/r34_four_cube/round7/dyadic/verify_upper.py",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "noise-endpoints/PROTOCOL.md": {
+    "original_sha256": "9b0003c1c80e671f9961876b6a5bc50e3e254ec8bbe37e7a19fba73b37303889",
+    "released_sha256": "7faeb445fbfcd1dea50611ea9f190f2bdf4e83c1e6beb7f1442d546c4b7e8bf5",
+    "source_path": "research/r36_schanuel/neon_noise_endpoints/PROTOCOL.md",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "noise-endpoints/commitment.json": {
+    "original_sha256": "9428569b63d23b7b63eaf9e14f282fe28f7afa024dd2a6508b94804b98789629",
+    "released_sha256": "cc774d6095a6ef3c81e35eb744cff2910e3aa0e9fb5d4e954922bae359e79607",
+    "source_path": "research/r36_schanuel/neon_noise_endpoints/commitment.json",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "noise-endpoints/common.py": {
+    "original_sha256": "75c2164fc121169f5a17a5d1f1c2db81403e79f241cf7dafa85afef01b6728cf",
+    "released_sha256": "75c2164fc121169f5a17a5d1f1c2db81403e79f241cf7dafa85afef01b6728cf",
+    "source_path": "research/r36_schanuel/neon_noise_endpoints/common.py",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "noise-endpoints/compute_endpoint_predictions.py": {
+    "original_sha256": "681eb3de4f1c1219e7e16c12b71276ab1ad1da1d6dbe935359f921e8cfff8430",
+    "released_sha256": "681eb3de4f1c1219e7e16c12b71276ab1ad1da1d6dbe935359f921e8cfff8430",
+    "source_path": "research/r36_schanuel/neon_noise_endpoints/compute_endpoint_predictions.py",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "noise-endpoints/endpoint_theory_checks.json": {
+    "original_sha256": "95419828af3e25a9268c60559a7ad1137c057c84a78c71860eabc39d53d719ae",
+    "released_sha256": "95419828af3e25a9268c60559a7ad1137c057c84a78c71860eabc39d53d719ae",
+    "source_path": "research/r36_schanuel/neon_noise_endpoints/endpoint_theory_checks.json",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "noise-endpoints/fit.py": {
+    "original_sha256": "3df56473f19c7573503d0104fd40ee76a7e951059f599c9d8580857e9bce3443",
+    "released_sha256": "3df56473f19c7573503d0104fd40ee76a7e951059f599c9d8580857e9bce3443",
+    "source_path": "research/r36_schanuel/neon_noise_endpoints/fit.py",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "noise-endpoints/generate.py": {
+    "original_sha256": "fe26e4d58f7a03364a328e4b4a68ef966fcab2ab508ed273c320bb2f8bed4d6b",
+    "released_sha256": "fe26e4d58f7a03364a328e4b4a68ef966fcab2ab508ed273c320bb2f8bed4d6b",
+    "source_path": "research/r36_schanuel/neon_noise_endpoints/generate.py",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "noise-endpoints/original_generator.py": {
+    "original_sha256": "0e0557a1d240811492ba807623a734fb3403880b9b1537a6b3577c9add9fca75",
+    "released_sha256": "0e0557a1d240811492ba807623a734fb3403880b9b1537a6b3577c9add9fca75",
+    "source_path": "research/r36_schanuel/neon_noise_endpoints/original_generator.py",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "noise-endpoints/predict.py": {
+    "original_sha256": "0d040d541660cb2802c7907d8d87ece64ac4ece267ea7a78e14993c791366e00",
+    "released_sha256": "0d040d541660cb2802c7907d8d87ece64ac4ece267ea7a78e14993c791366e00",
+    "source_path": "research/r36_schanuel/neon_noise_endpoints/predict.py",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "noise-endpoints/score.py": {
+    "original_sha256": "a37e1b21f21b39fd75d1d84edec8fd34dac760fa1a789726c15e083d80eab8ad",
+    "released_sha256": "a37e1b21f21b39fd75d1d84edec8fd34dac760fa1a789726c15e083d80eab8ad",
+    "source_path": "research/r36_schanuel/neon_noise_endpoints/score.py",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "noise-endpoints/test_dry_run.py": {
+    "original_sha256": "d15cde2e588f1e5181a9415598929781c9a0a341fc17ca2ac4e4e800ffd9becf",
+    "released_sha256": "d15cde2e588f1e5181a9415598929781c9a0a341fc17ca2ac4e4e800ffd9becf",
+    "source_path": "research/r36_schanuel/neon_noise_endpoints/test_dry_run.py",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  },
+  "reward-rules/src/rules.mjs": {
+    "original_sha256": "9a3364f7c82731e22c475b394f170efc356098eb0cf1248af214331b4151c23e",
+    "released_sha256": "9a3364f7c82731e22c475b394f170efc356098eb0cf1248af214331b4151c23e",
+    "source_path": "src/rules.mjs",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "reward-rules/tests/rules.test.mjs": {
+    "original_sha256": "76241b0a5cf104340bc673b79a819cde36ab0363d82c8f186e257b89781e2a2e",
+    "released_sha256": "76241b0a5cf104340bc673b79a819cde36ab0363d82c8f186e257b89781e2a2e",
+    "source_path": "tests/rules.test.mjs",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "semantic-relay/check_relay.py": {
+    "original_sha256": "71e84e60812c2fea56550ea5e96f74a8a6a66afb4a4308de5b98a6cf711724e7",
+    "released_sha256": "71e84e60812c2fea56550ea5e96f74a8a6a66afb4a4308de5b98a6cf711724e7",
+    "source_path": "research/r37_semantic_relays/check_relay.py",
+    "source_revision": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb"
+  }
+}

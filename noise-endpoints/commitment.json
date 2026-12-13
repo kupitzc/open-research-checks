@@ -1,0 +1,88 @@
+{
+  "files": {
+    "PROTOCOL.md": "7faeb445fbfcd1dea50611ea9f190f2bdf4e83c1e6beb7f1442d546c4b7e8bf5",
+    "common.py": "75c2164fc121169f5a17a5d1f1c2db81403e79f241cf7dafa85afef01b6728cf",
+    "compute_endpoint_predictions.py": "681eb3de4f1c1219e7e16c12b71276ab1ad1da1d6dbe935359f921e8cfff8430",
+    "endpoint_theory_checks.json": "95419828af3e25a9268c60559a7ad1137c057c84a78c71860eabc39d53d719ae",
+    "fit.py": "3df56473f19c7573503d0104fd40ee76a7e951059f599c9d8580857e9bce3443",
+    "generate.py": "fe26e4d58f7a03364a328e4b4a68ef966fcab2ab508ed273c320bb2f8bed4d6b",
+    "original_generator.py": "0e0557a1d240811492ba807623a734fb3403880b9b1537a6b3577c9add9fca75",
+    "predict.py": "0d040d541660cb2802c7907d8d87ece64ac4ece267ea7a78e14993c791366e00",
+    "score.py": "a37e1b21f21b39fd75d1d84edec8fd34dac760fa1a789726c15e083d80eab8ad"
+  },
+  "settings": {
+    "classes": [
+      "coast",
+      "accel",
+      "exp"
+    ],
+    "fits": [
+      "fit1",
+      "fit2",
+      "fit3",
+      "fit4",
+      "fit5"
+    ],
+    "grouping": "h_only",
+    "h": [
+      0.1,
+      0.35,
+      1.0
+    ],
+    "independent_interior_streams": true,
+    "k_family_size": 4,
+    "practical_margin_pp": 0.3,
+    "primary_h": 0.35,
+    "protocol_id": "r36-neon-noise-endpoints-v1.1",
+    "s1_mask": "endpoint_redraws == 0",
+    "s1_tol_rad": 1e-10,
+    "s2_bonferroni_alpha": 0.001851851851851852,
+    "s2_bonferroni_cells": 27,
+    "s2_split": "outcome_blind_250_250_per_cell",
+    "s3_equiv_margin_pp": 0.5,
+    "schedules": {
+      "early": [
+        0.2,
+        0.6
+      ],
+      "equal": [
+        0.3333333333333333,
+        0.6666666666666666
+      ],
+      "late": [
+        0.4,
+        0.8
+      ],
+      "middle": [
+        0.4,
+        0.6
+      ]
+    },
+    "sigmas": [
+      0.001,
+      0.005,
+      0.02
+    ],
+    "trackA_blind_per_stratum": 500,
+    "trackA_endpoints": {
+      "f0": 0.0,
+      "f1": 1.0
+    },
+    "trackA_primary_h_latents": 4500,
+    "trackA_total_blind_latents": 13500,
+    "trackA_train_per_stratum": 800,
+    "trackB_blind_per_stratum": 100,
+    "trackB_fractions": [
+      0.0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      1.0
+    ],
+    "trackB_total_blind_latents": 18900,
+    "trackB_train_per_stratum": 800,
+    "zero_noise_snapping": false
+  }
+}

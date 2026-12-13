@@ -1,0 +1,164 @@
+{
+  "LICENSE": {
+    "original_sha256": "8950e73b9019865d6cf7ff3f772f27e427e3e8af4ab00970a9646ded0c7cd488",
+    "released_sha256": "8950e73b9019865d6cf7ff3f772f27e427e3e8af4ab00970a9646ded0c7cd488",
+    "source_path": "LICENSE",
+    "source_revision": "4d94db791e9d5af65be6d15e315a9524e88512b2"
+  },
+  "epub/build_books.py": {
+    "original_sha256": "0f3ff4424460b17e0f1459e14878c7bd16dffcbee948ce314098cbf9a4a05a90",
+    "released_sha256": "d32424c119b40a0037cfa16bf12dad236132ffaf0a701fedd539eb36f3d79fc9",
+    "source_path": "build_books.py",
+    "source_revision": "8be74ad4b68399a17013dd729b0120a462d95629"
+  },
+  "epub/reduce_links.lua": {
+    "original_sha256": "6c2790c4eb99df2cb807e39a9cfe0128cd2439f398565015a28b75288ea71dab",
+    "released_sha256": "eb74df8a78df76d103c5572892842014a11631df3a849c3c01abbe51d64a4285",
+    "source_path": "reduce_links.lua",
+    "source_revision": "8be74ad4b68399a17013dd729b0120a462d95629"
+  },
+  "procedural-art/fluid_atlas.py": {
+    "original_sha256": "d0809f6a1a7b76ac39c9af39f792984b4b0c58ddc044e32c25997ff47a4c7313",
+    "released_sha256": "0d53f93b5d4a4f5126b9d9d85b07cf626e562378da0c02e33bb2cd0b78886126",
+    "source_path": "Tools/VFX/generate_fluid_flipbook_8x8.py",
+    "source_revision": "f933e4c1ff8b8bbdb9f127e8616141ba57e85d07"
+  },
+  "procedural-art/mantle_twill.py": {
+    "original_sha256": "6d7a9242bca8c436651a375f7adfc60eeb95c6da1f92a630695b183e86d8c804",
+    "released_sha256": "64f736a1957fc5bcbd245cc4d4207aed88d760c86139be1bfff2318fe875fef6",
+    "source_path": "Tools/Art/MantleTwill.py",
+    "source_revision": "7aee29bdf2057feb93e157bcc51a4ae4b6efce77"
+  },
+  "spare-web/docs/operator.sql": {
+    "original_sha256": "5d76958d713d2275d2b4230cb7b7187e5980608fa5f1fc16f7b55758f96f43e2",
+    "released_sha256": "5d76958d713d2275d2b4230cb7b7187e5980608fa5f1fc16f7b55758f96f43e2",
+    "source_path": "docs/operator.sql",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/index.html": {
+    "original_sha256": "5cd79fa8783390de7894fc79ddd55e765b2311b258a3cd1c8a29f87266980cc3",
+    "released_sha256": "5cd79fa8783390de7894fc79ddd55e765b2311b258a3cd1c8a29f87266980cc3",
+    "source_path": "index.html",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/package-lock.json": {
+    "original_sha256": "f62150a215ff8db6902147824148ca49ecb2d2d577454664ee3db9e9d6b75b94",
+    "released_sha256": "f62150a215ff8db6902147824148ca49ecb2d2d577454664ee3db9e9d6b75b94",
+    "source_path": "package-lock.json",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/package.json": {
+    "original_sha256": "5c2694c4c87914c579089fde0d26fdf65f4d73b9315706e582627f972d7a319d",
+    "released_sha256": "d3e0632741bde69fe3a8556f94a69256ed84396085de6635ab70e71a15b02ead",
+    "source_path": "package.json",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/public/_headers": {
+    "original_sha256": "843be0df3186cddf7dc6bd12b78a24b45cb3612d3f671e8ea300ba8990b3c42e",
+    "released_sha256": "843be0df3186cddf7dc6bd12b78a24b45cb3612d3f671e8ea300ba8990b3c42e",
+    "source_path": "public/_headers",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/public/_redirects": {
+    "original_sha256": "7cfe796c321412d9a32b8f16cc1e09f964103b908a95835045a57dc63dac41c5",
+    "released_sha256": "7cfe796c321412d9a32b8f16cc1e09f964103b908a95835045a57dc63dac41c5",
+    "source_path": "public/_redirects",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/public/icon.svg": {
+    "original_sha256": "9d73df72ef44f48b5eb8e3269d3560a8a6085c2c7f2d58a9640e71bbdab72fb7",
+    "released_sha256": "9d73df72ef44f48b5eb8e3269d3560a8a6085c2c7f2d58a9640e71bbdab72fb7",
+    "source_path": "public/icon.svg",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/public/manifest.webmanifest": {
+    "original_sha256": "295d4bc75f2f13c4c91553c1bd48b636fbfbb1c9efd971a336352824c8ad3727",
+    "released_sha256": "295d4bc75f2f13c4c91553c1bd48b636fbfbb1c9efd971a336352824c8ad3727",
+    "source_path": "public/manifest.webmanifest",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/scripts/release-check.mjs": {
+    "original_sha256": "fea2dc99a545252e3e0dc4b04d8567bcafd1b4facc897c2b875fb24ef5851190",
+    "released_sha256": "fea2dc99a545252e3e0dc4b04d8567bcafd1b4facc897c2b875fb24ef5851190",
+    "source_path": "scripts/release-check.mjs",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/src/Goals.tsx": {
+    "original_sha256": "685c00c28f70daca552691991021aa47e0a5f7801a576ee506450f18321142d7",
+    "released_sha256": "685c00c28f70daca552691991021aa47e0a5f7801a576ee506450f18321142d7",
+    "source_path": "src/Goals.tsx",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/src/Information.tsx": {
+    "original_sha256": "dcc66baae6cd18c8211e257ec07fd0a1d0c43097007f85a26d8d0b21362dae95",
+    "released_sha256": "dcc66baae6cd18c8211e257ec07fd0a1d0c43097007f85a26d8d0b21362dae95",
+    "source_path": "src/Information.tsx",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/src/Sponsorship.tsx": {
+    "original_sha256": "b9967b335e6c47550d9729bd447a4b41b48cf3e9f59e8161b816637c7b64d127",
+    "released_sha256": "b9967b335e6c47550d9729bd447a4b41b48cf3e9f59e8161b816637c7b64d127",
+    "source_path": "src/Sponsorship.tsx",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/src/client.ts": {
+    "original_sha256": "2475badbba9ed6095af75e7256fadb79d0252c189038cd10166761f9a7b1c33c",
+    "released_sha256": "2475badbba9ed6095af75e7256fadb79d0252c189038cd10166761f9a7b1c33c",
+    "source_path": "src/client.ts",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/src/controls.tsx": {
+    "original_sha256": "e62fdac34d0353111d6827e8f65c357121df934e74eeffc07df1a1ea0e38e43b",
+    "released_sha256": "e62fdac34d0353111d6827e8f65c357121df934e74eeffc07df1a1ea0e38e43b",
+    "source_path": "src/controls.tsx",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/src/main.tsx": {
+    "original_sha256": "e28fa8d2d0257c6fd0a2ac0cf800fae2bda3fc951b35edca7b8f7a619aeefb69",
+    "released_sha256": "e28fa8d2d0257c6fd0a2ac0cf800fae2bda3fc951b35edca7b8f7a619aeefb69",
+    "source_path": "src/main.tsx",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/src/rules.mjs": {
+    "original_sha256": "9a3364f7c82731e22c475b394f170efc356098eb0cf1248af214331b4151c23e",
+    "released_sha256": "9a3364f7c82731e22c475b394f170efc356098eb0cf1248af214331b4151c23e",
+    "source_path": "src/rules.mjs",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/src/style.css": {
+    "original_sha256": "92ea86aee5efaf8a848df2552d94295211ebc1da43b91932f5990ecfc42997db",
+    "released_sha256": "92ea86aee5efaf8a848df2552d94295211ebc1da43b91932f5990ecfc42997db",
+    "source_path": "src/style.css",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/src/types.ts": {
+    "original_sha256": "173a7554223acb507db0676b366fd67154ca2216660d7252f45664d396da0d43",
+    "released_sha256": "173a7554223acb507db0676b366fd67154ca2216660d7252f45664d396da0d43",
+    "source_path": "src/types.ts",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/supabase/migrations/202612020001_spare.sql": {
+    "original_sha256": "390e8c8e6cacf644dbc3ec407b2fe34dbd5e3b545047abb4c615e9d4c3abb208",
+    "released_sha256": "390e8c8e6cacf644dbc3ec407b2fe34dbd5e3b545047abb4c615e9d4c3abb208",
+    "source_path": "supabase/migrations/202612020001_spare.sql",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/tests/rules.test.mjs": {
+    "original_sha256": "76241b0a5cf104340bc673b79a819cde36ab0363d82c8f186e257b89781e2a2e",
+    "released_sha256": "76241b0a5cf104340bc673b79a819cde36ab0363d82c8f186e257b89781e2a2e",
+    "source_path": "tests/rules.test.mjs",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/tsconfig.json": {
+    "original_sha256": "dd237ba807a6d27ec163034432b3971347820c8174913d87237e4c7967cbce8c",
+    "released_sha256": "dd237ba807a6d27ec163034432b3971347820c8174913d87237e4c7967cbce8c",
+    "source_path": "tsconfig.json",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  },
+  "spare-web/vite.config.ts": {
+    "original_sha256": "d69a5978d262bd21d02fe36a4e7615daf78dbb5ccaeecc872e0ad379c07542f1",
+    "released_sha256": "d69a5978d262bd21d02fe36a4e7615daf78dbb5ccaeecc872e0ad379c07542f1",
+    "source_path": "vite.config.ts",
+    "source_revision": "dc583a19649828fa138098493e808ee1e373e392"
+  }
+}

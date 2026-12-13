@@ -1,0 +1,36 @@
+# Open research and simulation checks
+
+Runnable source for three mathematical and information-protocol experiments, the Magenesis game-rules engine, and the SPARE reward-scheduling rules. Each directory is independent. Original source and synthetic fixtures are distributed under Apache License 2.0. `SOURCE.json` records the origin revision and SHA-256 of each copied file.
+
+## Protected edge-cover ladders
+
+Each vertex on a two-row ladder has its own extra input. The output says whether the selected edges and extra inputs cover every vertex. The saved circuits give upper bounds in binary AND/OR gates. The certificate reader checks lower bounds allowing sharing, free complements and constants in the gate model described by the certificate. Open a shell in `ladder` and run with Python 3.10 or later.
+
+```sh
+python read_proof.py proof37.json.gz --width 6 --lower 37
+python read_proof.py proof44.json.gz --width 7 --lower 44
+python read_proof.py proof51.json.gz --width 8 --lower 51
+python verify_upper.py ladder2x6.json ladder2x7.json ladder2x8.json
+```
+
+The first three commands replay restriction certificates. The last compares each circuit and the direct coverage function in a reduced decision diagram, checks the number of satisfying assignments, and flips each gate type individually. Keep Python assertions enabled. The statements are for these three widths.
+
+## Clock noise and timestamp readout
+
+The `noise-endpoints` experiment distinguishes coasting, accelerating and exponential synthetic trajectories when noise is applied to the clock or to the final readout. The protocol fixes the sampling schedules, nuisance distributions, classifier, scoring rules and design before a production draw. With Python 3.11 or later and NumPy installed, run `python test_dry_run.py` inside that directory to exercise the generator, classifier and scorer on deterministic miniature fixtures. The public replay edition retains the original production settings and executable source. Its edited protocol points to the original and public SHA-256 values in [the provenance file](SOURCE.json). Production custody keys are excluded.
+
+## Semantic relay
+
+Run `python semantic-relay/check_relay.py`. Three successive handoffs encode the same ten-ticket decision rule in different forms. The demo checks each domain value and shows how a missing exception can survive a count-only check. The finite example tests the supplied domain only.
+
+## Magenesis alchemy engine
+
+Run `dotnet run --project alchemy-game/Alchemy.Check.csproj` with the .NET 8 SDK or later. The standalone game logic includes a deterministic preview, elemental combinations, enchantments, an expedition map and a forge. The test executable uses the standard library and needs no game engine or art assets.
+
+## SPARE scheduling and currency rules
+
+Run `node --test reward-rules/tests/rules.test.mjs` with Node 20 or later. The module exposes cents conversion, payment-link formatting, calendar and schedule arithmetic, and calculation of progress on a goal. Tests use synthetic events and construct URL strings locally.
+
+## Application sources
+
+[SPARE web app, procedural game textures, and the EPUB edition builder](applications/README.md).

@@ -1,0 +1,31 @@
+{
+  "name": "spare-rewards-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/rules.test.mjs",
+    "release:check": "node scripts/release-check.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.89.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "async-exit-hook": "2.0.1",
+    "embedded-postgres": "^18.1.0-beta.16",
+    "pg": "^8.16.3",
+    "playwright": "^1.56.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  }
+}
