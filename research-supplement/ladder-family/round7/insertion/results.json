@@ -1,0 +1,221 @@
+[
+  {
+    "name": "path3",
+    "old_inputs": 5,
+    "old_gates": 5,
+    "sha256": null,
+    "corners": [
+      0,
+      2
+    ],
+    "concrete_assignments": 80,
+    "full_domain": 128,
+    "orders": {
+      "b_then_v": {
+        "first": 24,
+        "tested": 672,
+        "concrete_survivors": 1,
+        "exact": {
+          "0": 1,
+          "2": 0
+        },
+        "witnesses": {
+          "0": [
+            [
+              6,
+              1,
+              "OR",
+              11
+            ],
+            [
+              6,
+              1,
+              "AND",
+              12
+            ]
+          ]
+        }
+      },
+      "v_then_b": {
+        "first": 24,
+        "tested": 672,
+        "concrete_survivors": 1,
+        "exact": {
+          "0": 1,
+          "2": 0
+        },
+        "witnesses": {
+          "0": [
+            [
+              6,
+              1,
+              "AND",
+              12
+            ],
+            [
+              13,
+              1,
+              "OR",
+              11
+            ]
+          ]
+        }
+      }
+    },
+    "distinct_concrete_outputs": 248,
+    "counterexample_masks": [
+      37,
+      35,
+      38,
+      29
+    ],
+    "seconds": 0.005
+  },
+  {
+    "name": "ladder3",
+    "old_inputs": 13,
+    "old_gates": 16,
+    "sha256": "e9792b82ef6fa58812c6b943c878b04b94e7d8280eaf7ec2ae850ce969d8ecfb",
+    "corners": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "concrete_assignments": 432,
+    "full_domain": 32768,
+    "orders": {
+      "b_then_v": {
+        "first": 74,
+        "tested": 5772,
+        "concrete_survivors": 0,
+        "exact": {
+          "0": 0,
+          "1": 0,
+          "4": 0,
+          "5": 0
+        },
+        "witnesses": {}
+      },
+      "v_then_b": {
+        "first": 74,
+        "tested": 5772,
+        "concrete_survivors": 0,
+        "exact": {
+          "0": 0,
+          "1": 0,
+          "4": 0,
+          "5": 0
+        },
+        "witnesses": {}
+      }
+    },
+    "distinct_concrete_outputs": 1922,
+    "counterexample_masks": [
+      9367,
+      10426,
+      8875,
+      8764,
+      8128
+    ],
+    "seconds": 0.084
+  },
+  {
+    "name": "ladder6",
+    "old_inputs": 28,
+    "old_gates": 37,
+    "sha256": "d2e784adb5e0f179559b4712e9374ed032b67e858e18d32e9d92432ca4a88d99",
+    "corners": [
+      0,
+      1,
+      10,
+      11
+    ],
+    "concrete_assignments": 1176,
+    "full_domain": 1073741824,
+    "orders": {
+      "b_then_v": {
+        "first": 170,
+        "tested": 29580,
+        "concrete_survivors": 0,
+        "exact": {
+          "0": 0,
+          "1": 0,
+          "10": 0,
+          "11": 0
+        },
+        "witnesses": {}
+      },
+      "v_then_b": {
+        "first": 170,
+        "tested": 29580,
+        "concrete_survivors": 0,
+        "exact": {
+          "0": 0,
+          "1": 0,
+          "10": 0,
+          "11": 0
+        },
+        "witnesses": {}
+      }
+    },
+    "distinct_concrete_outputs": 9578,
+    "counterexample_masks": [
+      269496314,
+      270544885,
+      268437503,
+      268438527,
+      268431360
+    ],
+    "seconds": 0.731
+  },
+  {
+    "name": "ladder8",
+    "old_inputs": 38,
+    "old_gates": 51,
+    "sha256": "547ea220b161d25b310da7692f723725963d1c314c20e915effd3d9263491c05",
+    "corners": [
+      0,
+      1,
+      14,
+      15
+    ],
+    "concrete_assignments": 1672,
+    "full_domain": 1099511627776,
+    "orders": {
+      "b_then_v": {
+        "first": 234,
+        "tested": 55692,
+        "concrete_survivors": 0,
+        "exact": {
+          "0": 0,
+          "1": 0,
+          "14": 0,
+          "15": 0
+        },
+        "witnesses": {}
+      },
+      "v_then_b": {
+        "first": 234,
+        "tested": 55692,
+        "concrete_survivors": 0,
+        "exact": {
+          "0": 0,
+          "1": 0,
+          "14": 0,
+          "15": 0
+        },
+        "witnesses": {}
+      }
+    },
+    "distinct_concrete_outputs": 17922,
+    "counterexample_masks": [
+      274945212410,
+      275012321269,
+      274877939711,
+      274877956095,
+      274877841408
+    ],
+    "seconds": 1.823
+  }
+]

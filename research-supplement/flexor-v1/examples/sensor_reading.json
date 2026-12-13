@@ -1,0 +1,13 @@
+{
+  "operations": [
+    {
+      "kind": "finite_observation",
+      "id": "detector-reading",
+      "model": "detector",
+      "dependence": "independent"
+    }
+  ],
+  "assumptions": [
+    "Conditionally independent detector measurement given motor state"
+  ]
+}

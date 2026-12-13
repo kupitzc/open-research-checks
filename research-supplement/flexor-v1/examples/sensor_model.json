@@ -1,0 +1,39 @@
+{
+  "operations": [
+    {
+      "kind": "variable",
+      "id": "motor",
+      "label": "motor",
+      "domain": [
+        "off",
+        "on"
+      ]
+    },
+    {
+      "kind": "factor",
+      "id": "motor-prior",
+      "axes": [
+        "motor"
+      ],
+      "values": [
+        0.8,
+        0.2
+      ]
+    },
+    {
+      "kind": "factor",
+      "id": "detector",
+      "axes": [
+        "motor"
+      ],
+      "values": [
+        0.1,
+        0.9
+      ],
+      "role": "likelihood_model"
+    }
+  ],
+  "assumptions": [
+    "Synthetic stipulated prior and positive-report detector likelihood"
+  ]
+}

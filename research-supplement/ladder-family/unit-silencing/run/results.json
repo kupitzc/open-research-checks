@@ -1,0 +1,234 @@
+{
+  "utc": "2026-12-13T00:11:56.879374+00:00",
+  "seal_sha256": "c073a5e9c2dd1b22db71acade09ce3e68d007fca91b2c5d25e6e22c3900a2d70",
+  "runs": {
+    "41": {
+      "holdout": {
+        "n": 2048,
+        "intact_correct": 2048,
+        "flips": 173,
+        "route": {
+          "tp": 161,
+          "fp": 8,
+          "fn": 12,
+          "tn": 1867,
+          "precision": 0.9526627218934911,
+          "recall": 0.930635838150289,
+          "f1": 0.9415204678362573,
+          "accuracy": 0.990234375
+        },
+        "margin": {
+          "tp": 26,
+          "fp": 143,
+          "fn": 147,
+          "tn": 1732,
+          "precision": 0.15384615384615385,
+          "recall": 0.15028901734104047,
+          "f1": 0.15204678362573099,
+          "accuracy": 0.8583984375
+        },
+        "no_flip": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 173,
+          "tn": 1875,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.91552734375
+        },
+        "changed_gates": 852,
+        "route_errors_with_gate_change": 20
+      },
+      "all": {
+        "n": 8192,
+        "intact_correct": 8192,
+        "flips": 666,
+        "route": {
+          "tp": 631,
+          "fp": 23,
+          "fn": 35,
+          "tn": 7503,
+          "precision": 0.9648318042813455,
+          "recall": 0.9474474474474475,
+          "f1": 0.956060606060606,
+          "accuracy": 0.992919921875
+        },
+        "margin": {
+          "tp": 77,
+          "fp": 577,
+          "fn": 589,
+          "tn": 6949,
+          "precision": 0.11773700305810397,
+          "recall": 0.11561561561561562,
+          "f1": 0.11666666666666667,
+          "accuracy": 0.857666015625
+        },
+        "no_flip": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 666,
+          "tn": 7526,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.918701171875
+        },
+        "changed_gates": 3326,
+        "route_errors_with_gate_change": 58
+      }
+    },
+    "42": {
+      "holdout": {
+        "n": 2048,
+        "intact_correct": 2048,
+        "flips": 54,
+        "route": {
+          "tp": 54,
+          "fp": 17,
+          "fn": 0,
+          "tn": 1977,
+          "precision": 0.7605633802816901,
+          "recall": 1.0,
+          "f1": 0.864,
+          "accuracy": 0.99169921875
+        },
+        "margin": {
+          "tp": 11,
+          "fp": 60,
+          "fn": 43,
+          "tn": 1934,
+          "precision": 0.15492957746478872,
+          "recall": 0.2037037037037037,
+          "f1": 0.176,
+          "accuracy": 0.94970703125
+        },
+        "no_flip": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 54,
+          "tn": 1994,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.9736328125
+        },
+        "changed_gates": 802,
+        "route_errors_with_gate_change": 17
+      },
+      "all": {
+        "n": 8192,
+        "intact_correct": 8192,
+        "flips": 173,
+        "route": {
+          "tp": 172,
+          "fp": 83,
+          "fn": 1,
+          "tn": 7936,
+          "precision": 0.6745098039215687,
+          "recall": 0.9942196531791907,
+          "f1": 0.8037383177570093,
+          "accuracy": 0.98974609375
+        },
+        "margin": {
+          "tp": 28,
+          "fp": 227,
+          "fn": 145,
+          "tn": 7792,
+          "precision": 0.10980392156862745,
+          "recall": 0.16184971098265896,
+          "f1": 0.1308411214953271,
+          "accuracy": 0.95458984375
+        },
+        "no_flip": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 173,
+          "tn": 8019,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.9788818359375
+        },
+        "changed_gates": 3178,
+        "route_errors_with_gate_change": 84
+      }
+    },
+    "43": {
+      "holdout": {
+        "n": 2048,
+        "intact_correct": 2048,
+        "flips": 120,
+        "route": {
+          "tp": 120,
+          "fp": 2,
+          "fn": 0,
+          "tn": 1926,
+          "precision": 0.9836065573770492,
+          "recall": 1.0,
+          "f1": 0.9917355371900827,
+          "accuracy": 0.9990234375
+        },
+        "margin": {
+          "tp": 4,
+          "fp": 118,
+          "fn": 116,
+          "tn": 1810,
+          "precision": 0.03278688524590164,
+          "recall": 0.03333333333333333,
+          "f1": 0.03305785123966942,
+          "accuracy": 0.8857421875
+        },
+        "no_flip": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 120,
+          "tn": 1928,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.94140625
+        },
+        "changed_gates": 399,
+        "route_errors_with_gate_change": 2
+      },
+      "all": {
+        "n": 8192,
+        "intact_correct": 8192,
+        "flips": 491,
+        "route": {
+          "tp": 491,
+          "fp": 16,
+          "fn": 0,
+          "tn": 7685,
+          "precision": 0.9684418145956607,
+          "recall": 1.0,
+          "f1": 0.9839679358717435,
+          "accuracy": 0.998046875
+        },
+        "margin": {
+          "tp": 23,
+          "fp": 484,
+          "fn": 468,
+          "tn": 7217,
+          "precision": 0.045364891518737675,
+          "recall": 0.04684317718940937,
+          "f1": 0.04609218436873747,
+          "accuracy": 0.8837890625
+        },
+        "no_flip": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 491,
+          "tn": 7701,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.9400634765625
+        },
+        "changed_gates": 1571,
+        "route_errors_with_gate_change": 16
+      }
+    }
+  }
+}

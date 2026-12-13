@@ -1,0 +1,27 @@
+{
+  "committed_utc": "2026-12-13T03:36:31Z",
+  "window": "W = 4h",
+  "arms": {
+    "equal_four": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "tuned_122_four": [
+      0.2,
+      0.6
+    ],
+    "equal_five": [
+      0.25,
+      0.5,
+      0.75
+    ]
+  },
+  "primary_contrast": "tuned_122_four minus equal_five on paired all-class accuracy (13,500 fresh traces)",
+  "code_sha256": {
+    "protocol.md": "160bd9079ce18254d52b82bbaded68c829311551c446703e834c338e513c816b",
+    "predict.py": "0d040d541660cb2802c7907d8d87ece64ac4ece267ea7a78e14993c791366e00",
+    "custodian_generate.py": "0e0557a1d240811492ba807623a734fb3403880b9b1537a6b3577c9add9fca75",
+    "predict_blind.py": "ca7e1e992a781b6ee03f8012c4d86d612b646113ce8a04f1f32ead5d54c1219d",
+    "score_blind.py": "ecf498153801ac13256c73f32345d5d25c42017e7a8ab99408fec7028af9d20d"
+  }
+}

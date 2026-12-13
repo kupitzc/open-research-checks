@@ -1,0 +1,29 @@
+{
+  "41": {
+    "old_unit": 3,
+    "mapped_unit": 10,
+    "intact_output_disagreements": 0,
+    "forecast_disagreements": 0,
+    "matched_lesion_disagreements": 0,
+    "same_slot_lesion_disagreements": 772,
+    "maximum_intact_logit_difference": 2.1316282072803006e-14
+  },
+  "42": {
+    "old_unit": 23,
+    "mapped_unit": 30,
+    "intact_output_disagreements": 0,
+    "forecast_disagreements": 0,
+    "matched_lesion_disagreements": 0,
+    "same_slot_lesion_disagreements": 180,
+    "maximum_intact_logit_difference": 2.1316282072803006e-14
+  },
+  "43": {
+    "old_unit": 17,
+    "mapped_unit": 24,
+    "intact_output_disagreements": 0,
+    "forecast_disagreements": 0,
+    "matched_lesion_disagreements": 0,
+    "same_slot_lesion_disagreements": 515,
+    "maximum_intact_logit_difference": 2.1316282072803006e-14
+  }
+}

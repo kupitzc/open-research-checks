@@ -2,6 +2,8 @@
 
 Runnable source for three mathematical and information-protocol experiments, the Magenesis game-rules engine, and the SPARE reward-scheduling rules. Each directory is independent. Original source and synthetic fixtures are distributed under Apache License 2.0. `SOURCE.json` records the origin revision and SHA-256 of each copied file.
 
+The research supplement includes the [ladder proofs through nine rungs](research-supplement/ladder-family/README.md), [synthetic timing experiments](research-supplement/timing-studies/README.md), and [Flexor numerical knowledge engine](research-supplement/flexor-v1/README.md). Its [source manifest](research-supplement/MATH-SOURCE-MANIFEST.json) records provenance and export edits.
+
 ## Protected edge-cover ladders
 
 Each vertex on a two-row ladder has its own extra input. The output says whether the selected edges and extra inputs cover every vertex. The saved circuits give upper bounds in binary AND/OR gates. The certificate reader checks lower bounds allowing sharing, free complements and constants in the gate model described by the certificate. Open a shell in `ladder` and run with Python 3.10 or later.

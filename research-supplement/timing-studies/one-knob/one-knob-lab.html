@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One reading, two bets · The one-knob lab</title>
+<meta name="description" content="Use one waveguide mode to predict two others. Change the frequency and see what one reading can hide. An offline, ideal simulation.">
+<style>
+:root{--paper:#faf7ef;--ink:#132541;--quiet:#4d5b6e;--cu:#9f431e;--line:#cfcac0;--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(930px,91%);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap}
+header,footer{padding:1rem 0;font-size:.86rem}
+header{border-bottom:1px solid var(--ink)}
+header span,.tag{color:var(--cu);font-size:.74rem;font-weight:700;letter-spacing:.115em;text-transform:uppercase}
+a{color:inherit;text-underline-offset:.24em}
+a:hover,summary:hover{color:var(--cu)}
+h1,h2,p{margin:0;text-wrap:pretty}
+h1{font:normal clamp(2.65rem,6.6vw,4.85rem)/1 var(--serif);letter-spacing:-.055em;margin:clamp(1.6rem,4vw,2.7rem) 0 .6rem}
+em{color:var(--cu)}
+.lead{font:clamp(1.14rem,2.3vw,1.38rem)/1.4 var(--serif);max-width:65ch;color:var(--quiet)}
+section{border-block:1px solid var(--ink);margin-top:1.55rem;background:#fffdf8}
+.control{display:grid;grid-template-columns:1.35fr 1fr;gap:1.25rem 2rem;align-items:center;padding:1.35rem clamp(.9rem,3vw,2rem);background:#f2ede1}
+h2{font:normal clamp(1.5rem,3vw,1.9rem)/1.2 var(--serif);letter-spacing:-.027em;margin:.16rem 0 .35rem}
+.hint,.scale,footer,.note{color:var(--quiet);font-size:.89rem}
+label,.value{font-weight:650}
+.value{color:var(--cu);font:700 1.12rem var(--mono)}
+input[type=range]{width:100%;margin:.2rem 0;height:2.45rem;cursor:pointer;accent-color:var(--cu);display:block}
+.scale{font: .8rem var(--mono)}
+.obs{display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap;border-block:1px solid var(--line);padding:.85rem clamp(.9rem,3vw,2rem)}
+.obs strong{font:600 1.45rem var(--mono)}
+.obs .note{margin-left:auto}
+.modes{padding:.7rem clamp(.9rem,3vw,2rem) 1.25rem}
+table{width:100%;border-collapse:collapse;text-align:right;table-layout:fixed}
+th:first-child{text-align:left;width:22%}
+th:last-child{width:21%}
+thead th{font-size:.8rem;color:var(--quiet);font-weight:600}
+th,td{padding:.55rem 0}
+tbody th{font:normal 1.34rem var(--serif)}
+tbody th span{font: .85rem system-ui,sans-serif;color:var(--quiet)}
+tbody tr{border-top:1px solid var(--line)}
+td{font:500 clamp(1rem,2.25vw,1.35rem)/1.4 var(--mono)}
+td:nth-child(3),thead th:nth-child(3){color:var(--cu)}
+td:last-child{font-size:1rem}
+td sup{font-size:.7em;line-height:0}
+.plot{margin:.55rem .5rem 1.15rem 0}
+.legend{font-size:.8rem;color:var(--quiet);margin-bottom:.7rem}
+.legend b{font-size:1.05rem}
+.dot{color:var(--cu)}
+.ruler{display:grid;grid-template-columns:2rem 1fr;gap:.45rem;align-items:center;font:.9rem var(--serif)}
+.track{position:relative;height:1.7rem;background:linear-gradient(to bottom,transparent calc(50% - .5px),var(--line) calc(50% - .5px),var(--line) calc(50% + .5px),transparent calc(50% + .5px)),repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 16.6666667%);border-right:1px solid var(--line)}
+.track i,.track b,.track span{position:absolute;top:50%;transform:translate(-50%,-50%)}
+.track i,.track b{border-radius:50%;background:#fffdf8;width:17px;height:17px;border:2px solid var(--ink)}
+.track b{width:9px;height:9px;background:var(--cu);border:0}
+.track span{height:3px;background:var(--cu);transform:translateY(-50%)}
+.axis{font:.78rem var(--mono);color:var(--quiet);position:relative;margin:.1rem 0 0 2.45rem;height:1rem}
+.axis span{position:absolute;transform:translateX(-50%)}
+.axis span:nth-child(2){left:33.33333%}
+.axis span:nth-child(3){left:66.66667%}
+.axis span:last-child{left:100%}
+input[type=range]:focus-visible{outline-offset:-2px;border-radius:3px}
+.actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+button,summary{cursor:pointer;font:600 .94rem/1.4 system-ui,sans-serif}
+button{background:var(--ink);border:1px solid var(--ink);border-radius:4px;color:white;padding:.7rem 1.1rem;min-height:44px}
+button:hover{background:var(--cu);border-color:var(--cu)}
+button.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+button.secondary:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--cu);outline-offset:3px}
+#result{font:1.14rem/1.38 var(--serif);padding:.1rem 0 .2rem .9rem;border-left:3px solid var(--cu);margin:0 0 1rem}
+details{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+details p{margin-top:.7rem;max-width:71ch}
+.formula{font:1.25rem/1.6 var(--serif)}
+@media(max-width:680px){
+.control{grid-template-columns:1fr;gap:1rem;padding-block:1rem}
+.obs .note{margin-left:0;flex-basis:100%}
+.obs strong{font-size:1.14rem}
+tbody th span{display:block;font-size:.72rem}
+tbody th{font-size:1.12rem}
+th:first-child{width:16%}
+td,td:last-child{font-size:clamp(.78rem,3.65vw,1rem)}
+thead th{font-size:clamp(.69rem,2.9vw,.82rem)}
+header span,.tag{font-size:.68rem}
+h1 em{white-space:nowrap}
+.legend{gap:.05rem}
+header,footer{font-size:.78rem}
+.plot{margin-top:.15rem}
+}
+@media(max-width:365px){.control,.obs,.modes{padding-inline:.65rem}header{gap:.3rem}header span{letter-spacing:.055em}td,td:last-child{font-size:.72rem}button{padding-inline:.7rem}}
+</style>
+</head>
+<body>
+<header><a href="https://kupitzc.github.io/blog/long-one-knob.html">← Back to the essay</a><span>R36 · One-knob lab</span></header>
+<main>
+<h1>One reading, <em>two bets.</em></h1>
+<p class="lead">In this simulation, three field patterns fade at different rates inside a waveguide. If you can see how much of the first one survives, can you call the other two?</p>
+<noscript><p>This experiment needs JavaScript. It runs entirely on your device.</p></noscript>
+<section aria-label="Ideal waveguide simulation" hidden id="lab">
+  <div class="control" id="first">
+    <div>
+      <div class="tag">01 &nbsp; / &nbsp; Fixed frequency</div>
+      <h2>Pick a distance.</h2>
+      <p class="hint">Move the probe. The lab uses A₁ alone to predict the other two readings. Reveal them when you’re ready.</p>
+    </div>
+    <div>
+      <div class="row"><label for="distance">Scaled distance <i>x</i></label><span class="value" id="dVal"></span></div>
+      <input id="distance" type="range" min=".1" max="1.8" value="1" step=".01">
+      <div class="row scale"><span>0.10</span><span>1.80</span></div>
+    </div>
+  </div>
+  <div class="control" id="second" hidden>
+    <div>
+      <div class="tag">02 &nbsp; / &nbsp; Fixed first reading</div>
+      <h2>Turn the second knob.</h2>
+      <p class="hint">Change the frequency. The probe moves to hold A₁ steady. Both bets stay put. Try 1.20.</p>
+    </div>
+    <div>
+      <div class="row"><label for="frequency">Frequency ratio <i>f</i> / <i>f</i>₀</label><span class="value" id="fVal"></span></div>
+      <input id="frequency" type="range" min=".65" max="1.5" value="1" step=".01">
+      <div class="row scale"><span>0.65</span><span>1.50</span></div>
+    </div>
+  </div>
+  <div class="obs"><span id="obsLabel">TE₁₀ · Observed</span><strong id="obs"></strong><span class="note" id="condition"></span></div>
+  <div class="modes">
+    <table aria-label="Fractions of initial field amplitude. Change is relative to the prediction.">
+      <thead><tr><th scope="col">Mode</th><th scope="col">Predicted</th><th scope="col">Actual</th><th scope="col">Δ (%)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A₂ <span>TE₂₀</span></th><td id="p2"></td><td id="a2"></td><td id="e2"></td></tr>
+        <tr><th scope="row">A₃ <span>TE₃₀</span></th><td id="p3"></td><td id="a3"></td><td id="e3"></td></tr>
+      </tbody>
+    </table>
+    <div class="plot" aria-hidden="true">
+      <div class="row legend"><span>Field fraction · log scale</span><span><b>○</b> Prediction &nbsp; <b class="dot">●</b> Actual</span></div>
+      <div class="ruler">A₂<div class="track" id="t2"><span></span><i></i><b></b></div></div>
+      <div class="ruler">A₃<div class="track" id="t3"><span></span><i></i><b></b></div></div>
+      <div class="axis"><span>10⁻⁶</span><span>10⁻⁴</span><span>10⁻²</span><span>1</span></div>
+    </div>
+    <p id="result" role="status" hidden></p>
+    <div id="recovery" hidden>
+      <h2>Give me two readings.</h2>
+      <p class="hint">Using only A₁ and A₂ at full precision, I get <strong id="settings"></strong>. My new prediction for A₃ is <strong id="heldout"></strong>. Compare that with the actual value above.</p>
+    </div>
+    <div class="actions">
+      <button id="advance">Reveal both readings</button>
+      <button class="secondary" id="reset">Reset</button>
+    </div>
+  </div>
+</section>
+<details>
+  <summary>How the lab makes its bets</summary>
+  <p>Each reading is a field amplitude divided by that mode’s amplitude at the entrance. For example, 0.1 means one tenth of the starting field. The last column gives the difference as a percentage of the prediction.</p>
+  <p>In a uniform, perfectly conducting rectangular waveguide of width <i>a</i>, take just the decaying solution for each TE<sub>m0</sub> mode. Let <i>f</i>₀ be half the TE₁₀ cutoff frequency. All three modes stay below cutoff throughout the scan.</p>
+  <p class="formula"><i>x</i> = π<i>z</i> / (2<i>a</i>) &nbsp; · &nbsp; <i>u</i> = (<i>f</i> / <i>f</i>₀)²<br>A<sub>m</sub> = exp[−<i>x</i> √(4<i>m</i>² − <i>u</i>)]</p>
+  <p>At the reference frequency, <i>u</i> = 1. Divide the decay rates by the first one and distance drops out of the prediction.</p>
+  <p class="formula">A₂ = A₁<sup>√5</sup> &nbsp; · &nbsp; A₃ = A₁<sup>√(35/3)</sup></p>
+  <p>With frequency free, the lab sets <i>x</i> = −ln(A₁) / √(4 − <i>u</i>) to preserve the first reading. The predictions keep the original exponents. The actual column uses the new frequency and distance in the full equation.</p>
+  <p>For the new prediction, let Lₘ = −ln(Aₘ). The squared log readings lie on a line against m². Two points determine it.</p>
+  <p class="formula">x² = (L₂² − L₁²) / 12 &nbsp; · &nbsp; u = 4 − L₁² / x²<br>3L₃² = 8L₂² − 5L₁²</p>
+  <p>This is an ideal simulation. Both columns come from the same model. Agreement here checks the algebra. Testing the guide itself would take independent measurements.</p>
+</details>
+</main>
+<footer><span>Ideal waveguide simulation · Runs offline</span><span>AI draft · Review pending</span></footer>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const distance = el('distance'), frequency = el('frequency');
+let revealed = false, locked = false;
+function number(v) {
+  if (v >= .001) return v.toPrecision(4);
+  const [base, exponent] = v.toExponential(3).split('e-');
+  return base + '×10<sup>−' + exponent + '</sup>';
+}
+function percent(v) {
+  if (Math.abs(v) < 1e-10) return '0%';
+  return (v < 0 ? '−' : '+') + Math.abs(v).toFixed(Math.abs(v) < 1 ? 2 : 1) + '%';
+}
+const position = v => 100 * (1 + Math.log10(v) / 6);
+function draw() {
+  const x0 = +distance.value, ratio = locked ? +frequency.value : 1;
+  const u = ratio ** 2, A1 = Math.exp(-x0 * Math.sqrt(3));
+  const x = locked ? -Math.log(A1) / Math.sqrt(4-u) : x0;
+  el('first').hidden = locked;
+  el('second').hidden = !locked;
+  el('dVal').textContent = x0.toFixed(2);
+  el('fVal').textContent = ratio.toFixed(2);
+  el('obsLabel').textContent = locked ? 'TE₁₀ · Held fixed' : 'TE₁₀ · Observed';
+  el('obs').textContent = 'A₁ = ' + A1.toPrecision(5);
+  el('condition').textContent = locked ? 'Probe distance x = ' + x.toFixed(4) : 'Reference frequency f = f₀';
+  for (const m of [2,3]) {
+    const prediction = A1 ** Math.sqrt(m === 2 ? 5 : 35/3);
+    const actual = Math.exp(-x * Math.sqrt(4*m*m-u));
+    el('p'+m).innerHTML = number(prediction);
+    el('a'+m).innerHTML = revealed ? number(actual) : 'Hidden';
+    el('e'+m).textContent = revealed ? percent(100*(actual/prediction-1)) : '—';
+    const [gap,ring,dot] = el('t'+m).children;
+    const p = position(prediction), a = position(actual);
+    ring.style.left = p+'%';
+    dot.style.left = a+'%';
+    gap.style.left = Math.min(p,a)+'%';
+    gap.style.width = Math.abs(p-a)+'%';
+    gap.hidden = dot.hidden = !revealed;
+  }
+  el('recovery').hidden = !locked;
+  if (locked) {
+    const A2 = Math.exp(-x * Math.sqrt(16-u));
+    const l1 = Math.log(A1)**2, l2 = Math.log(A2)**2;
+    const xFit = Math.sqrt((l2-l1)/12);
+    const fFit = Math.sqrt(4-l1/(xFit*xFit));
+    el('settings').textContent = 'x = ' + xFit.toFixed(4) + ' and f / f₀ = ' + fFit.toFixed(2);
+    el('heldout').innerHTML = number(Math.exp(-Math.sqrt((8*l2-5*l1)/3)));
+  }
+  el('result').hidden = !revealed;
+  el('result').textContent = ratio !== 1
+    ? 'Same A₁. Both hidden readings are now ' + (ratio > 1 ? 'lower' : 'higher') + ' than predicted. A₁ alone can’t tell which frequency and distance produced it.'
+    : locked ? 'At the reference frequency both predictions still hold. Move the frequency slider to pull them apart.'
+    : 'Both bets land. At this frequency, A₁ pins down the distance. Try another distance or let the frequency change.';
+  el('advance').textContent = locked ? 'Back to one knob' : revealed ? 'Unlock frequency →' : 'Reveal both readings';
+}
+el('advance').addEventListener('click', () => {
+  const firstReveal = !revealed;
+  if (firstReveal) revealed = true;
+  else { locked = !locked; frequency.value = 1; }
+  draw();
+  if (!firstReveal) (locked ? frequency : distance).focus();
+});
+el('reset').addEventListener('click', () => {
+  revealed = locked = false;
+  distance.value = frequency.value = 1;
+  draw();
+  distance.focus();
+});
+for (const slider of [distance,frequency]) slider.addEventListener('input',draw);
+draw();
+el('lab').hidden = false;
+</script>
+</body>
+</html>

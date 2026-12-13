@@ -1,0 +1,1716 @@
+{
+  "schema_version": "0.1.0",
+  "records": [
+    {
+      "id": "fixture:source",
+      "sort": "expression",
+      "level": "L0",
+      "substrate": "raw",
+      "mode": "report",
+      "scope": {
+        "world": "synthetic:component",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "source_record",
+        "text": "Manually specified synthetic examples; no real sensor data."
+      },
+      "about": [],
+      "provenance": {
+        "sources": [],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "recorded",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "plant:component7",
+      "sort": "referent",
+      "level": "L1",
+      "substrate": "symbolic",
+      "mode": "definition",
+      "scope": {
+        "world": "synthetic:component",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "component",
+        "identity_namespace": "plant"
+      },
+      "about": [],
+      "provenance": {
+        "sources": [],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "stipulated",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "var:A",
+      "sort": "variable",
+      "level": "L1",
+      "substrate": "symbolic",
+      "mode": "definition",
+      "scope": {
+        "world": "synthetic:component",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "name": "component_active",
+        "domain": [
+          0,
+          1
+        ],
+        "unit": null
+      },
+      "about": [
+        "plant:component7"
+      ],
+      "provenance": {
+        "sources": [],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "stipulated",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "var:B",
+      "sort": "variable",
+      "level": "L1",
+      "substrate": "symbolic",
+      "mode": "definition",
+      "scope": {
+        "world": "synthetic:component",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "name": "signal_present",
+        "domain": [
+          0,
+          1
+        ],
+        "unit": null
+      },
+      "about": [
+        "plant:component7"
+      ],
+      "provenance": {
+        "sources": [],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "stipulated",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "model:positive",
+      "sort": "distribution",
+      "level": "L2",
+      "substrate": "probabilistic",
+      "mode": "definition",
+      "scope": {
+        "world": "synthetic:component",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "variables": [
+          "var:A",
+          "var:B"
+        ],
+        "state_order": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "probabilities": [
+          0.45,
+          0.05,
+          0.05,
+          0.45
+        ]
+      },
+      "about": [],
+      "provenance": {
+        "sources": [
+          "fixture:source"
+        ],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "stipulated",
+      "uncertainty": {
+        "kind": "distribution",
+        "detail": "The record itself specifies the complete joint.",
+        "semantics": "Uncertainty within a stipulated example, not estimated from data."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "model:spectrum",
+      "sort": "distribution",
+      "level": "L2",
+      "substrate": "spectral",
+      "mode": "definition",
+      "scope": {
+        "world": "synthetic:component",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "variables": [
+          "var:A",
+          "var:B"
+        ],
+        "characters": [
+          "1",
+          "s_A",
+          "s_B",
+          "s_A*s_B"
+        ],
+        "coefficients": [
+          1,
+          0,
+          0,
+          0.8
+        ]
+      },
+      "about": [],
+      "provenance": {
+        "sources": [],
+        "derived_from": [
+          "model:positive"
+        ],
+        "assumptions": []
+      },
+      "epistemic_status": "stipulated",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "condition_likelihood",
+          "support": "exact",
+          "conditions": "A valid likelihood on declared variables; numerical roundoff only."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "complete two-bit joint and every query on it"
+        ],
+        "discarded": [],
+        "recoverability": "exact_from_payload",
+        "basis": "Boolean characters, s=2x-1; fixed variable order A,B",
+        "precision": "float64",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "view:marginals",
+      "sort": "distribution",
+      "level": "L1",
+      "substrate": "probabilistic",
+      "mode": "definition",
+      "scope": {
+        "world": "synthetic:component",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "variables": [
+          "var:A",
+          "var:B"
+        ],
+        "p_one": [
+          0.5,
+          0.5
+        ]
+      },
+      "about": [],
+      "provenance": {
+        "sources": [],
+        "derived_from": [
+          "model:positive"
+        ],
+        "assumptions": []
+      },
+      "epistemic_status": "stipulated",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "current_marginals",
+          "support": "exact",
+          "conditions": "At this snapshot only."
+        },
+        {
+          "operation": "cross_variable_update",
+          "support": "bounded",
+          "conditions": "One known likelihood; use all compatible joints."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "P(A=1)",
+          "P(B=1)"
+        ],
+        "discarded": [
+          "joint dependence",
+          "unique cross-variable evidence response"
+        ],
+        "recoverability": "bounded_only",
+        "basis": "named binary marginals",
+        "precision": "float64",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "evidence:report1",
+      "sort": "expression",
+      "level": "L0",
+      "substrate": "symbolic",
+      "mode": "report",
+      "scope": {
+        "world": "synthetic:component",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "sensor_report",
+        "text": "The signal detector fired."
+      },
+      "about": [
+        "var:B"
+      ],
+      "provenance": {
+        "sources": [
+          "fixture:source"
+        ],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "recorded",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "factor:report1",
+      "sort": "model",
+      "level": "L3",
+      "substrate": "symbolic",
+      "mode": "hypothesis",
+      "scope": {
+        "world": "synthetic:component",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "likelihood",
+        "variable": "var:B",
+        "weights": [
+          0.1,
+          0.9
+        ],
+        "evidence_id": "evidence:report1"
+      },
+      "about": [],
+      "provenance": {
+        "sources": [],
+        "derived_from": [
+          "evidence:report1"
+        ],
+        "assumptions": [
+          "Measurement likelihood stipulated by the example."
+        ]
+      },
+      "epistemic_status": "stipulated",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "model:bayes",
+      "sort": "model",
+      "level": "L3",
+      "substrate": "executable",
+      "mode": "definition",
+      "scope": {
+        "world": "synthetic:component",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "update_rule",
+        "rule": "posterior(s) proportional to prior(s) * likelihood(s)",
+        "not_causal": true
+      },
+      "about": [
+        "model:positive",
+        "factor:report1"
+      ],
+      "provenance": {
+        "sources": [],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "stipulated",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "model:response",
+      "sort": "model",
+      "level": "L3",
+      "substrate": "probabilistic",
+      "mode": "definition",
+      "scope": {
+        "world": "synthetic:component",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "sensitivity",
+        "output": "P(A=1)",
+        "perturbation": "log likelihood ratio on B",
+        "anchor": {
+          "pA": 0.5,
+          "pB": 0.5
+        },
+        "derivative": 0.2,
+        "basis": "binary evidence tilt",
+        "validity": "local approximation; refresh using model-conditional remainder bound"
+      },
+      "about": [],
+      "provenance": {
+        "sources": [],
+        "derived_from": [
+          "model:positive"
+        ],
+        "assumptions": []
+      },
+      "epistemic_status": "stipulated",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "schema:binary_evidence",
+      "sort": "model",
+      "level": "L4",
+      "substrate": "symbolic",
+      "mode": "definition",
+      "scope": {
+        "world": "synthetic:component",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "schema",
+        "slots": [
+          "binary target",
+          "binary signal",
+          "dependence parameter",
+          "source likelihood"
+        ],
+        "transfer_conditions": [
+          "roles and state meanings explicitly mapped",
+          "likelihood semantics compatible",
+          "dependence estimated or stipulated in target domain"
+        ],
+        "not_implemented": "Learning or cross-domain validation."
+      },
+      "about": [
+        "model:bayes"
+      ],
+      "provenance": {
+        "sources": [],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "stipulated",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "sensor:temperature_trace",
+      "sort": "expression",
+      "level": "L0",
+      "substrate": "symbolic",
+      "mode": "report",
+      "scope": {
+        "world": "synthetic:calibration",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": "degC"
+      },
+      "payload": {
+        "kind": "measurement_record",
+        "value": 80,
+        "unit": "degC",
+        "quantity": "reported_temperature"
+      },
+      "about": [],
+      "provenance": {
+        "sources": [
+          "fixture:source"
+        ],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "recorded",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "model:calibration",
+      "sort": "model",
+      "level": "L3",
+      "substrate": "symbolic",
+      "mode": "definition",
+      "scope": {
+        "world": "synthetic:calibration",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": "degC"
+      },
+      "payload": {
+        "kind": "calibration",
+        "offset": 5,
+        "unit": "degC",
+        "rule": "corrected = reported - offset"
+      },
+      "about": [],
+      "provenance": {
+        "sources": [],
+        "derived_from": [],
+        "assumptions": [
+          "Offset is stipulated exact for this fixture; measurement uncertainty not modeled."
+        ]
+      },
+      "epistemic_status": "stipulated",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "claim:temperature",
+      "sort": "expression",
+      "level": "L1",
+      "substrate": "symbolic",
+      "mode": "assertion",
+      "scope": {
+        "world": "synthetic:calibration",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": "degC"
+      },
+      "payload": {
+        "kind": "measurement_estimate",
+        "value": 75,
+        "unit": "degC",
+        "quantity": "corrected_temperature"
+      },
+      "about": [],
+      "provenance": {
+        "sources": [],
+        "derived_from": [
+          "sensor:temperature_trace",
+          "model:calibration"
+        ],
+        "assumptions": []
+      },
+      "epistemic_status": "inferred",
+      "uncertainty": {
+        "kind": "unknown",
+        "detail": "Numerical correction is specified; real measurement error is not estimated."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "story:book",
+      "sort": "referent",
+      "level": "L1",
+      "substrate": "symbolic",
+      "mode": "definition",
+      "scope": {
+        "world": "synthetic:quotation",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "book_in_fixture"
+      },
+      "about": [],
+      "provenance": {
+        "sources": [],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "stipulated",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "story:dragon_claim",
+      "sort": "expression",
+      "level": "L1",
+      "substrate": "symbolic",
+      "mode": "fiction",
+      "scope": {
+        "world": "fiction:storybook",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "proposition",
+        "text": "A dragon lives under the bridge."
+      },
+      "about": [],
+      "provenance": {
+        "sources": [],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "stipulated",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "story:quotation",
+      "sort": "expression",
+      "level": "L0",
+      "substrate": "symbolic",
+      "mode": "quotation",
+      "scope": {
+        "world": "synthetic:quotation",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "quotation",
+        "quoted_content": "story:dragon_claim",
+        "text": "The book says: A dragon lives under the bridge."
+      },
+      "about": [
+        "story:book",
+        "story:dragon_claim"
+      ],
+      "provenance": {
+        "sources": [],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "recorded",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "robot:door_opener",
+      "sort": "referent",
+      "level": "L1",
+      "substrate": "symbolic",
+      "mode": "definition",
+      "scope": {
+        "world": "synthetic:door",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "robot"
+      },
+      "about": [],
+      "provenance": {
+        "sources": [],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "stipulated",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "action:open_door",
+      "sort": "process",
+      "level": "L1",
+      "substrate": "symbolic",
+      "mode": "definition",
+      "scope": {
+        "world": "synthetic:door",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "action_schema",
+        "actor": "robot:door_opener",
+        "effect": "door open"
+      },
+      "about": [],
+      "provenance": {
+        "sources": [],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "stipulated",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "model:door_ability",
+      "sort": "model",
+      "level": "L3",
+      "substrate": "symbolic",
+      "mode": "definition",
+      "scope": {
+        "world": "synthetic:door",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "capacity",
+        "can_execute": "action:open_door"
+      },
+      "about": [
+        "robot:door_opener",
+        "action:open_door"
+      ],
+      "provenance": {
+        "sources": [],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "stipulated",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "norm:maintenance",
+      "sort": "constraint",
+      "level": "L2",
+      "substrate": "symbolic",
+      "mode": "norm",
+      "scope": {
+        "world": "synthetic:door",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "norm",
+        "authority_label": "Maintenance rule stipulated by this fixture",
+        "prohibited_action": "action:open_door",
+        "condition": "maintenance active"
+      },
+      "about": [
+        "action:open_door"
+      ],
+      "provenance": {
+        "sources": [],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "not_truth_apt",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "value:open_door",
+      "sort": "valuation",
+      "level": "L1",
+      "substrate": "symbolic",
+      "mode": "preference",
+      "scope": {
+        "world": "synthetic:door",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "preference",
+        "agent": "robot:door_opener",
+        "preferred_action": "action:open_door"
+      },
+      "about": [
+        "action:open_door"
+      ],
+      "provenance": {
+        "sources": [],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "not_truth_apt",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "inventoryX:item7",
+      "sort": "referent",
+      "level": "L1",
+      "substrate": "symbolic",
+      "mode": "definition",
+      "scope": {
+        "world": "synthetic:inventory",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "stock_item",
+        "display_name": "Item 7"
+      },
+      "about": [],
+      "provenance": {
+        "sources": [],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "stipulated",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "inventoryY:item7",
+      "sort": "referent",
+      "level": "L1",
+      "substrate": "symbolic",
+      "mode": "definition",
+      "scope": {
+        "world": "synthetic:inventory",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "stock_item",
+        "display_name": "Item 7"
+      },
+      "about": [],
+      "provenance": {
+        "sources": [],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "stipulated",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "report:red",
+      "sort": "expression",
+      "level": "L1",
+      "substrate": "symbolic",
+      "mode": "report",
+      "scope": {
+        "world": "synthetic:inventory",
+        "perspective": "example:observer",
+        "valid_time": "example:day1",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "color_report",
+        "value": "red"
+      },
+      "about": [
+        "inventoryX:item7"
+      ],
+      "provenance": {
+        "sources": [
+          "fixture:source"
+        ],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "withdrawn",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "event:withdrawal",
+      "sort": "process",
+      "level": "L0",
+      "substrate": "symbolic",
+      "mode": "report",
+      "scope": {
+        "world": "synthetic:inventory",
+        "perspective": "example:observer",
+        "valid_time": "example:day2",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "support_withdrawal",
+        "reason": "Reporter corrected the earlier report; historical report retained."
+      },
+      "about": [
+        "report:red"
+      ],
+      "provenance": {
+        "sources": [],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "recorded",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "claim:blue",
+      "sort": "expression",
+      "level": "L1",
+      "substrate": "symbolic",
+      "mode": "report",
+      "scope": {
+        "world": "synthetic:inventory",
+        "perspective": "example:observer",
+        "valid_time": "example:day2",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "color_report",
+        "value": "blue"
+      },
+      "about": [
+        "inventoryX:item7"
+      ],
+      "provenance": {
+        "sources": [
+          "fixture:source"
+        ],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "reported",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    },
+    {
+      "id": "relation:parity",
+      "sort": "relation",
+      "level": "L2",
+      "substrate": "graph",
+      "mode": "definition",
+      "scope": {
+        "world": "synthetic:parity",
+        "perspective": "example:observer",
+        "valid_time": "example:step0",
+        "recorded_time": "2026-11-29",
+        "units": null
+      },
+      "payload": {
+        "kind": "n_ary_relation",
+        "predicate": "XOR",
+        "local_variables": {
+          "A": [
+            0,
+            1
+          ],
+          "B": [
+            0,
+            1
+          ],
+          "C": [
+            0,
+            1
+          ]
+        },
+        "arguments": [
+          {
+            "role": "input_a",
+            "variable": "A"
+          },
+          {
+            "role": "input_b",
+            "variable": "B"
+          },
+          {
+            "role": "output",
+            "variable": "C"
+          }
+        ],
+        "arity": 3,
+        "constraint": "C = A xor B"
+      },
+      "about": [],
+      "provenance": {
+        "sources": [],
+        "derived_from": [],
+        "assumptions": []
+      },
+      "epistemic_status": "stipulated",
+      "uncertainty": {
+        "kind": "not_applicable",
+        "detail": "This record is a definition or historical trace, not a calibrated estimate."
+      },
+      "capabilities": [
+        {
+          "operation": "read_typed_content",
+          "support": "declarative",
+          "conditions": "Requires declared context; no truth inference from record presence."
+        }
+      ],
+      "loss": {
+        "retained": [
+          "the explicitly encoded content"
+        ],
+        "discarded": [
+          "unrecorded details are unknown"
+        ],
+        "recoverability": "not_applicable",
+        "basis": "declared symbolic vocabulary",
+        "precision": "as encoded",
+        "recoverability_scope": "payload_only"
+      },
+      "version": 1
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge:projection",
+      "predicate": "abstracts",
+      "arguments": [
+        {
+          "role": "view",
+          "ref": "view:marginals"
+        },
+        {
+          "role": "source",
+          "ref": "model:positive"
+        }
+      ],
+      "scope": "synthetic:component",
+      "epistemic_status": "stipulated",
+      "evidence": []
+    },
+    {
+      "id": "edge:encoding",
+      "predicate": "derived_from",
+      "arguments": [
+        {
+          "role": "result",
+          "ref": "model:spectrum"
+        },
+        {
+          "role": "source",
+          "ref": "model:positive"
+        }
+      ],
+      "scope": "synthetic:component",
+      "epistemic_status": "stipulated",
+      "evidence": []
+    },
+    {
+      "id": "edge:calibration",
+      "predicate": "derived_from",
+      "arguments": [
+        {
+          "role": "estimate",
+          "ref": "claim:temperature"
+        },
+        {
+          "role": "raw_report",
+          "ref": "sensor:temperature_trace"
+        },
+        {
+          "role": "calibration",
+          "ref": "model:calibration"
+        }
+      ],
+      "scope": "synthetic:calibration",
+      "epistemic_status": "stipulated",
+      "evidence": []
+    },
+    {
+      "id": "edge:ability",
+      "predicate": "enables",
+      "arguments": [
+        {
+          "role": "capacity_model",
+          "ref": "model:door_ability"
+        },
+        {
+          "role": "action",
+          "ref": "action:open_door"
+        }
+      ],
+      "scope": "synthetic:door",
+      "epistemic_status": "stipulated",
+      "evidence": []
+    },
+    {
+      "id": "edge:preference",
+      "predicate": "prefers",
+      "arguments": [
+        {
+          "role": "agent",
+          "ref": "robot:door_opener"
+        },
+        {
+          "role": "action",
+          "ref": "action:open_door"
+        },
+        {
+          "role": "valuation",
+          "ref": "value:open_door"
+        }
+      ],
+      "scope": "synthetic:door",
+      "epistemic_status": "stipulated",
+      "evidence": []
+    },
+    {
+      "id": "edge:withdrawal",
+      "predicate": "withdraws",
+      "arguments": [
+        {
+          "role": "event",
+          "ref": "event:withdrawal"
+        },
+        {
+          "role": "claim",
+          "ref": "report:red"
+        }
+      ],
+      "scope": "synthetic:inventory",
+      "epistemic_status": "stipulated",
+      "evidence": [
+        "event:withdrawal"
+      ]
+    }
+  ]
+}

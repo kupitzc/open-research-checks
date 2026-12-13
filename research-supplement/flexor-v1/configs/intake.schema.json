@@ -1,0 +1,1693 @@
+{
+  "$defs": {
+    "Claim": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "mode": {
+          "default": "report",
+          "enum": [
+            "definition",
+            "observation",
+            "assertion",
+            "report",
+            "hypothesis",
+            "prediction",
+            "question",
+            "instruction",
+            "norm",
+            "preference",
+            "quotation",
+            "fiction"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "valid_time": {
+          "$ref": "#/$defs/TimeValue"
+        },
+        "kind": {
+          "const": "claim",
+          "default": "claim",
+          "title": "Kind",
+          "type": "string"
+        },
+        "predicate": {
+          "title": "Predicate",
+          "type": "string"
+        },
+        "arguments": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Arguments",
+          "type": "object"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "polarity": {
+          "default": true,
+          "title": "Polarity",
+          "type": "boolean"
+        },
+        "reliability": {
+          "const": "unspecified",
+          "default": "unspecified",
+          "title": "Reliability",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "predicate",
+        "arguments",
+        "text"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "Constraint": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "mode": {
+          "default": "definition",
+          "enum": [
+            "definition",
+            "observation",
+            "assertion",
+            "report",
+            "hypothesis",
+            "prediction",
+            "question",
+            "instruction",
+            "norm",
+            "preference",
+            "quotation",
+            "fiction"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "valid_time": {
+          "$ref": "#/$defs/TimeValue"
+        },
+        "kind": {
+          "const": "constraint",
+          "default": "constraint",
+          "title": "Kind",
+          "type": "string"
+        },
+        "predicate": {
+          "title": "Predicate",
+          "type": "string"
+        },
+        "arguments": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Arguments",
+          "type": "object"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "predicate",
+        "arguments",
+        "text"
+      ],
+      "title": "Constraint",
+      "type": "object"
+    },
+    "Entity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "mode": {
+          "default": "definition",
+          "enum": [
+            "definition",
+            "observation",
+            "assertion",
+            "report",
+            "hypothesis",
+            "prediction",
+            "question",
+            "instruction",
+            "norm",
+            "preference",
+            "quotation",
+            "fiction"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "valid_time": {
+          "$ref": "#/$defs/TimeValue"
+        },
+        "kind": {
+          "const": "entity",
+          "default": "entity",
+          "title": "Kind",
+          "type": "string"
+        },
+        "entity_type": {
+          "default": "physical_entity",
+          "title": "Entity Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Entity",
+      "type": "object"
+    },
+    "FiniteFactor": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "mode": {
+          "default": "definition",
+          "enum": [
+            "definition",
+            "observation",
+            "assertion",
+            "report",
+            "hypothesis",
+            "prediction",
+            "question",
+            "instruction",
+            "norm",
+            "preference",
+            "quotation",
+            "fiction"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "valid_time": {
+          "$ref": "#/$defs/TimeValue"
+        },
+        "kind": {
+          "const": "factor",
+          "default": "factor",
+          "title": "Kind",
+          "type": "string"
+        },
+        "axes": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Axes",
+          "type": "array"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Values",
+          "type": "array"
+        },
+        "role": {
+          "default": "distribution",
+          "enum": [
+            "distribution",
+            "potential",
+            "likelihood_model"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "domains": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domains"
+        },
+        "causal": {
+          "default": false,
+          "title": "Causal",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "axes",
+        "values"
+      ],
+      "title": "FiniteFactor",
+      "type": "object"
+    },
+    "FiniteObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "mode": {
+          "default": "observation",
+          "enum": [
+            "definition",
+            "observation",
+            "assertion",
+            "report",
+            "hypothesis",
+            "prediction",
+            "question",
+            "instruction",
+            "norm",
+            "preference",
+            "quotation",
+            "fiction"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "valid_time": {
+          "$ref": "#/$defs/TimeValue"
+        },
+        "kind": {
+          "const": "finite_observation",
+          "default": "finite_observation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "axes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Axes",
+          "type": "array"
+        },
+        "values": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/JsonValue"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Values"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "dependence": {
+          "default": "unknown",
+          "enum": [
+            "independent",
+            "unknown"
+          ],
+          "title": "Dependence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "FiniteObservation",
+      "type": "object"
+    },
+    "GaussianModel": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "mode": {
+          "default": "definition",
+          "enum": [
+            "definition",
+            "observation",
+            "assertion",
+            "report",
+            "hypothesis",
+            "prediction",
+            "question",
+            "instruction",
+            "norm",
+            "preference",
+            "quotation",
+            "fiction"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "valid_time": {
+          "$ref": "#/$defs/TimeValue"
+        },
+        "kind": {
+          "const": "gaussian_model",
+          "default": "gaussian_model",
+          "title": "Kind",
+          "type": "string"
+        },
+        "initial_mean": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Initial Mean",
+          "type": "array"
+        },
+        "initial_cov": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Initial Cov",
+          "type": "array"
+        },
+        "A": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "A",
+          "type": "array"
+        },
+        "Q": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Q",
+          "type": "array"
+        },
+        "H": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "H",
+          "type": "array"
+        },
+        "R": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "R",
+          "type": "array"
+        },
+        "start_time": {
+          "default": 0,
+          "title": "Start Time",
+          "type": "integer"
+        },
+        "step": {
+          "default": 1.0,
+          "exclusiveMinimum": 0,
+          "title": "Step",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "timestep_unit": {
+          "default": "s",
+          "title": "Timestep Unit",
+          "type": "string"
+        },
+        "axes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Axes",
+          "type": "array"
+        },
+        "measurement_axes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Measurement Axes",
+          "type": "array"
+        },
+        "B": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "B"
+        }
+      },
+      "required": [
+        "id",
+        "initial_mean",
+        "initial_cov",
+        "A",
+        "Q",
+        "H",
+        "R",
+        "unit"
+      ],
+      "title": "GaussianModel",
+      "type": "object"
+    },
+    "GaussianObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "mode": {
+          "default": "observation",
+          "enum": [
+            "definition",
+            "observation",
+            "assertion",
+            "report",
+            "hypothesis",
+            "prediction",
+            "question",
+            "instruction",
+            "norm",
+            "preference",
+            "quotation",
+            "fiction"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "valid_time": {
+          "$ref": "#/$defs/TimeValue"
+        },
+        "kind": {
+          "const": "gaussian_observation",
+          "default": "gaussian_observation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "time": {
+          "title": "Time",
+          "type": "integer"
+        },
+        "value": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Value",
+          "type": "array"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "dependence": {
+          "default": "unknown",
+          "enum": [
+            "independent",
+            "unknown"
+          ],
+          "title": "Dependence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "model",
+        "time",
+        "value",
+        "unit"
+      ],
+      "title": "GaussianObservation",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "LinearMechanism": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "mode": {
+          "default": "definition",
+          "enum": [
+            "definition",
+            "observation",
+            "assertion",
+            "report",
+            "hypothesis",
+            "prediction",
+            "question",
+            "instruction",
+            "norm",
+            "preference",
+            "quotation",
+            "fiction"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "valid_time": {
+          "$ref": "#/$defs/TimeValue"
+        },
+        "kind": {
+          "const": "regression_model",
+          "default": "regression_model",
+          "title": "Kind",
+          "type": "string"
+        },
+        "prior": {
+          "$ref": "#/$defs/NIGPrior"
+        },
+        "features": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Features",
+          "type": "array"
+        },
+        "feature_units": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Feature Units",
+          "type": "array"
+        },
+        "y_unit": {
+          "title": "Y Unit",
+          "type": "string"
+        },
+        "shared_scope": {
+          "title": "Shared Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "prior",
+        "features",
+        "feature_units",
+        "y_unit",
+        "shared_scope"
+      ],
+      "title": "LinearMechanism",
+      "type": "object"
+    },
+    "MechanismInstance": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "mode": {
+          "default": "definition",
+          "enum": [
+            "definition",
+            "observation",
+            "assertion",
+            "report",
+            "hypothesis",
+            "prediction",
+            "question",
+            "instruction",
+            "norm",
+            "preference",
+            "quotation",
+            "fiction"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "valid_time": {
+          "$ref": "#/$defs/TimeValue"
+        },
+        "kind": {
+          "const": "mechanism_instance",
+          "default": "mechanism_instance",
+          "title": "Kind",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "role_map": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Role Map",
+          "type": "object"
+        },
+        "feature_units": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Feature Units",
+          "type": "array"
+        },
+        "y_unit": {
+          "title": "Y Unit",
+          "type": "string"
+        },
+        "shared_parameters": {
+          "title": "Shared Parameters",
+          "type": "boolean"
+        },
+        "shared_scope": {
+          "title": "Shared Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "model",
+        "role_map",
+        "feature_units",
+        "y_unit",
+        "shared_parameters",
+        "shared_scope"
+      ],
+      "title": "MechanismInstance",
+      "type": "object"
+    },
+    "NIGPrior": {
+      "additionalProperties": false,
+      "properties": {
+        "mean": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Mean",
+          "type": "array"
+        },
+        "precision": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Precision",
+          "type": "array"
+        },
+        "shape": {
+          "exclusiveMinimum": 0,
+          "title": "Shape",
+          "type": "number"
+        },
+        "scale": {
+          "exclusiveMinimum": 0,
+          "title": "Scale",
+          "type": "number"
+        }
+      },
+      "required": [
+        "mean",
+        "precision",
+        "shape",
+        "scale"
+      ],
+      "title": "NIGPrior",
+      "type": "object"
+    },
+    "RawExpression": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "mode": {
+          "default": "report",
+          "enum": [
+            "definition",
+            "observation",
+            "assertion",
+            "report",
+            "hypothesis",
+            "prediction",
+            "question",
+            "instruction",
+            "norm",
+            "preference",
+            "quotation",
+            "fiction"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "valid_time": {
+          "$ref": "#/$defs/TimeValue"
+        },
+        "kind": {
+          "const": "expression",
+          "default": "expression",
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "unresolved_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unresolved Reason"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "RawExpression",
+      "type": "object"
+    },
+    "RegressionObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "mode": {
+          "default": "observation",
+          "enum": [
+            "definition",
+            "observation",
+            "assertion",
+            "report",
+            "hypothesis",
+            "prediction",
+            "question",
+            "instruction",
+            "norm",
+            "preference",
+            "quotation",
+            "fiction"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "valid_time": {
+          "$ref": "#/$defs/TimeValue"
+        },
+        "kind": {
+          "const": "regression_observation",
+          "default": "regression_observation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "x": {
+          "items": {
+            "type": "number"
+          },
+          "title": "X",
+          "type": "array"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "x_units": {
+          "items": {
+            "type": "string"
+          },
+          "title": "X Units",
+          "type": "array"
+        },
+        "y_unit": {
+          "title": "Y Unit",
+          "type": "string"
+        },
+        "dependence": {
+          "default": "unknown",
+          "enum": [
+            "independent",
+            "unknown"
+          ],
+          "title": "Dependence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "model",
+        "x",
+        "y",
+        "x_units",
+        "y_unit"
+      ],
+      "title": "RegressionObservation",
+      "type": "object"
+    },
+    "RelationTuple": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "mode": {
+          "default": "definition",
+          "enum": [
+            "definition",
+            "observation",
+            "assertion",
+            "report",
+            "hypothesis",
+            "prediction",
+            "question",
+            "instruction",
+            "norm",
+            "preference",
+            "quotation",
+            "fiction"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "valid_time": {
+          "$ref": "#/$defs/TimeValue"
+        },
+        "kind": {
+          "const": "relation",
+          "default": "relation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "predicate": {
+          "title": "Predicate",
+          "type": "string"
+        },
+        "arguments": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "minProperties": 1,
+          "title": "Arguments",
+          "type": "object"
+        },
+        "role_types": {
+          "additionalProperties": {
+            "enum": [
+              "referent",
+              "variable",
+              "relation",
+              "process",
+              "constraint",
+              "distribution",
+              "model",
+              "valuation",
+              "expression"
+            ],
+            "type": "string"
+          },
+          "title": "Role Types",
+          "type": "object"
+        },
+        "causal_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Causal Model"
+        }
+      },
+      "required": [
+        "id",
+        "predicate",
+        "arguments"
+      ],
+      "title": "RelationTuple",
+      "type": "object"
+    },
+    "TimeValue": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "unknown",
+            "instant",
+            "interval",
+            "step",
+            "opaque_legacy"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "raw": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw"
+        }
+      },
+      "title": "TimeValue",
+      "type": "object"
+    },
+    "Valuation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "mode": {
+          "default": "preference",
+          "enum": [
+            "definition",
+            "observation",
+            "assertion",
+            "report",
+            "hypothesis",
+            "prediction",
+            "question",
+            "instruction",
+            "norm",
+            "preference",
+            "quotation",
+            "fiction"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "valid_time": {
+          "$ref": "#/$defs/TimeValue"
+        },
+        "kind": {
+          "const": "valuation",
+          "default": "valuation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "agent": {
+          "title": "Agent",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "default": "1",
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "agent",
+        "target",
+        "value"
+      ],
+      "title": "Valuation",
+      "type": "object"
+    },
+    "VariableDomain": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "mode": {
+          "default": "definition",
+          "enum": [
+            "definition",
+            "observation",
+            "assertion",
+            "report",
+            "hypothesis",
+            "prediction",
+            "question",
+            "instruction",
+            "norm",
+            "preference",
+            "quotation",
+            "fiction"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "valid_time": {
+          "$ref": "#/$defs/TimeValue"
+        },
+        "kind": {
+          "const": "variable",
+          "default": "variable",
+          "title": "Kind",
+          "type": "string"
+        },
+        "domain": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "minItems": 2,
+          "title": "Domain",
+          "type": "array"
+        },
+        "unit": {
+          "default": "1",
+          "title": "Unit",
+          "type": "string"
+        },
+        "entity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entity"
+        }
+      },
+      "required": [
+        "id",
+        "domain"
+      ],
+      "title": "VariableDomain",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "operations": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "claim": "#/$defs/Claim",
+            "constraint": "#/$defs/Constraint",
+            "entity": "#/$defs/Entity",
+            "expression": "#/$defs/RawExpression",
+            "factor": "#/$defs/FiniteFactor",
+            "finite_observation": "#/$defs/FiniteObservation",
+            "gaussian_model": "#/$defs/GaussianModel",
+            "gaussian_observation": "#/$defs/GaussianObservation",
+            "mechanism_instance": "#/$defs/MechanismInstance",
+            "regression_model": "#/$defs/LinearMechanism",
+            "regression_observation": "#/$defs/RegressionObservation",
+            "relation": "#/$defs/RelationTuple",
+            "valuation": "#/$defs/Valuation",
+            "variable": "#/$defs/VariableDomain"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/Entity"
+          },
+          {
+            "$ref": "#/$defs/VariableDomain"
+          },
+          {
+            "$ref": "#/$defs/FiniteFactor"
+          },
+          {
+            "$ref": "#/$defs/FiniteObservation"
+          },
+          {
+            "$ref": "#/$defs/GaussianModel"
+          },
+          {
+            "$ref": "#/$defs/GaussianObservation"
+          },
+          {
+            "$ref": "#/$defs/LinearMechanism"
+          },
+          {
+            "$ref": "#/$defs/RegressionObservation"
+          },
+          {
+            "$ref": "#/$defs/MechanismInstance"
+          },
+          {
+            "$ref": "#/$defs/Claim"
+          },
+          {
+            "$ref": "#/$defs/RelationTuple"
+          },
+          {
+            "$ref": "#/$defs/Constraint"
+          },
+          {
+            "$ref": "#/$defs/Valuation"
+          },
+          {
+            "$ref": "#/$defs/RawExpression"
+          }
+        ]
+      },
+      "minItems": 1,
+      "title": "Operations",
+      "type": "array"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source"
+    },
+    "copied_from": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Copied From"
+    }
+  },
+  "required": [
+    "operations"
+  ],
+  "title": "IntakeDocument",
+  "type": "object"
+}

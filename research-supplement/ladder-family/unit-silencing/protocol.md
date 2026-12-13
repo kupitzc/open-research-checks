@@ -1,0 +1,17 @@
+# Predicting a circuit intervention on the six-vertex ladder
+
+This local prospective pilot tests a first-order route map. It uses the published R34 ladder truth function and a newly fitted small neural network. We have previously seen the ladder proof and the intact truth table. At design time the networks have not been trained and no ablation outputs have been inspected. There is no implementation of the external CORTEX mapper in this experiment.
+
+## Frozen choices
+
+1. Enumerate all 8,192 binary inputs, with the six exterior signals in the low bits and the seven internal edges above them. Cross-check vertex coverage against the released sixteen-gate circuit at every input. Fit only on 6,144 masks drawn without replacement by NumPy PCG64 seed 20261212. The other 2,048 masks are the common holdout for all three runs.
+2. Give the network only the 13 input bits and the binary coverage label. Train a 13–32–16–1 ReLU network, using centered inputs (−1,+1), He initialization, binary cross-entropy, Adam (0.002, 0.9, 0.999, epsilon 1e-8), mini-batches of 128, and 180 full epochs. Use seeds 41, 42, 43, a separate model for each, with no early stopping or retries. Include every seed whatever its accuracy. Classify a logit of zero as positive.
+3. Use the intact network to pick one unit in its first hidden layer per seed. For each candidate compute its activation times the derivative of the output logit with respect to that activation. Select the unit with the largest mean absolute product over training masks, breaking ties by lower unit index. The mapped route is that unit and its paths through the active second hidden layer to the output.
+4. On every input, subtract that unit’s activation-times-derivative from the intact logit and predict a flip if the predicted sign changes. This freezes the intact downstream ReLU gates for the prediction. The later intervention zeros the selected activation and recomputes all downstream gates. The two procedures can disagree. No silenced-network queries are allowed before forecasts for all three seeds have been saved and hashed.
+5. Compare to an equal-budget margin baseline. Within holdout and training sets separately, let K equal the mapper’s number of predicted flips and pick the K intact logits closest to zero (ties by mask ID). Also report predicting no flips. For each intervention the target is disagreement with the *intact network’s decision*, including cases where its decision was wrong about the ladder.
+6. Primary endpoint is the positive-class F1 on the 2,048 unseen masks for each seed. A tie does not count as a win. Report the three comparisons separately. Also report all-input counts, precision and recall, intact accuracy against the ladder, and the no-flip accuracy. Empty precision, recall and F1 denominators score zero. The three fits share a holdout and are not three independent datasets.
+7. Save weights, forecasts, mask split, unit selections and a SHA-256 manifest before the reveal. Verify the hashes on reveal. Count changes in downstream activation patterns as a mechanism diagnostic. The pilot measures this local approximation on one function and architecture. No claim of a recovered minimum Boolean circuit or a score for the external mapper follows from its outcome.
+
+## Source
+
+The reference net is the published [R34 ladder replay kit](https://kupitzc.github.io/blog/measurement-and-choice/Kupitz_ladder_and_cube_proof.zip), member `ladder16.json`, SHA-256 `a406df590e3361ac4f44ee1349067bbc4caad707c037236159e7018b20c55d0a`.

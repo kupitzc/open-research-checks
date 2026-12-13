@@ -1,0 +1,2849 @@
+{
+  "source_commit": "012d6bbfe3bdc3569bdbc9f51c4afca89251e0eb",
+  "files": [
+    {
+      "path": "ladder-family/check.py",
+      "source": "research/r34_four_cube/check.py",
+      "member": null,
+      "source_sha256": "0bdd3975f4b2cfcc70a3008793e5d99b990cd6405664bb99aa963830074e1abe",
+      "sha256": "0bdd3975f4b2cfcc70a3008793e5d99b990cd6405664bb99aa963830074e1abe",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/circuit.json",
+      "source": "research/r34_four_cube/circuit.json",
+      "member": null,
+      "source_sha256": "f2461a80ef7cd7887dcc842d9079823b663736268d3212dc0fe326cfb84a4ad1",
+      "sha256": "f2461a80ef7cd7887dcc842d9079823b663736268d3212dc0fe326cfb84a4ad1",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/exhaustive.py",
+      "source": "research/r34_four_cube/exhaustive.py",
+      "member": null,
+      "source_sha256": "d970560f35d3234bd3e3b9264c2c99df61476e9f9133a75352c14c8bbdba6ff5",
+      "sha256": "d970560f35d3234bd3e3b9264c2c99df61476e9f9133a75352c14c8bbdba6ff5",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round2/certificate.json",
+      "source": "research/r34_four_cube/round2/certificate.json",
+      "member": null,
+      "source_sha256": "cee8ce7a5e6ae6580a5be247fea3904be8d73a3a62f4c06d1e74e4f39ed7bb23",
+      "sha256": "cee8ce7a5e6ae6580a5be247fea3904be8d73a3a62f4c06d1e74e4f39ed7bb23",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round2/replay_lower.py",
+      "source": "research/r34_four_cube/round2/replay_lower.py",
+      "member": null,
+      "source_sha256": "356d39749cc809a04244fca5532f91cea8982b2ff30084bad48b383a34511957",
+      "sha256": "356d39749cc809a04244fca5532f91cea8982b2ff30084bad48b383a34511957",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round3/beam.py",
+      "source": "research/r34_four_cube/round3/beam.py",
+      "member": null,
+      "source_sha256": "cfdedbf42674caa495da8832cfd0fa0f114b81a84a72860a180813a2b6e81580",
+      "sha256": "cfdedbf42674caa495da8832cfd0fa0f114b81a84a72860a180813a2b6e81580",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round3/logic_results.json",
+      "source": "research/r34_four_cube/round3/logic_results.json",
+      "member": null,
+      "source_sha256": "4b30ca866d4ea17f73b6b78a38f8079412545ea7b8ef5456efc332e40a5f2187",
+      "sha256": "4b30ca866d4ea17f73b6b78a38f8079412545ea7b8ef5456efc332e40a5f2187",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round3/logic_sweep.py",
+      "source": "research/r34_four_cube/round3/logic_sweep.py",
+      "member": null,
+      "source_sha256": "e3eb46ad5668b38aa825e3beb2ef8dd473e6fbe03fe67766871e57cdf9cb5833",
+      "sha256": "e3eb46ad5668b38aa825e3beb2ef8dd473e6fbe03fe67766871e57cdf9cb5833",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round3/shannon.py",
+      "source": "research/r34_four_cube/round3/shannon.py",
+      "member": null,
+      "source_sha256": "87c151304886bdbcb06a7a00cc29be3218a3e8830b793a54487f92d726283bb8",
+      "sha256": "87c151304886bdbcb06a7a00cc29be3218a3e8830b793a54487f92d726283bb8",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round3/sweep.py",
+      "source": "research/r34_four_cube/round3/sweep.py",
+      "member": null,
+      "source_sha256": "01918d522a808cf190378309ec745bb8ca268de3d344445bac72d8918a444fe1",
+      "sha256": "01918d522a808cf190378309ec745bb8ca268de3d344445bac72d8918a444fe1",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round3/upper.json",
+      "source": "research/r34_four_cube/round3/upper.json",
+      "member": null,
+      "source_sha256": "f8149ffd0a461b406e220a0e00ad37dc5ccc0ed708555ce93bd1de95904b8e3e",
+      "sha256": "f8149ffd0a461b406e220a0e00ad37dc5ccc0ed708555ce93bd1de95904b8e3e",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round4/PROOF45.md",
+      "source": "research/r34_four_cube/round4/PROOF45.md",
+      "member": null,
+      "source_sha256": "80b0330f9419d69ae748f3a04879c42bbad7e88c88da5ec94b780655b5b3a374",
+      "sha256": "80b0330f9419d69ae748f3a04879c42bbad7e88c88da5ec94b780655b5b3a374",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round4/certificate45.json",
+      "source": "research/r34_four_cube/round4/certificate45.json",
+      "member": null,
+      "source_sha256": "4d1fcc05413f9d771a4882cd416fdd40ff16cbe996946d019d6d1cc6a08d87dd",
+      "sha256": "4d1fcc05413f9d771a4882cd416fdd40ff16cbe996946d019d6d1cc6a08d87dd",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round4/check_ladder.py",
+      "source": "research/r34_four_cube/round4/check_ladder.py",
+      "member": null,
+      "source_sha256": "b5fbc6e07861e2e07e7af0cdcab20372a80927d05c9559548f7b57a7beea2f8a",
+      "sha256": "b5fbc6e07861e2e07e7af0cdcab20372a80927d05c9559548f7b57a7beea2f8a",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round4/check_phased.py",
+      "source": "research/r34_four_cube/round4/check_phased.py",
+      "member": null,
+      "source_sha256": "b5ba99a14389256cec4bedfdb25a25f5e1c2f102faf0dba243e036a83e847c14",
+      "sha256": "b5ba99a14389256cec4bedfdb25a25f5e1c2f102faf0dba243e036a83e847c14",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round4/cube_ladder.json",
+      "source": "research/r34_four_cube/round4/cube_ladder.json",
+      "member": null,
+      "source_sha256": "891939a20713eb971eaba32c2c38a6504414224a45f4a41efe3ad12e5c822f34",
+      "sha256": "891939a20713eb971eaba32c2c38a6504414224a45f4a41efe3ad12e5c822f34",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round4/exhaustive.py",
+      "source": "research/r34_four_cube/round4/exhaustive.py",
+      "member": null,
+      "source_sha256": "d970560f35d3234bd3e3b9264c2c99df61476e9f9133a75352c14c8bbdba6ff5",
+      "sha256": "d970560f35d3234bd3e3b9264c2c99df61476e9f9133a75352c14c8bbdba6ff5",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round4/independent_45.py",
+      "source": "research/r34_four_cube/round4/independent_45.py",
+      "member": null,
+      "source_sha256": "2367d0100e3f1c3ba2740dd7828aa7d2fd002fe970a7abdca118cdba5788516c",
+      "sha256": "2367d0100e3f1c3ba2740dd7828aa7d2fd002fe970a7abdca118cdba5788516c",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round4/ladder16.json",
+      "source": "research/r34_four_cube/round4/ladder16.json",
+      "member": null,
+      "source_sha256": "a406df590e3361ac4f44ee1349067bbc4caad707c037236159e7018b20c55d0a",
+      "sha256": "a406df590e3361ac4f44ee1349067bbc4caad707c037236159e7018b20c55d0a",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round4/ladder_proof.md",
+      "source": "research/r34_four_cube/round4/ladder_proof.md",
+      "member": null,
+      "source_sha256": "5c64d6a1b9a30d0c7b5c96bcf8d3476fa0e0e912de5b248c0d539f900573486f",
+      "sha256": "5c64d6a1b9a30d0c7b5c96bcf8d3476fa0e0e912de5b248c0d539f900573486f",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round4/packing.py",
+      "source": "research/r34_four_cube/round4/packing.py",
+      "member": null,
+      "source_sha256": "7b1daae810c44a05ec3c744c0c5b552ac53f46e67cd5c7da13a35b2ba403c726",
+      "sha256": "7b1daae810c44a05ec3c744c0c5b552ac53f46e67cd5c7da13a35b2ba403c726",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round4/stress_ladder.py",
+      "source": "research/r34_four_cube/round4/stress_ladder.py",
+      "member": null,
+      "source_sha256": "5b618c3793af3924c2a3b2a2647cb4875d095d3c44004ffe119c3dc98eccb68f",
+      "sha256": "5b618c3793af3924c2a3b2a2647cb4875d095d3c44004ffe119c3dc98eccb68f",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round4/verify44.py",
+      "source": "research/r34_four_cube/round4/verify44.py",
+      "member": null,
+      "source_sha256": "ec66e48c593d9937b7a70b38dd1ffcead5ed776df3264c2e43b55756a32e87c2",
+      "sha256": "ec66e48c593d9937b7a70b38dd1ffcead5ed776df3264c2e43b55756a32e87c2",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round4/verify45.py",
+      "source": "research/r34_four_cube/round4/verify45.py",
+      "member": null,
+      "source_sha256": "4c4c569f0dfa98058cfa70dd3d91cd077fe7f2d1d0e8f4594475f91ae46b284b",
+      "sha256": "4c4c569f0dfa98058cfa70dd3d91cd077fe7f2d1d0e8f4594475f91ae46b284b",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round5/PRIOR_ART.md",
+      "source": "research/r34_four_cube/round5/PRIOR_ART.md",
+      "member": null,
+      "source_sha256": "f7853cf1b044ac429f617460c576845b6c09832537d812707219ffa0bf8f7642",
+      "sha256": "f7853cf1b044ac429f617460c576845b6c09832537d812707219ffa0bf8f7642",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round5/certificate.py",
+      "source": "research/r34_four_cube/round5/certificate.py",
+      "member": null,
+      "source_sha256": "71c60fe518dd51fb9896226d47e6e49e8a7c19ea04254a59f86d43f97736ba49",
+      "sha256": "71c60fe518dd51fb9896226d47e6e49e8a7c19ea04254a59f86d43f97736ba49",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round5/check_labeled.py",
+      "source": "research/r34_four_cube/round5/check_labeled.py",
+      "member": null,
+      "source_sha256": "6816b286940e408501dfd6f69b1f150fd6aae4d1479d0ac24cea4cb2588f1470",
+      "sha256": "6816b286940e408501dfd6f69b1f150fd6aae4d1479d0ac24cea4cb2588f1470",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round5/cofactor_certificate.json.gz",
+      "source": "research/r34_four_cube/round5/cofactor_certificate.json.gz",
+      "member": null,
+      "source_sha256": "de06dbdd2afb3901e10e66fae367b0b55378a012e61140a5447be8b04d55048c",
+      "sha256": "de06dbdd2afb3901e10e66fae367b0b55378a012e61140a5447be8b04d55048c",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round5/ladder.py",
+      "source": "research/r34_four_cube/round5/ladder.py",
+      "member": null,
+      "source_sha256": "6a7e4125e4ae5079540847ea38052296b09de7707b4e4263b731891d91d8ea57",
+      "sha256": "6a7e4125e4ae5079540847ea38052296b09de7707b4e4263b731891d91d8ea57",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round5/ladder2x2.json",
+      "source": "research/r34_four_cube/round5/ladder2x2.json",
+      "member": null,
+      "source_sha256": "48afa1220e7b1e10a22888c33e31a483c1ef2db25d84d285e064d7bf694ec41e",
+      "sha256": "48afa1220e7b1e10a22888c33e31a483c1ef2db25d84d285e064d7bf694ec41e",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round5/ladder2x3.json",
+      "source": "research/r34_four_cube/round5/ladder2x3.json",
+      "member": null,
+      "source_sha256": "e9792b82ef6fa58812c6b943c878b04b94e7d8280eaf7ec2ae850ce969d8ecfb",
+      "sha256": "e9792b82ef6fa58812c6b943c878b04b94e7d8280eaf7ec2ae850ce969d8ecfb",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round5/ladder2x4.json",
+      "source": "research/r34_four_cube/round5/ladder2x4.json",
+      "member": null,
+      "source_sha256": "da82a77a48ce738e00fd6e000079516f09b1746c59a9b41840de66c39b0ba1a4",
+      "sha256": "da82a77a48ce738e00fd6e000079516f09b1746c59a9b41840de66c39b0ba1a4",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round5/lower.py",
+      "source": "research/r34_four_cube/round5/lower.py",
+      "member": null,
+      "source_sha256": "897efc11b03adc20202bd313c6c1aace6e4bdfcde8f5493c079fc92c07b3526f",
+      "sha256": "897efc11b03adc20202bd313c6c1aace6e4bdfcde8f5493c079fc92c07b3526f",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round5/verify.py",
+      "source": "research/r34_four_cube/round5/verify.py",
+      "member": null,
+      "source_sha256": "b558ede3b7c539b41a840ba97dce93a967cd24c50c18fbae53b02ad4672b1c41",
+      "sha256": "b558ede3b7c539b41a840ba97dce93a967cd24c50c18fbae53b02ad4672b1c41",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round6/EXTENSIONS.md",
+      "source": "research/r34_four_cube/round6/EXTENSIONS.md",
+      "member": null,
+      "source_sha256": "a4a7e6d3a7da1dc36225d1fc05147bfb59a7f5bce7fa99457e5fdedb2c5f9f5e",
+      "sha256": "a4a7e6d3a7da1dc36225d1fc05147bfb59a7f5bce7fa99457e5fdedb2c5f9f5e",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round6/boundary.py",
+      "source": "research/r34_four_cube/round6/boundary.py",
+      "member": null,
+      "source_sha256": "b2bd6e93be0e251b775fc4f9c2ebfffb91be391e1695549d60c2e2ab972a3a30",
+      "sha256": "b2bd6e93be0e251b775fc4f9c2ebfffb91be391e1695549d60c2e2ab972a3a30",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round6/check_extensions.py",
+      "source": "research/r34_four_cube/round6/check_extensions.py",
+      "member": null,
+      "source_sha256": "0a7e5854eb1d67bf4797f8b39893c6205c3a4474bd01d9b18da8f2f35764b351",
+      "sha256": "0a7e5854eb1d67bf4797f8b39893c6205c3a4474bd01d9b18da8f2f35764b351",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round6/family.py",
+      "source": "research/r34_four_cube/round6/family.py",
+      "member": null,
+      "source_sha256": "79df5bcb7c6b1aaf70ffa1bf8bdc9958a0cddbebe9c9db8ca7f9b010e3861b6c",
+      "sha256": "79df5bcb7c6b1aaf70ffa1bf8bdc9958a0cddbebe9c9db8ca7f9b010e3861b6c",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round6/ladder2x5.json",
+      "source": "research/r34_four_cube/round6/ladder2x5.json",
+      "member": null,
+      "source_sha256": "e3c6dabc004319134aa2489f78b8fb82a35276523b30f820553213cf17d8b73a",
+      "sha256": "e3c6dabc004319134aa2489f78b8fb82a35276523b30f820553213cf17d8b73a",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round6/recheck.py",
+      "source": "research/r34_four_cube/round6/recheck.py",
+      "member": null,
+      "source_sha256": "8b05e33cb58b1a644cb8ae35dae452608c1459fbcc72d08bb585a8d3fdef70e3",
+      "sha256": "8b05e33cb58b1a644cb8ae35dae452608c1459fbcc72d08bb585a8d3fdef70e3",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round6/signed.py",
+      "source": "research/r34_four_cube/round6/signed.py",
+      "member": null,
+      "source_sha256": "4392e5662c7605275d30abc092981d8a8905c9f9c8ceb6a58d779be9eadf9ed7",
+      "sha256": "4392e5662c7605275d30abc092981d8a8905c9f9c8ceb6a58d779be9eadf9ed7",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round6/upper.py",
+      "source": "research/r34_four_cube/round6/upper.py",
+      "member": null,
+      "source_sha256": "bdcab3df890f271f7c708b733f605b4aefca33bd680b5d014ee0224aee8a0485",
+      "sha256": "bdcab3df890f271f7c708b733f605b4aefca33bd680b5d014ee0224aee8a0485",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/BOUNDARY_SIEVE.md",
+      "source": "research/r34_four_cube/round7/BOUNDARY_SIEVE.md",
+      "member": null,
+      "source_sha256": "d612efe9a15663814de9a6d8c84ade8f3df9b6984ef95718507a634fada6f152",
+      "sha256": "d612efe9a15663814de9a6d8c84ade8f3df9b6984ef95718507a634fada6f152",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/DOUBLING.md",
+      "source": "research/r34_four_cube/round7/DOUBLING.md",
+      "member": null,
+      "source_sha256": "be811d7381bc8eec086b62a83294adf550e72b08c9585efc188907df56e3eb1f",
+      "sha256": "be811d7381bc8eec086b62a83294adf550e72b08c9585efc188907df56e3eb1f",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/PENDANT_CANDIDATE.md",
+      "source": "research/r34_four_cube/round7/PENDANT_CANDIDATE.md",
+      "member": null,
+      "source_sha256": "0f59cf685d5671ce82d66b0ff53d4d9d3e3ddc8a7fae921a36510e8ce5b1cf9b",
+      "sha256": "0f59cf685d5671ce82d66b0ff53d4d9d3e3ddc8a7fae921a36510e8ce5b1cf9b",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/boundary_sieve.py",
+      "source": "research/r34_four_cube/round7/boundary_sieve.py",
+      "member": null,
+      "source_sha256": "6926085950c22b6ec95bc5743cc08ea063e5d37700bdf90fab9b5f8930a85a83",
+      "sha256": "6926085950c22b6ec95bc5743cc08ea063e5d37700bdf90fab9b5f8930a85a83",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/certificate.js",
+      "source": "research/r34_four_cube/round7/certificate.js",
+      "member": null,
+      "source_sha256": "86e183e4de9cecab3de0d305a7081b8463a3bc0ca6bfba03054c376378a91163",
+      "sha256": "86e183e4de9cecab3de0d305a7081b8463a3bc0ca6bfba03054c376378a91163",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/check_consumers.py",
+      "source": "research/r34_four_cube/round7/check_consumers.py",
+      "member": null,
+      "source_sha256": "130a9f222e51f602c13b74e2cda748e9e425aebd1873e986565fdeacf80b77bf",
+      "sha256": "130a9f222e51f602c13b74e2cda748e9e425aebd1873e986565fdeacf80b77bf",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/check_extensions.py",
+      "source": "research/r34_four_cube/round7/check_extensions.py",
+      "member": null,
+      "source_sha256": "0a7e5854eb1d67bf4797f8b39893c6205c3a4474bd01d9b18da8f2f35764b351",
+      "sha256": "0a7e5854eb1d67bf4797f8b39893c6205c3a4474bd01d9b18da8f2f35764b351",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/check_pendant.py",
+      "source": "research/r34_four_cube/round7/check_pendant.py",
+      "member": null,
+      "source_sha256": "1d6a672f2f6b7f858c812e1356398d19ab4e930fa9297d26b0acd3f546281f8a",
+      "sha256": "1d6a672f2f6b7f858c812e1356398d19ab4e930fa9297d26b0acd3f546281f8a",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/check_widths.py",
+      "source": "research/r34_four_cube/round7/check_widths.py",
+      "member": null,
+      "source_sha256": "1f1f96b9e9bc4d531e48beda469a2d26aaed96cea0dc400a2585037700960227",
+      "sha256": "1f1f96b9e9bc4d531e48beda469a2d26aaed96cea0dc400a2585037700960227",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/check_window.py",
+      "source": "research/r34_four_cube/round7/check_window.py",
+      "member": null,
+      "source_sha256": "b94d09362c7ead16655590dd21479e8ba92455c0eeb3b77420f33ec547bc1493",
+      "sha256": "b94d09362c7ead16655590dd21479e8ba92455c0eeb3b77420f33ec547bc1493",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/dyadic/endone6.json.gz",
+      "source": "research/r34_four_cube/round7/dyadic/endone6.json.gz",
+      "member": null,
+      "source_sha256": "c023e520aaaf457b06f1429fba0878647e139d59c271d6215d9044d650355eb1",
+      "sha256": "c023e520aaaf457b06f1429fba0878647e139d59c271d6215d9044d650355eb1",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/dyadic/endone7.json.gz",
+      "source": "research/r34_four_cube/round7/dyadic/endone7.json.gz",
+      "member": null,
+      "source_sha256": "7d9a204ed892ca6839a3623b12e50ff4255010da8b47d18fa0135bf6f60d294e",
+      "sha256": "7d9a204ed892ca6839a3623b12e50ff4255010da8b47d18fa0135bf6f60d294e",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/dyadic/endone8.json.gz",
+      "source": "research/r34_four_cube/round7/dyadic/endone8.json.gz",
+      "member": null,
+      "source_sha256": "63d9c6d39f2e78c100c8ed45e1e891256f58c9fef9a8988696aa6f81fda20b4d",
+      "sha256": "63d9c6d39f2e78c100c8ed45e1e891256f58c9fef9a8988696aa6f81fda20b4d",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/dyadic/extract_native.js",
+      "source": "research/r34_four_cube/round7/dyadic/extract_native.js",
+      "member": null,
+      "source_sha256": "15188ab9cd131883c55753c93aacafef4d16e6d9b20f844573fa08beed190206",
+      "sha256": "15188ab9cd131883c55753c93aacafef4d16e6d9b20f844573fa08beed190206",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/dyadic/ladder2x7.json",
+      "source": "research/r34_four_cube/round7/dyadic/ladder2x7.json",
+      "member": null,
+      "source_sha256": "f4b281a038309e36514c5eddc3c63758bcb73bbc3317b45e0ec457fe86c4281c",
+      "sha256": "f4b281a038309e36514c5eddc3c63758bcb73bbc3317b45e0ec457fe86c4281c",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/dyadic/ladder2x8.json",
+      "source": "research/r34_four_cube/round7/dyadic/ladder2x8.json",
+      "member": null,
+      "source_sha256": "547ea220b161d25b310da7692f723725963d1c314c20e915effd3d9263491c05",
+      "sha256": "547ea220b161d25b310da7692f723725963d1c314c20e915effd3d9263491c05",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/dyadic/native.cpp",
+      "source": "research/r34_four_cube/round7/dyadic/native.cpp",
+      "member": null,
+      "source_sha256": "1097548932b4f872e9b9d9c360fedd2f81ff15d8f11ba67d6f55e056c86a377d",
+      "sha256": "1097548932b4f872e9b9d9c360fedd2f81ff15d8f11ba67d6f55e056c86a377d",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/dyadic/packed.js",
+      "source": "research/r34_four_cube/round7/dyadic/packed.js",
+      "member": null,
+      "source_sha256": "96a8e4aff53dfe42dc108a0e02884536580bc1b8d51cca1ecbb7b9c76296710f",
+      "sha256": "96a8e4aff53dfe42dc108a0e02884536580bc1b8d51cca1ecbb7b9c76296710f",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/dyadic/packproof.js",
+      "source": "research/r34_four_cube/round7/dyadic/packproof.js",
+      "member": null,
+      "source_sha256": "90990f0361d016bb7b67cdfee338241230bc3ae789a76a24c5be24a35fa8e128",
+      "sha256": "90990f0361d016bb7b67cdfee338241230bc3ae789a76a24c5be24a35fa8e128",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/dyadic/proof44.json.gz",
+      "source": "research/r34_four_cube/round7/dyadic/proof44.json.gz",
+      "member": null,
+      "source_sha256": "35aaab2547ad615e95925f19b252b2288676d3e7a51c7aa5dda18e62c92f2929",
+      "sha256": "35aaab2547ad615e95925f19b252b2288676d3e7a51c7aa5dda18e62c92f2929",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/dyadic/proof51.json.gz",
+      "source": "research/r34_four_cube/round7/dyadic/proof51.json.gz",
+      "member": null,
+      "source_sha256": "23aba1e330d4662fbf7faf6e69522994c2e5229feb879134397c04037be1c43f",
+      "sha256": "23aba1e330d4662fbf7faf6e69522994c2e5229feb879134397c04037be1c43f",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/dyadic/search.js",
+      "source": "research/r34_four_cube/round7/dyadic/search.js",
+      "member": null,
+      "source_sha256": "f2041fe6109e0c475c54ce945c76f46e81bda7e98531b97c6d86aee046a78b8f",
+      "sha256": "f2041fe6109e0c475c54ce945c76f46e81bda7e98531b97c6d86aee046a78b8f",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/dyadic/verify_upper.py",
+      "source": "research/r34_four_cube/round7/dyadic/verify_upper.py",
+      "member": null,
+      "source_sha256": "695ee4b97be1f8822a39f8731ebe01590699fdbbd3656272f481dbe2965748d7",
+      "sha256": "695ee4b97be1f8822a39f8731ebe01590699fdbbd3656272f481dbe2965748d7",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/independent.cjs",
+      "source": "research/r34_four_cube/round7/independent.cjs",
+      "member": null,
+      "source_sha256": "1c3a0e026fdedae08935417d872e42f0f6053d6bacb4c3c02aae7a2da477fc3c",
+      "sha256": "1c3a0e026fdedae08935417d872e42f0f6053d6bacb4c3c02aae7a2da477fc3c",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/insertion/RESULTS.md",
+      "source": "research/r34_four_cube/round7/insertion/RESULTS.md",
+      "member": null,
+      "source_sha256": "0960ac483028f653a910b4854ac37be4076f7d3c2a72f49eb7fde906c320122d",
+      "sha256": "0960ac483028f653a910b4854ac37be4076f7d3c2a72f49eb7fde906c320122d",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/insertion/check.py",
+      "source": "research/r34_four_cube/round7/insertion/check.py",
+      "member": null,
+      "source_sha256": "613465b8155d1054d58408a13c86b787cac9aa43e6788c26ca12f319a272d8c3",
+      "sha256": "613465b8155d1054d58408a13c86b787cac9aa43e6788c26ca12f319a272d8c3",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/insertion/results.json",
+      "source": "research/r34_four_cube/round7/insertion/results.json",
+      "member": null,
+      "source_sha256": "8ebb69ffd73a3fbb38cd4e8642f050d29dd0e566a23944038678f01a7142dc7e",
+      "sha256": "8ebb69ffd73a3fbb38cd4e8642f050d29dd0e566a23944038678f01a7142dc7e",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/ladder2x6.json",
+      "source": "research/r34_four_cube/round7/ladder2x6.json",
+      "member": null,
+      "source_sha256": "d2e784adb5e0f179559b4712e9374ed032b67e858e18d32e9d92432ca4a88d99",
+      "sha256": "d2e784adb5e0f179559b4712e9374ed032b67e858e18d32e9d92432ca4a88d99",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/lower.js",
+      "source": "research/r34_four_cube/round7/lower.js",
+      "member": null,
+      "source_sha256": "8d215ae7a308d16236d65b731bbcf8bac73d27ee7b7f1939354f12f8547d7015",
+      "sha256": "8d215ae7a308d16236d65b731bbcf8bac73d27ee7b7f1939354f12f8547d7015",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/pendant_graphs.cjs",
+      "source": "research/r34_four_cube/round7/pendant_graphs.cjs",
+      "member": null,
+      "source_sha256": "dfcb78ce02215e6597f1f937010d1898e59077c715a8abbb2d14c9005f184fc2",
+      "sha256": "dfcb78ce02215e6597f1f937010d1898e59077c715a8abbb2d14c9005f184fc2",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/pendant_orbits.cjs",
+      "source": "research/r34_four_cube/round7/pendant_orbits.cjs",
+      "member": null,
+      "source_sha256": "b528d97882c71367fd1401f5914c30ced5ec36c3bd01d72cc4435cb6feeed30b",
+      "sha256": "b528d97882c71367fd1401f5914c30ced5ec36c3bd01d72cc4435cb6feeed30b",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/pendant_window.py",
+      "source": "research/r34_four_cube/round7/pendant_window.py",
+      "member": null,
+      "source_sha256": "ba3f749c454b16c677b7d59b054552f099d9aba88ae9918361dbf4bc693d6a10",
+      "sha256": "ba3f749c454b16c677b7d59b054552f099d9aba88ae9918361dbf4bc693d6a10",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/proof-window-2.json",
+      "source": "research/r34_four_cube/round7/proof-window-2.json",
+      "member": null,
+      "source_sha256": "828aa65b2cd289f5c9e94e351e523a30bd88a441fae7f662b56d35783e117bba",
+      "sha256": "828aa65b2cd289f5c9e94e351e523a30bd88a441fae7f662b56d35783e117bba",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/proof-window-3.json",
+      "source": "research/r34_four_cube/round7/proof-window-3.json",
+      "member": null,
+      "source_sha256": "28adfc93dc90a0ac11c835fde503de61d3e5ca4e28c9c8e9125ef212d4da6867",
+      "sha256": "28adfc93dc90a0ac11c835fde503de61d3e5ca4e28c9c8e9125ef212d4da6867",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/proof-window-4.json",
+      "source": "research/r34_four_cube/round7/proof-window-4.json",
+      "member": null,
+      "source_sha256": "9ca370fcbf941db5b8d62d0a7759f42224d69caf4977e8965365efc1203e335c",
+      "sha256": "9ca370fcbf941db5b8d62d0a7759f42224d69caf4977e8965365efc1203e335c",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/proof37.json.gz",
+      "source": "research/r34_four_cube/round7/proof37.json.gz",
+      "member": null,
+      "source_sha256": "5a4e1027c496b9398a559bde536732ed5e9ecf13d2cc993f5678c5a54a9fb0c1",
+      "sha256": "5a4e1027c496b9398a559bde536732ed5e9ecf13d2cc993f5678c5a54a9fb0c1",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/read_proof.py",
+      "source": "research/r34_four_cube/round7/read_proof.py",
+      "member": null,
+      "source_sha256": "79b78643357e1e0328896be4885f7f5ad5d873e0e6165d8b69cdcbc2f960faa9",
+      "sha256": "79b78643357e1e0328896be4885f7f5ad5d873e0e6165d8b69cdcbc2f960faa9",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/relative_window.cjs",
+      "source": "research/r34_four_cube/round7/relative_window.cjs",
+      "member": null,
+      "source_sha256": "f7d68c3b27734d76b3b7fa0c9cdd2a4bc8fe3cf01dde53465cbd011570c173ab",
+      "sha256": "f7d68c3b27734d76b3b7fa0c9cdd2a4bc8fe3cf01dde53465cbd011570c173ab",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/rigid_consumers.md",
+      "source": "research/r34_four_cube/round7/rigid_consumers.md",
+      "member": null,
+      "source_sha256": "afd88f6d0013de408a3540e1ed50685680efee1a9666829f8500dfe50588e22e",
+      "sha256": "afd88f6d0013de408a3540e1ed50685680efee1a9666829f8500dfe50588e22e",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/terminal_probe.py",
+      "source": "research/r34_four_cube/round7/terminal_probe.py",
+      "member": null,
+      "source_sha256": "8f8ccc3cb83fd5e20de0a1889c42de42fc0e63398aed6e9f7dd737ad9cdaa1b1",
+      "sha256": "8f8ccc3cb83fd5e20de0a1889c42de42fc0e63398aed6e9f7dd737ad9cdaa1b1",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/upper.py",
+      "source": "research/r34_four_cube/round7/upper.py",
+      "member": null,
+      "source_sha256": "a81f0f76020f6484d25c438e9fa5746e5732cb059f1252a85033a26a1344cb39",
+      "sha256": "a81f0f76020f6484d25c438e9fa5746e5732cb059f1252a85033a26a1344cb39",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/round7/verify.js",
+      "source": "research/r34_four_cube/round7/verify.js",
+      "member": null,
+      "source_sha256": "de3448b877c7318f3987637104efcc9b2588f0b13b7b7302e6bd1f38be2d4ad2",
+      "sha256": "de3448b877c7318f3987637104efcc9b2588f0b13b7b7302e6bd1f38be2d4ad2",
+      "provenance": "First-party finite Boolean circuit research; generated witnesses and synthetic checks.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/pendant8/certificate.cpp",
+      "source": "research/r34_four_cube/pendant8/R34-round8-replay.zip",
+      "member": "certificate.cpp",
+      "source_sha256": "6efe26c9b7d37f90477b52bf8640fb28bde3d4504178ad9765ff063e1e885461",
+      "sha256": "6efe26c9b7d37f90477b52bf8640fb28bde3d4504178ad9765ff063e1e885461",
+      "provenance": "First-party finite circuit proof replay archive.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/pendant8/check_lower.py",
+      "source": "research/r34_four_cube/pendant8/R34-round8-replay.zip",
+      "member": "check_lower.py",
+      "source_sha256": "3049da5744ae0b805c8ae8fba68862442fa657538e945d8eb19e3f5f8da3948d",
+      "sha256": "3049da5744ae0b805c8ae8fba68862442fa657538e945d8eb19e3f5f8da3948d",
+      "provenance": "First-party finite circuit proof replay archive.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/pendant8/double7.json",
+      "source": "research/r34_four_cube/pendant8/R34-round8-replay.zip",
+      "member": "double7.json",
+      "source_sha256": "eb1f36d96f62cf92943a77bf36ec1e302d52e010526509334a674fa1b931a440",
+      "sha256": "eb1f36d96f62cf92943a77bf36ec1e302d52e010526509334a674fa1b931a440",
+      "provenance": "First-party finite circuit proof replay archive.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/pendant8/ladder9.json",
+      "source": "research/r34_four_cube/pendant8/R34-round8-replay.zip",
+      "member": "ladder9.json",
+      "source_sha256": "30c694015776c21cf639879767fa37cad5403ff8e7462a330ce6ef6a59ee3340",
+      "sha256": "30c694015776c21cf639879767fa37cad5403ff8e7462a330ce6ef6a59ee3340",
+      "provenance": "First-party finite circuit proof replay archive.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/pendant8/pendant8.json",
+      "source": "research/r34_four_cube/pendant8/R34-round8-replay.zip",
+      "member": "pendant8.json",
+      "source_sha256": "0b57502dbb7045ffde660a41080fd669f993573cbce1412e62075c7d127aea74",
+      "sha256": "0b57502dbb7045ffde660a41080fd669f993573cbce1412e62075c7d127aea74",
+      "provenance": "First-party finite circuit proof replay archive.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/pendant8/proof58.json.gz",
+      "source": "research/r34_four_cube/pendant8/R34-round8-replay.zip",
+      "member": "proof58.json.gz",
+      "source_sha256": "35313f6f865ce004d09a789efa67e46e54c9c0c2b25df115736d3b922b3e06d6",
+      "sha256": "35313f6f865ce004d09a789efa67e46e54c9c0c2b25df115736d3b922b3e06d6",
+      "provenance": "First-party finite circuit proof replay archive.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/pendant8/read_proof.py",
+      "source": "research/r34_four_cube/pendant8/R34-round8-replay.zip",
+      "member": "read_proof.py",
+      "source_sha256": "79b78643357e1e0328896be4885f7f5ad5d873e0e6165d8b69cdcbc2f960faa9",
+      "sha256": "79b78643357e1e0328896be4885f7f5ad5d873e0e6165d8b69cdcbc2f960faa9",
+      "provenance": "First-party finite circuit proof replay archive.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/pendant8/search/double_table.js",
+      "source": "research/r34_four_cube/pendant8/R34-round8-replay.zip",
+      "member": "search/double_table.js",
+      "source_sha256": "32df1e1c418d1562d72ba0196d058c04757c2efbb9d390e6bcceeeab7d16ae89",
+      "sha256": "32df1e1c418d1562d72ba0196d058c04757c2efbb9d390e6bcceeeab7d16ae89",
+      "provenance": "First-party finite circuit proof replay archive.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/pendant8/search/embed.js",
+      "source": "research/r34_four_cube/pendant8/R34-round8-replay.zip",
+      "member": "search/embed.js",
+      "source_sha256": "74eea3699008353713b49492037a6f46a4e30797751b1d420f1d8efde077b1c7",
+      "sha256": "74eea3699008353713b49492037a6f46a4e30797751b1d420f1d8efde077b1c7",
+      "provenance": "First-party finite circuit proof replay archive.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/pendant8/search/emit.js",
+      "source": "research/r34_four_cube/pendant8/R34-round8-replay.zip",
+      "member": "search/emit.js",
+      "source_sha256": "2139f757bb7d94dc016ac058b797c2f32a0beb1014b10c3ef092d7cd1399b9ad",
+      "sha256": "2139f757bb7d94dc016ac058b797c2f32a0beb1014b10c3ef092d7cd1399b9ad",
+      "provenance": "First-party finite circuit proof replay archive.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/pendant8/search/native_double.cpp",
+      "source": "research/r34_four_cube/pendant8/R34-round8-replay.zip",
+      "member": "search/native_double.cpp",
+      "source_sha256": "b378d2235c53b81ceec39362b604fee7da91a8be5108ff21e6810243443cd9ae",
+      "sha256": "b378d2235c53b81ceec39362b604fee7da91a8be5108ff21e6810243443cd9ae",
+      "provenance": "First-party finite circuit proof replay archive.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/pendant8/search/pendant.js",
+      "source": "research/r34_four_cube/pendant8/R34-round8-replay.zip",
+      "member": "search/pendant.js",
+      "source_sha256": "2717104d3a020202d9998bca067ae9313d858758488db232c0b25d7ba1ed3d17",
+      "sha256": "2717104d3a020202d9998bca067ae9313d858758488db232c0b25d7ba1ed3d17",
+      "provenance": "First-party finite circuit proof replay archive.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/pendant8/search/round7/native.cpp",
+      "source": "research/r34_four_cube/pendant8/R34-round8-replay.zip",
+      "member": "search/round7/native.cpp",
+      "source_sha256": "1097548932b4f872e9b9d9c360fedd2f81ff15d8f11ba67d6f55e056c86a377d",
+      "sha256": "1097548932b4f872e9b9d9c360fedd2f81ff15d8f11ba67d6f55e056c86a377d",
+      "provenance": "First-party finite circuit proof replay archive.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/pendant8/search/round7/packed.js",
+      "source": "research/r34_four_cube/pendant8/R34-round8-replay.zip",
+      "member": "search/round7/packed.js",
+      "source_sha256": "96a8e4aff53dfe42dc108a0e02884536580bc1b8d51cca1ecbb7b9c76296710f",
+      "sha256": "96a8e4aff53dfe42dc108a0e02884536580bc1b8d51cca1ecbb7b9c76296710f",
+      "provenance": "First-party finite circuit proof replay archive.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/pendant8/search/round7/packproof.js",
+      "source": "research/r34_four_cube/pendant8/R34-round8-replay.zip",
+      "member": "search/round7/packproof.js",
+      "source_sha256": "90990f0361d016bb7b67cdfee338241230bc3ae789a76a24c5be24a35fa8e128",
+      "sha256": "90990f0361d016bb7b67cdfee338241230bc3ae789a76a24c5be24a35fa8e128",
+      "provenance": "First-party finite circuit proof replay archive.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/pendant8/search/round7/search.js",
+      "source": "research/r34_four_cube/pendant8/R34-round8-replay.zip",
+      "member": "search/round7/search.js",
+      "source_sha256": "f2041fe6109e0c475c54ce945c76f46e81bda7e98531b97c6d86aee046a78b8f",
+      "sha256": "f2041fe6109e0c475c54ce945c76f46e81bda7e98531b97c6d86aee046a78b8f",
+      "provenance": "First-party finite circuit proof replay archive.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/pendant8/verify_threshold.py",
+      "source": "research/r34_four_cube/pendant8/R34-round8-replay.zip",
+      "member": "verify_threshold.py",
+      "source_sha256": "f393fa09160d24e50763834bb38386e5669ebfac44fcbc24c88bdd6232d22929",
+      "sha256": "f393fa09160d24e50763834bb38386e5669ebfac44fcbc24c88bdd6232d22929",
+      "provenance": "First-party finite circuit proof replay archive.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/pendant8/witness.py",
+      "source": "research/r34_four_cube/pendant8/R34-round8-replay.zip",
+      "member": "witness.py",
+      "source_sha256": "ad342c9b18bc12423dffd0654c35b01c0ab2ad57b793c22c98d36967b6a7d42e",
+      "sha256": "ad342c9b18bc12423dffd0654c35b01c0ab2ad57b793c22c98d36967b6a7d42e",
+      "provenance": "First-party finite circuit proof replay archive.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap_placement/protocol.md",
+      "source": "research/r36_schanuel/gap_placement/r36-gap-placement-v1.zip",
+      "member": "protocol.md",
+      "source_sha256": "8647b53724e07fc61c4c34a78e1b28bf78e2948fc9c6ef055e3ad20439cfa0dc",
+      "sha256": "8647b53724e07fc61c4c34a78e1b28bf78e2948fc9c6ef055e3ad20439cfa0dc",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap_placement/commitment.json",
+      "source": "research/r36_schanuel/gap_placement/r36-gap-placement-v1.zip",
+      "member": "commitment.json",
+      "source_sha256": "21345600ec5682e459fb94976c709b5d6b80edfe89cd6bdda11d78478366d06f",
+      "sha256": "21345600ec5682e459fb94976c709b5d6b80edfe89cd6bdda11d78478366d06f",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap_placement/common.py",
+      "source": "research/r36_schanuel/gap_placement/r36-gap-placement-v1.zip",
+      "member": "common.py",
+      "source_sha256": "bd40c5a8cec11d4ab4a0f079cc92475ca6edb9b7a59bbbd24e3cab739b6f7572",
+      "sha256": "bd40c5a8cec11d4ab4a0f079cc92475ca6edb9b7a59bbbd24e3cab739b6f7572",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap_placement/predict.py",
+      "source": "research/r36_schanuel/gap_placement/r36-gap-placement-v1.zip",
+      "member": "predict.py",
+      "source_sha256": "0d040d541660cb2802c7907d8d87ece64ac4ece267ea7a78e14993c791366e00",
+      "sha256": "0d040d541660cb2802c7907d8d87ece64ac4ece267ea7a78e14993c791366e00",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap_placement/original_generator.py",
+      "source": "research/r36_schanuel/gap_placement/r36-gap-placement-v1.zip",
+      "member": "original_generator.py",
+      "source_sha256": "0e0557a1d240811492ba807623a734fb3403880b9b1537a6b3577c9add9fca75",
+      "sha256": "0e0557a1d240811492ba807623a734fb3403880b9b1537a6b3577c9add9fca75",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap_placement/generate.py",
+      "source": "research/r36_schanuel/gap_placement/r36-gap-placement-v1.zip",
+      "member": "generate.py",
+      "source_sha256": "a05f78530baa61f9bb18d32f3d96135c6767dfcd038f43f55eebede951293a40",
+      "sha256": "a05f78530baa61f9bb18d32f3d96135c6767dfcd038f43f55eebede951293a40",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap_placement/fit.py",
+      "source": "research/r36_schanuel/gap_placement/r36-gap-placement-v1.zip",
+      "member": "fit.py",
+      "source_sha256": "04263053c9b6691cda1a86e8f310fb0c178a7959a15be4e61546e63b843ad968",
+      "sha256": "04263053c9b6691cda1a86e8f310fb0c178a7959a15be4e61546e63b843ad968",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap_placement/score.py",
+      "source": "research/r36_schanuel/gap_placement/r36-gap-placement-v1.zip",
+      "member": "score.py",
+      "source_sha256": "c5460d6616101edd02a3d3bb7c7555970b58bd851d182ee816c8c6e193f7a029",
+      "sha256": "c5460d6616101edd02a3d3bb7c7555970b58bd851d182ee816c8c6e193f7a029",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap_placement/replay.py",
+      "source": "research/r36_schanuel/gap_placement/r36-gap-placement-v1.zip",
+      "member": "replay.py",
+      "source_sha256": "4d0f25db7729e591502c82c0adfea2370ce76fe94629fb256b70297c54f078bb",
+      "sha256": "4d0f25db7729e591502c82c0adfea2370ce76fe94629fb256b70297c54f078bb",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap_placement/verify_kit.py",
+      "source": "research/r36_schanuel/gap_placement/r36-gap-placement-v1.zip",
+      "member": "verify_kit.py",
+      "source_sha256": "4b6d075af380ebed86a3c16335b74344a23a24cae9c63d048b34af10629014c4",
+      "sha256": "4b6d075af380ebed86a3c16335b74344a23a24cae9c63d048b34af10629014c4",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap_placement/crosscheck.py",
+      "source": "research/r36_schanuel/gap_placement/r36-gap-placement-v1.zip",
+      "member": "crosscheck.py",
+      "source_sha256": "4993144c44a4cec96919283e0b977b277effc01531c65fd85c671f99cb284940",
+      "sha256": "4993144c44a4cec96919283e0b977b277effc01531c65fd85c671f99cb284940",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap_placement/run/private/seeds.json",
+      "source": "research/r36_schanuel/gap_placement/r36-gap-placement-v1.zip",
+      "member": "run/private/seeds.json",
+      "source_sha256": "9cd03317d207345e7dc049c05a8207bafed6b96734e0caede36c72fc465dd7d2",
+      "sha256": "9cd03317d207345e7dc049c05a8207bafed6b96734e0caede36c72fc465dd7d2",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap_placement/run/private/generation.json",
+      "source": "research/r36_schanuel/gap_placement/r36-gap-placement-v1.zip",
+      "member": "run/private/generation.json",
+      "source_sha256": "67a0554b2d76bcd4441f0660cda1d2ffd2e0179bcdfcee4a3f5a3412707ff5b5",
+      "sha256": "67a0554b2d76bcd4441f0660cda1d2ffd2e0179bcdfcee4a3f5a3412707ff5b5",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap_placement/run/shared/data-seal.json",
+      "source": "research/r36_schanuel/gap_placement/r36-gap-placement-v1.zip",
+      "member": "run/shared/data-seal.json",
+      "source_sha256": "5fcab77c15971be82bebaa96753ed5a226472f459370cb772288d7dcba7d542c",
+      "sha256": "5fcab77c15971be82bebaa96753ed5a226472f459370cb772288d7dcba7d542c",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap_placement/run/shared/prediction-seal.json",
+      "source": "research/r36_schanuel/gap_placement/r36-gap-placement-v1.zip",
+      "member": "run/shared/prediction-seal.json",
+      "source_sha256": "554d7149c661cdf1b22156280b19808d6e694c67d19d57ba7c43da1dc8c13262",
+      "sha256": "554d7149c661cdf1b22156280b19808d6e694c67d19d57ba7c43da1dc8c13262",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap_placement/run/results/scores.json",
+      "source": "research/r36_schanuel/gap_placement/r36-gap-placement-v1.zip",
+      "member": "run/results/scores.json",
+      "source_sha256": "76dd722cf6bd19ba538e47251c28ce517cf072539787269ba7d0bbf72050e061",
+      "sha256": "76dd722cf6bd19ba538e47251c28ce517cf072539787269ba7d0bbf72050e061",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap_placement/run/results/result-seal.json",
+      "source": "research/r36_schanuel/gap_placement/r36-gap-placement-v1.zip",
+      "member": "run/results/result-seal.json",
+      "source_sha256": "d3ba1913eb47137c3cd86b018429ad5b1540658b4c0ce68167a698d893a929b1",
+      "sha256": "d3ba1913eb47137c3cd86b018429ad5b1540658b4c0ce68167a698d893a929b1",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap_placement/run/results/trace-results.csv.gz",
+      "source": "research/r36_schanuel/gap_placement/r36-gap-placement-v1.zip",
+      "member": "run/results/trace-results.csv.gz",
+      "source_sha256": "2512d762e9937eefb19c4bec34dd28a4d7aa3eae2cbfa149331a86518cc56706",
+      "sha256": "2512d762e9937eefb19c4bec34dd28a4d7aa3eae2cbfa149331a86518cc56706",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap_placement/checkpoints.py",
+      "source": "research/r36_schanuel/gap_placement/checkpoints.py",
+      "member": null,
+      "source_sha256": "e16f2855d02e7788a2d5e72355c9955e0d0892bd11d74aa08561fd1a9914ca33",
+      "sha256": "e16f2855d02e7788a2d5e72355c9955e0d0892bd11d74aa08561fd1a9914ca33",
+      "provenance": "First-party scoring implementation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/audit/check_features.py",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "audit/check_features.py",
+      "source_sha256": "fb35388166ef15238520771f01c54fa3a2b0948bec4e1550fa06988b902eff5b",
+      "sha256": "fb35388166ef15238520771f01c54fa3a2b0948bec4e1550fa06988b902eff5b",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/audit/check_moments.py",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "audit/check_moments.py",
+      "source_sha256": "33f5a3b0408a2298438c9fba291eb395619c93ca92d5dc57be228d6498425c40",
+      "sha256": "33f5a3b0408a2298438c9fba291eb395619c93ca92d5dc57be228d6498425c40",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/audit/permutation_control.py",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "audit/permutation_control.py",
+      "source_sha256": "9a39a250a95948d09e0a2caa12159d0d5c5bb3e79df98467e97f51a84c5c5dd2",
+      "sha256": "9a39a250a95948d09e0a2caa12159d0d5c5bb3e79df98467e97f51a84c5c5dd2",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/audit/rescore.py",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "audit/rescore.py",
+      "source_sha256": "bf3224cc54a44b78be1e2896e54f78db381dd37668a96b638464154d05976ac9",
+      "sha256": "bf3224cc54a44b78be1e2896e54f78db381dd37668a96b638464154d05976ac9",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/commitment.json",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "commitment.json",
+      "source_sha256": "96d39d4d667d46fd0339ec043d1257664a02adaac55b81ba7f9153c600ecc3de",
+      "sha256": "96d39d4d667d46fd0339ec043d1257664a02adaac55b81ba7f9153c600ecc3de",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/common.py",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "common.py",
+      "source_sha256": "d037cceda1480408428b4667ba0144b27fcb183a25205cf00e5c611b519f6ac3",
+      "sha256": "d037cceda1480408428b4667ba0144b27fcb183a25205cf00e5c611b519f6ac3",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/custody-seal.json",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "custody-seal.json",
+      "source_sha256": "3ea9a12d24273f2d21e4e42525b1b6abb4831a0ac20b2ca90d8bbec3bfcf534b",
+      "sha256": "3ea9a12d24273f2d21e4e42525b1b6abb4831a0ac20b2ca90d8bbec3bfcf534b",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/data-seal.json",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "data-seal.json",
+      "source_sha256": "e223f58ab1ad27fc2a319718fbee8e6dd72c7c0414eaa8294d67cd6de30864a7",
+      "sha256": "e223f58ab1ad27fc2a319718fbee8e6dd72c7c0414eaa8294d67cd6de30864a7",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/fit.py",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "fit.py",
+      "source_sha256": "ca7ac8b3779dbda108e79ae06446133c78bdf53b6c203634c1c534b402a5b77a",
+      "sha256": "ca7ac8b3779dbda108e79ae06446133c78bdf53b6c203634c1c534b402a5b77a",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/forecast/pred-fit1.csv.gz",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "forecast/pred-fit1.csv.gz",
+      "source_sha256": "dc288fe75512d2149416fca088e85b0a8561c5558b87238e46fdd5b627d428f0",
+      "sha256": "dc288fe75512d2149416fca088e85b0a8561c5558b87238e46fdd5b627d428f0",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/forecast/pred-fit2.csv.gz",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "forecast/pred-fit2.csv.gz",
+      "source_sha256": "16e8861f7cab054c161800f6b81fd2d69ce3bca2c62b0f3fb9e2060c0f518bee",
+      "sha256": "16e8861f7cab054c161800f6b81fd2d69ce3bca2c62b0f3fb9e2060c0f518bee",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/forecast/pred-fit3.csv.gz",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "forecast/pred-fit3.csv.gz",
+      "source_sha256": "cc062d8a20b91da7b6c3ec3d9ca26429baaeb825406acba92fcc40d896019c38",
+      "sha256": "cc062d8a20b91da7b6c3ec3d9ca26429baaeb825406acba92fcc40d896019c38",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/forecast/prediction-seal.json",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "forecast/prediction-seal.json",
+      "source_sha256": "73168ce812623a4010a5beb68f9059853b61a21af592b764b8e94e04c58cafa0",
+      "sha256": "73168ce812623a4010a5beb68f9059853b61a21af592b764b8e94e04c58cafa0",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/generate.py",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "generate.py",
+      "source_sha256": "7ef825a969d2ee0d4e677f5eab12bf785c147d63f8995d73a641def5649dd578",
+      "sha256": "7ef825a969d2ee0d4e677f5eab12bf785c147d63f8995d73a641def5649dd578",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/master.json",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "master.json",
+      "source_sha256": "48bcfe27ee0d90fa741389419e7c11c710d442f70b62aa40d229b7f12de80d5b",
+      "sha256": "48bcfe27ee0d90fa741389419e7c11c710d442f70b62aa40d229b7f12de80d5b",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/original_generator.py",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "original_generator.py",
+      "source_sha256": "0e0557a1d240811492ba807623a734fb3403880b9b1537a6b3577c9add9fca75",
+      "sha256": "0e0557a1d240811492ba807623a734fb3403880b9b1537a6b3577c9add9fca75",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/predict.py",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "predict.py",
+      "source_sha256": "0d040d541660cb2802c7907d8d87ece64ac4ece267ea7a78e14993c791366e00",
+      "sha256": "0d040d541660cb2802c7907d8d87ece64ac4ece267ea7a78e14993c791366e00",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/protocol.md",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "protocol.md",
+      "source_sha256": "7ca619b5cb5f56d329bacd95d33ec00db906a15e0c5f8f093947edc9873c1e65",
+      "sha256": "7ca619b5cb5f56d329bacd95d33ec00db906a15e0c5f8f093947edc9873c1e65",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/receipts.json",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "receipts.json",
+      "source_sha256": "bdd27b935c99d1d1a871c79c5a79a971db7bd0bd3e7deda31be28be22ad312c2",
+      "sha256": "bdd27b935c99d1d1a871c79c5a79a971db7bd0bd3e7deda31be28be22ad312c2",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/replay.py",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "replay.py",
+      "source_sha256": "48f1ef53ec666553274428f0fcb0bf09fef0f59fea08851895689090cc678f02",
+      "sha256": "48f1ef53ec666553274428f0fcb0bf09fef0f59fea08851895689090cc678f02",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/score.py",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "score.py",
+      "source_sha256": "e702f052689fb4820307b174251351e87d38b120bb694c0a052ab991f7c059c7",
+      "sha256": "e702f052689fb4820307b174251351e87d38b120bb694c0a052ab991f7c059c7",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/dependence_ablation/scores.json",
+      "source": "research/r36_schanuel/dependence_ablation/R36-conditional-dependence-replay.zip",
+      "member": "scores.json",
+      "source_sha256": "f261310f27e7358afe03c6a64e6ee1eb9e40855b8dacdb945f8932ba8f89ca77",
+      "sha256": "f261310f27e7358afe03c6a64e6ee1eb9e40855b8dacdb945f8932ba8f89ca77",
+      "provenance": "First-party synthetic motion model, scoring implementation or generated numeric fixture.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/matched_four_vs_five/ablation_results.json",
+      "source": "research/r36_schanuel/matched_four_vs_five/ablation_results.json",
+      "member": null,
+      "source_sha256": "f87a1e5e602499a177c9d6fe2bdbb802fb22d9108bdc57eebda1e7c75e7eb337",
+      "sha256": "f87a1e5e602499a177c9d6fe2bdbb802fb22d9108bdc57eebda1e7c75e7eb337",
+      "provenance": "First-party synthetic motion simulation, frozen PRNG seeds, aggregate numeric receipt or scoring code.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/matched_four_vs_five/commitment.json",
+      "source": "research/r36_schanuel/matched_four_vs_five/commitment.json",
+      "member": null,
+      "source_sha256": "6770d057a35147e2013bea69b11c37729bb23d4031db57c22eff2a61fe340ab7",
+      "sha256": "6770d057a35147e2013bea69b11c37729bb23d4031db57c22eff2a61fe340ab7",
+      "provenance": "First-party synthetic motion simulation, frozen PRNG seeds, aggregate numeric receipt or scoring code.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/matched_four_vs_five/custodian_generate.py",
+      "source": "research/r36_schanuel/matched_four_vs_five/custodian_generate.py",
+      "member": null,
+      "source_sha256": "0e0557a1d240811492ba807623a734fb3403880b9b1537a6b3577c9add9fca75",
+      "sha256": "0e0557a1d240811492ba807623a734fb3403880b9b1537a6b3577c9add9fca75",
+      "provenance": "First-party synthetic motion simulation, frozen PRNG seeds, aggregate numeric receipt or scoring code.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/matched_four_vs_five/mechanism_ablation.py",
+      "source": "research/r36_schanuel/matched_four_vs_five/mechanism_ablation.py",
+      "member": null,
+      "source_sha256": "e50c29237d1f1c0d38861882c281288402d5f0a8b44e9b65b655df1144fd3701",
+      "sha256": "e50c29237d1f1c0d38861882c281288402d5f0a8b44e9b65b655df1144fd3701",
+      "provenance": "First-party synthetic motion simulation, frozen PRNG seeds, aggregate numeric receipt or scoring code.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/matched_four_vs_five/predict.py",
+      "source": "research/r36_schanuel/matched_four_vs_five/predict.py",
+      "member": null,
+      "source_sha256": "0d040d541660cb2802c7907d8d87ece64ac4ece267ea7a78e14993c791366e00",
+      "sha256": "0d040d541660cb2802c7907d8d87ece64ac4ece267ea7a78e14993c791366e00",
+      "provenance": "First-party synthetic motion simulation, frozen PRNG seeds, aggregate numeric receipt or scoring code.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/matched_four_vs_five/predict_blind.py",
+      "source": "research/r36_schanuel/matched_four_vs_five/predict_blind.py",
+      "member": null,
+      "source_sha256": "ca7e1e992a781b6ee03f8012c4d86d612b646113ce8a04f1f32ead5d54c1219d",
+      "sha256": "ca7e1e992a781b6ee03f8012c4d86d612b646113ce8a04f1f32ead5d54c1219d",
+      "provenance": "First-party synthetic motion simulation, frozen PRNG seeds, aggregate numeric receipt or scoring code.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/matched_four_vs_five/private/receipt.json",
+      "source": "research/r36_schanuel/matched_four_vs_five/private/receipt.json",
+      "member": null,
+      "source_sha256": "efdc457db39cc4786f2b363d51f9aa56d3755c02ac9cd6813ac6f9bfe343dd3b",
+      "sha256": "efdc457db39cc4786f2b363d51f9aa56d3755c02ac9cd6813ac6f9bfe343dd3b",
+      "provenance": "First-party synthetic motion simulation, frozen PRNG seeds, aggregate numeric receipt or scoring code.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/matched_four_vs_five/private/seeds.json",
+      "source": "research/r36_schanuel/matched_four_vs_five/private/seeds.json",
+      "member": null,
+      "source_sha256": "2546f83e3ebdd6b4130009123eec997d5f3fbe25095a1b86c72a155e67fc5d5c",
+      "sha256": "2546f83e3ebdd6b4130009123eec997d5f3fbe25095a1b86c72a155e67fc5d5c",
+      "provenance": "First-party synthetic motion simulation, frozen PRNG seeds, aggregate numeric receipt or scoring code.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/matched_four_vs_five/protocol.md",
+      "source": "research/r36_schanuel/matched_four_vs_five/protocol.md",
+      "member": null,
+      "source_sha256": "160bd9079ce18254d52b82bbaded68c829311551c446703e834c338e513c816b",
+      "sha256": "160bd9079ce18254d52b82bbaded68c829311551c446703e834c338e513c816b",
+      "provenance": "First-party synthetic motion simulation, frozen PRNG seeds, aggregate numeric receipt or scoring code.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/matched_four_vs_five/score_blind.py",
+      "source": "research/r36_schanuel/matched_four_vs_five/score_blind.py",
+      "member": null,
+      "source_sha256": "ecf498153801ac13256c73f32345d5d25c42017e7a8ab99408fec7028af9d20d",
+      "sha256": "ecf498153801ac13256c73f32345d5d25c42017e7a8ab99408fec7028af9d20d",
+      "provenance": "First-party synthetic motion simulation, frozen PRNG seeds, aggregate numeric receipt or scoring code.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/matched_four_vs_five/scores.json",
+      "source": "research/r36_schanuel/matched_four_vs_five/scores.json",
+      "member": null,
+      "source_sha256": "02266e764ace6150db7bbd5eef4aaa83937f486fd4e262dc37e22e8c677d00b3",
+      "sha256": "02266e764ace6150db7bbd5eef4aaa83937f486fd4e262dc37e22e8c677d00b3",
+      "provenance": "First-party synthetic motion simulation, frozen PRNG seeds, aggregate numeric receipt or scoring code.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/matched_four_vs_five/verify.py",
+      "source": "research/r36_schanuel/matched_four_vs_five/verify.py",
+      "member": null,
+      "source_sha256": "e0e0929fdc33751bc869bc4d746a47be1c270e8428f7c8c2e42855bd039d2aa9",
+      "sha256": "e0e0929fdc33751bc869bc4d746a47be1c270e8428f7c8c2e42855bd039d2aa9",
+      "provenance": "First-party synthetic motion simulation, frozen PRNG seeds, aggregate numeric receipt or scoring code.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/neon_gap_geometry/DERIVATION.md",
+      "source": "research/r36_schanuel/neon_gap_geometry/DERIVATION.md",
+      "member": null,
+      "source_sha256": "a8903efa5de72b61e067aa31e1f2c0bb0907e5217f0eaa0e1d5373f2bc34b6fc",
+      "sha256": "a8903efa5de72b61e067aa31e1f2c0bb0907e5217f0eaa0e1d5373f2bc34b6fc",
+      "provenance": "First-party analytic timing geometry and numerical quadrature.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/neon_gap_geometry/PREDICTION.md",
+      "source": "research/r36_schanuel/neon_gap_geometry/PREDICTION.md",
+      "member": null,
+      "source_sha256": "bc43bde3ade76802b3a372a6420c77630f6fd73003b44ee9e8327a908fa7f5ac",
+      "sha256": "72e32105a5d5b686032a2a876b3432b8a5c63f2614629f28232eb44fda08bdda",
+      "provenance": "First-party mathematical prediction.",
+      "change": "Removed the private checkout name; the published text has a new digest."
+    },
+    {
+      "path": "timing-studies/neon_gap_geometry/check_geometry_math.py",
+      "source": "research/r36_schanuel/neon_gap_geometry/check_geometry_math.py",
+      "member": null,
+      "source_sha256": "46227e667c825fe618a7e3a18ba4ac3402dc77fe5277de90b0946fdaf1833e1f",
+      "sha256": "46227e667c825fe618a7e3a18ba4ac3402dc77fe5277de90b0946fdaf1833e1f",
+      "provenance": "First-party analytic timing geometry and numerical quadrature.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/neon_gap_geometry/check_linearized_bayes_and_breakdown.py",
+      "source": "research/r36_schanuel/neon_gap_geometry/check_linearized_bayes_and_breakdown.py",
+      "member": null,
+      "source_sha256": "b606d735036178dcfd1fe6579281d1846113ee1559a36f3fa9ec2ece73757a2d",
+      "sha256": "b606d735036178dcfd1fe6579281d1846113ee1559a36f3fa9ec2ece73757a2d",
+      "provenance": "First-party analytic timing geometry and numerical quadrature.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/neon_gap_geometry/compute_geometry_predictions.py",
+      "source": "research/r36_schanuel/neon_gap_geometry/compute_geometry_predictions.py",
+      "member": null,
+      "source_sha256": "bd75a7741562b7056279905d2ecde7117739e4ca85b45e7a0ecf13e3fb0538b4",
+      "sha256": "bd75a7741562b7056279905d2ecde7117739e4ca85b45e7a0ecf13e3fb0538b4",
+      "provenance": "First-party analytic timing geometry and numerical quadrature.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/neon_gap_geometry/exact_math_checks.json",
+      "source": "research/r36_schanuel/neon_gap_geometry/exact_math_checks.json",
+      "member": null,
+      "source_sha256": "9e8737f9dc1857ea14cfba15cb6c4244b74666a5e78b4bc4048ba13f9e62b4f5",
+      "sha256": "9e8737f9dc1857ea14cfba15cb6c4244b74666a5e78b4bc4048ba13f9e62b4f5",
+      "provenance": "First-party analytic timing geometry and numerical quadrature.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/neon_gap_geometry/geometry_predictions.json",
+      "source": "research/r36_schanuel/neon_gap_geometry/geometry_predictions.json",
+      "member": null,
+      "source_sha256": "04d8f9f10bfe550a7edb8914745f8821f0824f6705ff7339e1d9c013e5a3b20b",
+      "sha256": "04d8f9f10bfe550a7edb8914745f8821f0824f6705ff7339e1d9c013e5a3b20b",
+      "provenance": "First-party analytic timing geometry and numerical quadrature.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/neon_gap_geometry/linearized_bayes_crosscheck.json",
+      "source": "research/r36_schanuel/neon_gap_geometry/linearized_bayes_crosscheck.json",
+      "member": null,
+      "source_sha256": "1cb9a9884413e54cbe5a2c578bbb2067f7e6af0c21a6d8ee3937bbf0701f5554",
+      "sha256": "1cb9a9884413e54cbe5a2c578bbb2067f7e6af0c21a6d8ee3937bbf0701f5554",
+      "provenance": "First-party analytic timing geometry and numerical quadrature.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/neon_gap_geometry/prediction_sha256.txt",
+      "source": "research/r36_schanuel/neon_gap_geometry/prediction_sha256.txt",
+      "member": null,
+      "source_sha256": "d8dfd26b5cafdacdef85443f77168228655a460e08e22a8c66b587b8958ab097",
+      "sha256": "8d5fb01f7290da9070b61542e7f67de279665dfecf2618a74acf6b07c0d614ba",
+      "provenance": "First-party SHA-256 commitments.",
+      "change": "Public export digest of redacted prediction. The original digest is preserved in the source receipt."
+    },
+    {
+      "path": "timing-studies/neon_gap_geometry/verify.py",
+      "source": "research/r36_schanuel/neon_gap_geometry/verify.py",
+      "member": null,
+      "source_sha256": "ff635570aa93b35952e6c786c33e1ac618294b857a82573db21a7fd8312e00bb",
+      "sha256": "ff635570aa93b35952e6c786c33e1ac618294b857a82573db21a7fd8312e00bb",
+      "provenance": "First-party analytic timing geometry and numerical quadrature.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/echo-baseline/algebra.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/blind-echo-replay.zip",
+      "member": "algebra.py",
+      "source_sha256": "ebde4bb3418a714c2127acc83b2758e533a7f57ac04483ae8304d97d55d5728d",
+      "sha256": "ebde4bb3418a714c2127acc83b2758e533a7f57ac04483ae8304d97d55d5728d",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/echo-baseline/freeze.json",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/blind-echo-replay.zip",
+      "member": "freeze.json",
+      "source_sha256": "c6cf7b9372f131864938d66f78099a12f1b2eb3bc6c6e60105e9b188ea4bbfc2",
+      "sha256": "c6cf7b9372f131864938d66f78099a12f1b2eb3bc6c6e60105e9b188ea4bbfc2",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/echo-baseline/generate.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/blind-echo-replay.zip",
+      "member": "generate.py",
+      "source_sha256": "9c01cb588f81076698d196e66227b56ec6010835dc063b0ef16656aabc729c9d",
+      "sha256": "9c01cb588f81076698d196e66227b56ec6010835dc063b0ef16656aabc729c9d",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/echo-baseline/jitter_control.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/blind-echo-replay.zip",
+      "member": "jitter_control.py",
+      "source_sha256": "b6803438fd57ac12e8cd8fa712f851ee0e01fdf2581babaec49f56ad260dd097",
+      "sha256": "b6803438fd57ac12e8cd8fa712f851ee0e01fdf2581babaec49f56ad260dd097",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/echo-baseline/METHOD.md",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/blind-echo-replay.zip",
+      "member": "METHOD.md",
+      "source_sha256": "3ac81430fc8412a4a525bb3111e859ef29d1fe642cd27e59aba48dc063d1a43d",
+      "sha256": "3ac81430fc8412a4a525bb3111e859ef29d1fe642cd27e59aba48dc063d1a43d",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/echo-baseline/predict.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/blind-echo-replay.zip",
+      "member": "predict.py",
+      "source_sha256": "0d040d541660cb2802c7907d8d87ece64ac4ece267ea7a78e14993c791366e00",
+      "sha256": "0d040d541660cb2802c7907d8d87ece64ac4ece267ea7a78e14993c791366e00",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/echo-baseline/predictions.csv",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/blind-echo-replay.zip",
+      "member": "predictions.csv",
+      "source_sha256": "e039b302e709bec28f75e5d34f05b45a232307910f8d38a3ebbb3acbb921f253",
+      "sha256": "e039b302e709bec28f75e5d34f05b45a232307910f8d38a3ebbb3acbb921f253",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/echo-baseline/protocol.md",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/blind-echo-replay.zip",
+      "member": "protocol.md",
+      "source_sha256": "7d602b25953ef7085d9f3f5923140f353ba00a73764fee4c5769416df9621d05",
+      "sha256": "7d602b25953ef7085d9f3f5923140f353ba00a73764fee4c5769416df9621d05",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/echo-baseline/README.md",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/blind-echo-replay.zip",
+      "member": "README.md",
+      "source_sha256": "f092d5f94813045740e99fcce74af7c47917915758b16f4740363e3d47711815",
+      "sha256": "f092d5f94813045740e99fcce74af7c47917915758b16f4740363e3d47711815",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/echo-baseline/replay.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/blind-echo-replay.zip",
+      "member": "replay.py",
+      "source_sha256": "7504244c8f7804842700bb8373677cac7009d05b27ee9fe9483fa8915bbf86f1",
+      "sha256": "7504244c8f7804842700bb8373677cac7009d05b27ee9fe9483fa8915bbf86f1",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/echo-baseline/score.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/blind-echo-replay.zip",
+      "member": "score.py",
+      "source_sha256": "62d597126f9b0d0220fd42d685549bcdfab0307627834ad69a9a0020cbfc1a45",
+      "sha256": "62d597126f9b0d0220fd42d685549bcdfab0307627834ad69a9a0020cbfc1a45",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/echo-baseline/scores.json",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/blind-echo-replay.zip",
+      "member": "scores.json",
+      "source_sha256": "46824a1710f8b135709eb3b8c0b608f26832eec7dd0c73aa7bd7aaa4067ccee5",
+      "sha256": "46824a1710f8b135709eb3b8c0b608f26832eec7dd0c73aa7bd7aaa4067ccee5",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/echo-baseline/seeds.json",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/blind-echo-replay.zip",
+      "member": "seeds.json",
+      "source_sha256": "95e121b1b0c9deac83a2199bfb2b518387db9a08055288d12cc223cdc2d42e12",
+      "sha256": "95e121b1b0c9deac83a2199bfb2b518387db9a08055288d12cc223cdc2d42e12",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/mixed-jitter/BASE_METHOD.md",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/mixed-jitter-replay.zip",
+      "member": "BASE_METHOD.md",
+      "source_sha256": "3ac81430fc8412a4a525bb3111e859ef29d1fe642cd27e59aba48dc063d1a43d",
+      "sha256": "3ac81430fc8412a4a525bb3111e859ef29d1fe642cd27e59aba48dc063d1a43d",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/mixed-jitter/METHOD.md",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/mixed-jitter-replay.zip",
+      "member": "METHOD.md",
+      "source_sha256": "c6c885bc0881b162b652fad024f165dd316dafa5affa1399faf33f51f47af594",
+      "sha256": "c6c885bc0881b162b652fad024f165dd316dafa5affa1399faf33f51f47af594",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/mixed-jitter/README.md",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/mixed-jitter-replay.zip",
+      "member": "README.md",
+      "source_sha256": "74704eb92de5225839046fd0a8669dabb611788e76853eedf6762016eb5701d8",
+      "sha256": "74704eb92de5225839046fd0a8669dabb611788e76853eedf6762016eb5701d8",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/mixed-jitter/blind.csv",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/mixed-jitter-replay.zip",
+      "member": "blind.csv",
+      "source_sha256": "72ce5cb19a67c40003ee556299c8d7243911b818df59b160a0672ccaef261bda",
+      "sha256": "72ce5cb19a67c40003ee556299c8d7243911b818df59b160a0672ccaef261bda",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/mixed-jitter/commitments.json",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/mixed-jitter-replay.zip",
+      "member": "commitments.json",
+      "source_sha256": "d26ce5b680d05713a3ec830884b40fb1537a41b5826d6735086cf6b47150668f",
+      "sha256": "d26ce5b680d05713a3ec830884b40fb1537a41b5826d6735086cf6b47150668f",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/mixed-jitter/generate.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/mixed-jitter-replay.zip",
+      "member": "generate.py",
+      "source_sha256": "965c57e5344f2713a7ea8a5b4dcd45e3b3b129b740b2ecad789fd1dae47d9ff4",
+      "sha256": "965c57e5344f2713a7ea8a5b4dcd45e3b3b129b740b2ecad789fd1dae47d9ff4",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/mixed-jitter/hashes.json",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/mixed-jitter-replay.zip",
+      "member": "hashes.json",
+      "source_sha256": "8fd7658f72af055c286bc004f0e6594c38a4c584d1b4fc8b6c7a1d8e1e96378e",
+      "sha256": "8fd7658f72af055c286bc004f0e6594c38a4c584d1b4fc8b6c7a1d8e1e96378e",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/mixed-jitter/key.csv",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/mixed-jitter-replay.zip",
+      "member": "key.csv",
+      "source_sha256": "0a85379ed14d139ba321a1ec3a7edc7b56debb9ace8b745c201328c66503c014",
+      "sha256": "0a85379ed14d139ba321a1ec3a7edc7b56debb9ace8b745c201328c66503c014",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/mixed-jitter/predict.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/mixed-jitter-replay.zip",
+      "member": "predict.py",
+      "source_sha256": "0d040d541660cb2802c7907d8d87ece64ac4ece267ea7a78e14993c791366e00",
+      "sha256": "0d040d541660cb2802c7907d8d87ece64ac4ece267ea7a78e14993c791366e00",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/mixed-jitter/predictions.csv",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/mixed-jitter-replay.zip",
+      "member": "predictions.csv",
+      "source_sha256": "922c63ca3699e725b0cad92fdfc5b668ce2f3d8690aaa468a075c16d9d9b764c",
+      "sha256": "922c63ca3699e725b0cad92fdfc5b668ce2f3d8690aaa468a075c16d9d9b764c",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/mixed-jitter/protocol.md",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/mixed-jitter-replay.zip",
+      "member": "protocol.md",
+      "source_sha256": "2b7ab9bfede16151c54ac59a57b010626c67f3d5922efc37610e50641c9c12ec",
+      "sha256": "2b7ab9bfede16151c54ac59a57b010626c67f3d5922efc37610e50641c9c12ec",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/mixed-jitter/receipt.json",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/mixed-jitter-replay.zip",
+      "member": "receipt.json",
+      "source_sha256": "1c8d13b1ce6d20c1eba0907f012c5ff561185bcb052ede29e98bd9c2cae6a8aa",
+      "sha256": "1c8d13b1ce6d20c1eba0907f012c5ff561185bcb052ede29e98bd9c2cae6a8aa",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/mixed-jitter/redraws.json",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/mixed-jitter-replay.zip",
+      "member": "redraws.json",
+      "source_sha256": "13d08e003016a7b350c12fab202c88ca9c5827a5fe1f33fd7be7be4e93328bbc",
+      "sha256": "13d08e003016a7b350c12fab202c88ca9c5827a5fe1f33fd7be7be4e93328bbc",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/mixed-jitter/replay.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/mixed-jitter-replay.zip",
+      "member": "replay.py",
+      "source_sha256": "42a1d1ad29c22c561242775621e9fb0d64b66affa392f03b151ce8ded44ffe12",
+      "sha256": "42a1d1ad29c22c561242775621e9fb0d64b66affa392f03b151ce8ded44ffe12",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/mixed-jitter/score.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/mixed-jitter-replay.zip",
+      "member": "score.py",
+      "source_sha256": "3491539ec8838a74731c6384665188255ed59715f47c76632bcd5f0817d062d4",
+      "sha256": "3491539ec8838a74731c6384665188255ed59715f47c76632bcd5f0817d062d4",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/mixed-jitter/scores.json",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/mixed-jitter-replay.zip",
+      "member": "scores.json",
+      "source_sha256": "3cd8dc73e2ae51e1412415c6f21d658f66e8bd0788bda805e02487b23e689116",
+      "sha256": "3cd8dc73e2ae51e1412415c6f21d658f66e8bd0788bda805e02487b23e689116",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/mixed-jitter/seeds.json",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/mixed-jitter-replay.zip",
+      "member": "seeds.json",
+      "source_sha256": "eac6d454a14390d6b72be5f33bdfcb7def4b8b3ed1acbc2afc407dd122601cf9",
+      "sha256": "eac6d454a14390d6b72be5f33bdfcb7def4b8b3ed1acbc2afc407dd122601cf9",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/mixed-jitter/train.csv",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/mixed-jitter-replay.zip",
+      "member": "train.csv",
+      "source_sha256": "87c8526457dcb48e820b02035d067b875b78291c1b7329270dd7cd1ccc67dd79",
+      "sha256": "87c8526457dcb48e820b02035d067b875b78291c1b7329270dd7cd1ccc67dd79",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/mixed-jitter/verify.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/mixed-jitter-replay.zip",
+      "member": "verify.py",
+      "source_sha256": "c22396c07817d413f75ce80b196f83b7de0fbcdef4ff1385ee077e9c896bbed8",
+      "sha256": "c22396c07817d413f75ce80b196f83b7de0fbcdef4ff1385ee077e9c896bbed8",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/fixed-window-scores/README.md",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/fixed-window-scores-v1.zip",
+      "member": "README.md",
+      "source_sha256": "ea70031228e7a32f34b2886fa9441a2d2f26f710c02df9f5a0a8f5798c4091dc",
+      "sha256": "ea70031228e7a32f34b2886fa9441a2d2f26f710c02df9f5a0a8f5798c4091dc",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/fixed-window-scores/verify.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/fixed-window-scores-v1.zip",
+      "member": "verify.py",
+      "source_sha256": "b917ffba31570746c4d6a6260c98e4fe2a8edb9ad9e99d5ff258730258dbda25",
+      "sha256": "b917ffba31570746c4d6a6260c98e4fe2a8edb9ad9e99d5ff258730258dbda25",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/fixed-window-scores/predictions.csv",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/fixed-window-scores-v1.zip",
+      "member": "predictions.csv",
+      "source_sha256": "92408cbaa479867c8cd7f2e5c484ce83ce9e49d66fb6ad4788962d1b7a396a0c",
+      "sha256": "92408cbaa479867c8cd7f2e5c484ce83ce9e49d66fb6ad4788962d1b7a396a0c",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/fixed-window-scores/key.csv",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/fixed-window-scores-v1.zip",
+      "member": "key.csv",
+      "source_sha256": "d32edf3f4581541f11be260f48aeed2821da6f04bf51c492a7157fa22c2b9693",
+      "sha256": "d32edf3f4581541f11be260f48aeed2821da6f04bf51c492a7157fa22c2b9693",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/fixed-window-scores/SHA256SUMS.txt",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/fixed-window-scores-v1.zip",
+      "member": "SHA256SUMS.txt",
+      "source_sha256": "35cb4ce2c38abc3bb9d0416782928072d28abc85fec154c87236e750013a6b95",
+      "sha256": "35cb4ce2c38abc3bb9d0416782928072d28abc85fec154c87236e750013a6b95",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap-scoring/truth/key.csv.gz",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/r36-short-gap-placement-v1.zip",
+      "member": "truth/key.csv.gz",
+      "source_sha256": "deb6775e8e537b2a09e025f721c237a388c577d4fc1f133461787e4cae7be0e9",
+      "sha256": "deb6775e8e537b2a09e025f721c237a388c577d4fc1f133461787e4cae7be0e9",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap-scoring/truth/hash.json",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/r36-short-gap-placement-v1.zip",
+      "member": "truth/hash.json",
+      "source_sha256": "ceca99410e73f40ed64bfb95778ea40de97f0e2ebe386802eb84ee2e6392f860",
+      "sha256": "ceca99410e73f40ed64bfb95778ea40de97f0e2ebe386802eb84ee2e6392f860",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap-scoring/predictions/prediction-seal.json",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/r36-short-gap-placement-v1.zip",
+      "member": "predictions/prediction-seal.json",
+      "source_sha256": "554d7149c661cdf1b22156280b19808d6e694c67d19d57ba7c43da1dc8c13262",
+      "sha256": "554d7149c661cdf1b22156280b19808d6e694c67d19d57ba7c43da1dc8c13262",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap-scoring/predictions/pred-fit1.csv.gz",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/r36-short-gap-placement-v1.zip",
+      "member": "predictions/pred-fit1.csv.gz",
+      "source_sha256": "264bfc98c6376ebe83dcd6c073b29b16f5c2f0f5fa0fca78a4fbf7c852075b91",
+      "sha256": "264bfc98c6376ebe83dcd6c073b29b16f5c2f0f5fa0fca78a4fbf7c852075b91",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap-scoring/predictions/pred-fit2.csv.gz",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/r36-short-gap-placement-v1.zip",
+      "member": "predictions/pred-fit2.csv.gz",
+      "source_sha256": "b6e37cd98b28c822e7dcbc944420d6b4d06daf3a2c06c2107a76c1363507cff0",
+      "sha256": "b6e37cd98b28c822e7dcbc944420d6b4d06daf3a2c06c2107a76c1363507cff0",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap-scoring/predictions/pred-fit3.csv.gz",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/r36-short-gap-placement-v1.zip",
+      "member": "predictions/pred-fit3.csv.gz",
+      "source_sha256": "108680778be48f81daca17473c35b754719e2f79331cf9586b3aa42faeea3293",
+      "sha256": "108680778be48f81daca17473c35b754719e2f79331cf9586b3aa42faeea3293",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap-scoring/predictions/pred-fit4.csv.gz",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/r36-short-gap-placement-v1.zip",
+      "member": "predictions/pred-fit4.csv.gz",
+      "source_sha256": "dc0cc065b41467f921ee97c7a22aae5a70f804a572d08941f97e206c98dbce33",
+      "sha256": "dc0cc065b41467f921ee97c7a22aae5a70f804a572d08941f97e206c98dbce33",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap-scoring/predictions/pred-fit5.csv.gz",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/r36-short-gap-placement-v1.zip",
+      "member": "predictions/pred-fit5.csv.gz",
+      "source_sha256": "b8a63602734a75a69ed99df829d2be67d34146b83358ef4fe01a600175f6115b",
+      "sha256": "b8a63602734a75a69ed99df829d2be67d34146b83358ef4fe01a600175f6115b",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap-scoring/scores.json",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/r36-short-gap-placement-v1.zip",
+      "member": "scores.json",
+      "source_sha256": "76dd722cf6bd19ba538e47251c28ce517cf072539787269ba7d0bbf72050e061",
+      "sha256": "76dd722cf6bd19ba538e47251c28ce517cf072539787269ba7d0bbf72050e061",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap-scoring/verify.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/r36-short-gap-placement-v1.zip",
+      "member": "verify.py",
+      "source_sha256": "f32c905940f427edb08996849ff79201608ffeef4510be927071a5a689592fce",
+      "sha256": "f32c905940f427edb08996849ff79201608ffeef4510be927071a5a689592fce",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/gap-scoring/README.md",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/r36-short-gap-placement-v1.zip",
+      "member": "README.md",
+      "source_sha256": "a88147063956ea1d5dead0ccb7ab2faa341bc7aa06f43480cac457015127ed14",
+      "sha256": "a88147063956ea1d5dead0ccb7ab2faa341bc7aa06f43480cac457015127ed14",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/one-knob/README.md",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/Kupitz_One_Knob_checks.zip",
+      "member": "README.md",
+      "source_sha256": "76047020bd564d3e1694c2e8b685af977d2e291671796a0db978c51b96dd9b8f",
+      "sha256": "76047020bd564d3e1694c2e8b685af977d2e291671796a0db978c51b96dd9b8f",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/one-knob/check.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/Kupitz_One_Knob_checks.zip",
+      "member": "check.py",
+      "source_sha256": "1a2f19ccee8bee562cafecf8cb3238d2204e413ba5245e37ea5e515bfe99f398",
+      "sha256": "1a2f19ccee8bee562cafecf8cb3238d2204e413ba5245e37ea5e515bfe99f398",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/one-knob/one-knob-lab.html",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/Kupitz_One_Knob_checks.zip",
+      "member": "one-knob-lab.html",
+      "source_sha256": "05363221da9790e53fcfc2df0f29b45f699d82eb2dea91af3d3f373f425fc2e8",
+      "sha256": "05363221da9790e53fcfc2df0f29b45f699d82eb2dea91af3d3f373f425fc2e8",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/returning-signal/physics-of-a-returning-signal.md",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/returning-signal.zip",
+      "member": "physics-of-a-returning-signal.md",
+      "source_sha256": "7506d7f0494b867c275c5bbbe8a94f0acf2c7715cf17373952c3e72dd7abea43",
+      "sha256": "7506d7f0494b867c275c5bbbe8a94f0acf2c7715cf17373952c3e72dd7abea43",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "timing-studies/returning-signal/check_echo_model.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/returning-signal.zip",
+      "member": "check_echo_model.py",
+      "source_sha256": "4ea53f365410fd497505bf2248412e079f4d00d277d43abe6588abd99fe1748b",
+      "sha256": "4ea53f365410fd497505bf2248412e079f4d00d277d43abe6588abd99fe1748b",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/finite-sat/README.md",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/Kupitz_P_vs_NP_checks.zip",
+      "member": "R34/README.md",
+      "source_sha256": "9d161b0f607a4c4a23cabd8825131b83d7af31f1373d0e10cf217430e1d836e5",
+      "sha256": "9d161b0f607a4c4a23cabd8825131b83d7af31f1373d0e10cf217430e1d836e5",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/finite-sat/SHA256SUMS",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/Kupitz_P_vs_NP_checks.zip",
+      "member": "R34/SHA256SUMS",
+      "source_sha256": "242b47f1d3171beca9a537f47f0a0bc645cc5a22394500ee14336fa4c52d5868",
+      "sha256": "242b47f1d3171beca9a537f47f0a0bc645cc5a22394500ee14336fa4c52d5868",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/finite-sat/balance.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/Kupitz_P_vs_NP_checks.zip",
+      "member": "R34/balance.py",
+      "source_sha256": "0445bff5c22a547238188bc649bb1dfcd379bb5728d9e48eddc3ed7ca99e1d6e",
+      "sha256": "0445bff5c22a547238188bc649bb1dfcd379bb5728d9e48eddc3ed7ca99e1d6e",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/finite-sat/checks.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/Kupitz_P_vs_NP_checks.zip",
+      "member": "R34/checks.py",
+      "source_sha256": "025ecf34d19b7bddefc6f75d70d493b5e7bffde4d13b6bd5880f5fedf69261cb",
+      "sha256": "025ecf34d19b7bddefc6f75d70d493b5e7bffde4d13b6bd5880f5fedf69261cb",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/finite-sat/results.json",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/Kupitz_P_vs_NP_checks.zip",
+      "member": "R34/results.json",
+      "source_sha256": "560d72bdca2a1a45f224bc1cbb9cfe004ea7935a46d12b55559e855878da9f8a",
+      "sha256": "560d72bdca2a1a45f224bc1cbb9cfe004ea7935a46d12b55559e855878da9f8a",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/unit-silencing/pilot.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/ladder-gate-replay.zip",
+      "member": "pilot.py",
+      "source_sha256": "613fdb6122d2e2fa48da75951ba9c10bbc6e5db04bec1ea3bee2672cfe54e0b8",
+      "sha256": "613fdb6122d2e2fa48da75951ba9c10bbc6e5db04bec1ea3bee2672cfe54e0b8",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/unit-silencing/protocol.md",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/ladder-gate-replay.zip",
+      "member": "protocol.md",
+      "source_sha256": "815c73a20a6689b19a05efc82e4b208af536e413c239015955a71ee209beb446",
+      "sha256": "815c73a20a6689b19a05efc82e4b208af536e413c239015955a71ee209beb446",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/unit-silencing/ladder16.json",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/ladder-gate-replay.zip",
+      "member": "ladder16.json",
+      "source_sha256": "a406df590e3361ac4f44ee1349067bbc4caad707c037236159e7018b20c55d0a",
+      "sha256": "a406df590e3361ac4f44ee1349067bbc4caad707c037236159e7018b20c55d0a",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/unit-silencing/check_and_relabel.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/ladder-gate-replay.zip",
+      "member": "check_and_relabel.py",
+      "source_sha256": "7cf0ddb721b5118ac2b9a36a672ec818e74fef736e482afd7ef1f676ee9bcf17",
+      "sha256": "7cf0ddb721b5118ac2b9a36a672ec818e74fef736e482afd7ef1f676ee9bcf17",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/unit-silencing/report.md",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/ladder-gate-replay.zip",
+      "member": "report.md",
+      "source_sha256": "101a6ecb81fc857388ada8639f661718f925f2f488f18af6a88de34947b1859f",
+      "sha256": "101a6ecb81fc857388ada8639f661718f925f2f488f18af6a88de34947b1859f",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/unit-silencing/run/coordinate-check.json",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/ladder-gate-replay.zip",
+      "member": "run/coordinate-check.json",
+      "source_sha256": "4268f104781c65f5bdd8ede4380ba6f60736196702e681412df5d5ec8bc5d329",
+      "sha256": "4268f104781c65f5bdd8ede4380ba6f60736196702e681412df5d5ec8bc5d329",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/unit-silencing/run/outcomes-41.csv",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/ladder-gate-replay.zip",
+      "member": "run/outcomes-41.csv",
+      "source_sha256": "760ddf76c2479f7caaf7125e75b52f24feef61cca921819f7177e06cf26c3f4e",
+      "sha256": "760ddf76c2479f7caaf7125e75b52f24feef61cca921819f7177e06cf26c3f4e",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/unit-silencing/run/outcomes-42.csv",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/ladder-gate-replay.zip",
+      "member": "run/outcomes-42.csv",
+      "source_sha256": "3d22f82bb1339eda40a3fa9175c7f17692e0a0b119b8debea78eff7ad2780259",
+      "sha256": "3d22f82bb1339eda40a3fa9175c7f17692e0a0b119b8debea78eff7ad2780259",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/unit-silencing/run/outcomes-43.csv",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/ladder-gate-replay.zip",
+      "member": "run/outcomes-43.csv",
+      "source_sha256": "61afc13b8a47010b0826cfdc5beae6f476d5e33c345dd0da6e8dc5b511685cf0",
+      "sha256": "61afc13b8a47010b0826cfdc5beae6f476d5e33c345dd0da6e8dc5b511685cf0",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/unit-silencing/run/predictions-41.csv",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/ladder-gate-replay.zip",
+      "member": "run/predictions-41.csv",
+      "source_sha256": "381114a1760fadae500073acfbee8afeda85b345609b77061944b34664c63c0d",
+      "sha256": "381114a1760fadae500073acfbee8afeda85b345609b77061944b34664c63c0d",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/unit-silencing/run/predictions-42.csv",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/ladder-gate-replay.zip",
+      "member": "run/predictions-42.csv",
+      "source_sha256": "986efb0944f5d0f9191a251821490d4792b68cca8562d985f8f0b98f0a83b6ea",
+      "sha256": "986efb0944f5d0f9191a251821490d4792b68cca8562d985f8f0b98f0a83b6ea",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/unit-silencing/run/predictions-43.csv",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/ladder-gate-replay.zip",
+      "member": "run/predictions-43.csv",
+      "source_sha256": "edc0fb527f77da1d6b4c4c8bb8679a7268352c46dedb56dd948ac90fdb50297b",
+      "sha256": "edc0fb527f77da1d6b4c4c8bb8679a7268352c46dedb56dd948ac90fdb50297b",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/unit-silencing/run/results.json",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/ladder-gate-replay.zip",
+      "member": "run/results.json",
+      "source_sha256": "4820e1287de80ca0ba5a09ac410f91eee48d274ce2ddf126a88b2fdae3743d8d",
+      "sha256": "4820e1287de80ca0ba5a09ac410f91eee48d274ce2ddf126a88b2fdae3743d8d",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/unit-silencing/run/seal.json",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/ladder-gate-replay.zip",
+      "member": "run/seal.json",
+      "source_sha256": "c073a5e9c2dd1b22db71acade09ce3e68d007fca91b2c5d25e6e22c3900a2d70",
+      "sha256": "c073a5e9c2dd1b22db71acade09ce3e68d007fca91b2c5d25e6e22c3900a2d70",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/unit-silencing/run/weights-41.npz",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/ladder-gate-replay.zip",
+      "member": "run/weights-41.npz",
+      "source_sha256": "7f1db5d64ff53061b48cf59463d08db0f2c91413a91bb16c602607d52bd01d09",
+      "sha256": "7f1db5d64ff53061b48cf59463d08db0f2c91413a91bb16c602607d52bd01d09",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/unit-silencing/run/weights-42.npz",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/ladder-gate-replay.zip",
+      "member": "run/weights-42.npz",
+      "source_sha256": "eda19583b9bb1915884944ff62cd312944f01018ec646af0444800dbf542f320",
+      "sha256": "eda19583b9bb1915884944ff62cd312944f01018ec646af0444800dbf542f320",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/unit-silencing/run/weights-43.npz",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/ladder-gate-replay.zip",
+      "member": "run/weights-43.npz",
+      "source_sha256": "0a9544850916d28fcee755d3656086adbeeeeb7e97c10cacb125d47c45309157",
+      "sha256": "0a9544850916d28fcee755d3656086adbeeeeb7e97c10cacb125d47c45309157",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "ladder-family/unit-silencing/check_gate_residual.py",
+      "source": "books/honestly_auditing_modern_society/assets/measurement-and-choice/ladder-gate-replay.zip",
+      "member": "check_gate_residual.py",
+      "source_sha256": "2e8735ff4cf4cf23a5bb541b6967615f32be2bda806775c2f502df1b58230737",
+      "sha256": "2e8735ff4cf4cf23a5bb541b6967615f32be2bda806775c2f502df1b58230737",
+      "provenance": "First-party companion already released with the public research page; generated numerical inputs, simulated fixtures or author documentation.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/configs/intake.schema.json",
+      "source": "research/flexor_v1/configs/intake.schema.json",
+      "member": null,
+      "source_sha256": "91c177db50e1a3877e84f3fb61cb761cbdb72c8ceb99c07bf3114ab52a42e337",
+      "sha256": "91c177db50e1a3877e84f3fb61cb761cbdb72c8ceb99c07bf3114ab52a42e337",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/configs/local_model.portable.json",
+      "source": "research/flexor_v1/configs/local_model.portable.json",
+      "member": null,
+      "source_sha256": "950ec842bf260f09d6a5969fd3b6d588265b3e417d68feea7d6566c113db747a",
+      "sha256": "950ec842bf260f09d6a5969fd3b6d588265b3e417d68feea7d6566c113db747a",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/configs/representation.schema.json",
+      "source": "research/flexor_v1/configs/representation.schema.json",
+      "member": null,
+      "source_sha256": "1bb5f6effeacf1e7972ab3bea3fe9f619be0306129e81c2bc7d0090f46187f27",
+      "sha256": "1bb5f6effeacf1e7972ab3bea3fe9f619be0306129e81c2bc7d0090f46187f27",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/configs/runtime_record.schema.json",
+      "source": "research/flexor_v1/configs/runtime_record.schema.json",
+      "member": null,
+      "source_sha256": "b71eb7be558f287d6246e9248a56ecd07617e30348fe7f39c6b9432d98282a18",
+      "sha256": "b71eb7be558f287d6246e9248a56ecd07617e30348fe7f39c6b9432d98282a18",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/docs/ARCHITECTURE.md",
+      "source": "research/flexor_v1/docs/ARCHITECTURE.md",
+      "member": null,
+      "source_sha256": "e70fd0e3fc148024733e543f451c5f5ea9d0139c5eb8cbe9754b4d0bcd02d145",
+      "sha256": "e70fd0e3fc148024733e543f451c5f5ea9d0139c5eb8cbe9754b4d0bcd02d145",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/docs/DATA_CONTRACTS.md",
+      "source": "research/flexor_v1/docs/DATA_CONTRACTS.md",
+      "member": null,
+      "source_sha256": "828b0858fe90910cf44e923346da7bc95c84097464c577449bd364ee38d41a20",
+      "sha256": "828b0858fe90910cf44e923346da7bc95c84097464c577449bd364ee38d41a20",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/docs/EQUATIONS_AND_SOURCES.md",
+      "source": "research/flexor_v1/docs/EQUATIONS_AND_SOURCES.md",
+      "member": null,
+      "source_sha256": "8e39915bc3afa3b5aaab0f33c10e977caddedd041ab8e3a51340712978d699bb",
+      "sha256": "8e39915bc3afa3b5aaab0f33c10e977caddedd041ab8e3a51340712978d699bb",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/docs/LANGUAGE_GRAMMAR.md",
+      "source": "research/flexor_v1/docs/LANGUAGE_GRAMMAR.md",
+      "member": null,
+      "source_sha256": "162a982698722089e425200fce0961c403f85a3ac24a495039e8a20dbb9fccf7",
+      "sha256": "162a982698722089e425200fce0961c403f85a3ac24a495039e8a20dbb9fccf7",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/docs/LIMITATIONS.md",
+      "source": "research/flexor_v1/docs/LIMITATIONS.md",
+      "member": null,
+      "source_sha256": "3a4c32b71ed459dd5c8ffb971181a5cad3e5941d7034b0de4e6e9acf9b02e2e9",
+      "sha256": "3a4c32b71ed459dd5c8ffb971181a5cad3e5941d7034b0de4e6e9acf9b02e2e9",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/docs/MIGRATION.md",
+      "source": "research/flexor_v1/docs/MIGRATION.md",
+      "member": null,
+      "source_sha256": "fe1778b2e403f04431124d58b28e0ce47ea6d42094a52512a3da2cb7bc94fa1f",
+      "sha256": "fe1778b2e403f04431124d58b28e0ce47ea6d42094a52512a3da2cb7bc94fa1f",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/docs/NUMERIC_API.md",
+      "source": "research/flexor_v1/docs/NUMERIC_API.md",
+      "member": null,
+      "source_sha256": "4d5c90e3c3650fd8ccb2eb4809c57709eaad59ad90862e0c60714b20ea6cd82d",
+      "sha256": "4d5c90e3c3650fd8ccb2eb4809c57709eaad59ad90862e0c60714b20ea6cd82d",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/docs/REPRESENTATION_API.md",
+      "source": "research/flexor_v1/docs/REPRESENTATION_API.md",
+      "member": null,
+      "source_sha256": "0d31054eab9a8d0c80f06f705744e7ccff08eededb15951919e391ce14117268",
+      "sha256": "0d31054eab9a8d0c80f06f705744e7ccff08eededb15951919e391ce14117268",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/docs/REPRESENTATION_LIMITATIONS.md",
+      "source": "research/flexor_v1/docs/REPRESENTATION_LIMITATIONS.md",
+      "member": null,
+      "source_sha256": "f4c0b08e95f6843df8fe7d0d2cf9de98dfd629960ad70ae77f69fb1d2137e72d",
+      "sha256": "f4c0b08e95f6843df8fe7d0d2cf9de98dfd629960ad70ae77f69fb1d2137e72d",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/examples/new_observation.txt",
+      "source": "research/flexor_v1/examples/new_observation.txt",
+      "member": null,
+      "source_sha256": "397ab050b90427eb8ffc4b6416028c8867436d30c2fc8d28a4505199a562d5e0",
+      "sha256": "397ab050b90427eb8ffc4b6416028c8867436d30c2fc8d28a4505199a562d5e0",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/examples/sensor_model.json",
+      "source": "research/flexor_v1/examples/sensor_model.json",
+      "member": null,
+      "source_sha256": "e3fa1fa7d2817cf44b6bf0cd34bc2663b0a098f220cf48d8f9c0e5f0259d694f",
+      "sha256": "e3fa1fa7d2817cf44b6bf0cd34bc2663b0a098f220cf48d8f9c0e5f0259d694f",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/examples/sensor_reading.json",
+      "source": "research/flexor_v1/examples/sensor_reading.json",
+      "member": null,
+      "source_sha256": "5877b2079d11fbd642076d7fadebc2534a2718636253a326c446eade3c8fe0a4",
+      "sha256": "5877b2079d11fbd642076d7fadebc2534a2718636253a326c446eade3c8fe0a4",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/fixtures/expected_values.json",
+      "source": "research/flexor_v1/fixtures/expected_values.json",
+      "member": null,
+      "source_sha256": "29a962c2a6a7edfcfddd3066a73c5fabe69cb8faf9ef0b5e3d314911280510b8",
+      "sha256": "29a962c2a6a7edfcfddd3066a73c5fabe69cb8faf9ef0b5e3d314911280510b8",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/fixtures/language_regressions_U04_U05.json",
+      "source": "research/flexor_v1/fixtures/language_regressions_U04_U05.json",
+      "member": null,
+      "source_sha256": "7588d58e452bafafcbcc1c41b44cc42a926cb08349d55426feff3607591e2258",
+      "sha256": "7588d58e452bafafcbcc1c41b44cc42a926cb08349d55426feff3607591e2258",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/fixtures/language_regressions_V03_V05_V07.json",
+      "source": "research/flexor_v1/fixtures/language_regressions_V03_V05_V07.json",
+      "member": null,
+      "source_sha256": "280ea2f6c2fa253820199ca49189089a33e6d29892063164ccfa091313330d60",
+      "sha256": "280ea2f6c2fa253820199ca49189089a33e6d29892063164ccfa091313330d60",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/fixtures/unseen_gold_v1.json",
+      "source": "research/flexor_v1/fixtures/unseen_gold_v1.json",
+      "member": null,
+      "source_sha256": "c1420d4ca23eb13a9f31964bc45d872381ab7aa5f09ea30a4c9ce67ca05c7606",
+      "sha256": "c1420d4ca23eb13a9f31964bc45d872381ab7aa5f09ea30a4c9ce67ca05c7606",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/fixtures/unseen_gold_v2.json",
+      "source": "research/flexor_v1/fixtures/unseen_gold_v2.json",
+      "member": null,
+      "source_sha256": "f75e052f7b96d060c6cbb30826b379e2cac0e93ad6d71b5b21e99f37941907a1",
+      "sha256": "f75e052f7b96d060c6cbb30826b379e2cac0e93ad6d71b5b21e99f37941907a1",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/fixtures/unseen_gold_v2_remainder.json",
+      "source": "research/flexor_v1/fixtures/unseen_gold_v2_remainder.json",
+      "member": null,
+      "source_sha256": "1496fee8343c9792f5dd328ba5e43c2c4605eee38cf8bf05ac7f4fd0be56d802",
+      "sha256": "1496fee8343c9792f5dd328ba5e43c2c4605eee38cf8bf05ac7f4fd0be56d802",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/fixtures/unseen_gold_v3.json",
+      "source": "research/flexor_v1/fixtures/unseen_gold_v3.json",
+      "member": null,
+      "source_sha256": "1528ae2f585fc1b7cd80fa92031fc7fddd1006739887a747b5e254a06f112988",
+      "sha256": "1528ae2f585fc1b7cd80fa92031fc7fddd1006739887a747b5e254a06f112988",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/fixtures/verify_expected_values.py",
+      "source": "research/flexor_v1/fixtures/verify_expected_values.py",
+      "member": null,
+      "source_sha256": "f794f0c7ae62514ca6c942042bbf9068ede6712220a56bdfa1020d144b796d35",
+      "sha256": "f794f0c7ae62514ca6c942042bbf9068ede6712220a56bdfa1020d144b796d35",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/pyproject.toml",
+      "source": "research/flexor_v1/pyproject.toml",
+      "member": null,
+      "source_sha256": "47d5a7b4303bfafe6d3d7ecc085e5809bba21dafb7f90ab23969005f67749307",
+      "sha256": "47d5a7b4303bfafe6d3d7ecc085e5809bba21dafb7f90ab23969005f67749307",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/references/ontology_v0_1/examples.json",
+      "source": "research/flexor_v1/references/ontology_v0_1/examples.json",
+      "member": null,
+      "source_sha256": "03ae609cb97ed781aaedcfcb0a879762914e9a0fd50ccf19089fbb29c99d57d5",
+      "sha256": "03ae609cb97ed781aaedcfcb0a879762914e9a0fd50ccf19089fbb29c99d57d5",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/references/ontology_v0_1/representation.schema.json",
+      "source": "research/flexor_v1/references/ontology_v0_1/representation.schema.json",
+      "member": null,
+      "source_sha256": "e4882ea4504dbe6945ed1f397c51bc4f69e8244ebc53d15d8574759c2ebf1230",
+      "sha256": "e4882ea4504dbe6945ed1f397c51bc4f69e8244ebc53d15d8574759c2ebf1230",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/requirements.lock",
+      "source": "research/flexor_v1/requirements.lock",
+      "member": null,
+      "source_sha256": "d2b62505cdc8769799457a0094ec6494a5396cc82bf55775816ac2b92dcfe540",
+      "sha256": "d2b62505cdc8769799457a0094ec6494a5396cc82bf55775816ac2b92dcfe540",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/scripts/audit_representation_costs.py",
+      "source": "research/flexor_v1/scripts/audit_representation_costs.py",
+      "member": null,
+      "source_sha256": "6ec10f24fc2862b320e1efa5121041d4708256525c5ea9e7a625401a78d27487",
+      "sha256": "6ec10f24fc2862b320e1efa5121041d4708256525c5ea9e7a625401a78d27487",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/scripts/compare_representations.py",
+      "source": "research/flexor_v1/scripts/compare_representations.py",
+      "member": null,
+      "source_sha256": "50a904235d829a726962a5697355b6785e566adf775b9d5121ce99d7be8a3c38",
+      "sha256": "50a904235d829a726962a5697355b6785e566adf775b9d5121ce99d7be8a3c38",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/scripts/flexor.sh",
+      "source": "research/flexor_v1/scripts/flexor.sh",
+      "member": null,
+      "source_sha256": "19dfaf1edf3cfcc445e43ec567a46010d51de4a33151a05a298fc023271a3b05",
+      "sha256": "19dfaf1edf3cfcc445e43ec567a46010d51de4a33151a05a298fc023271a3b05",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/scripts/setup.sh",
+      "source": "research/flexor_v1/scripts/setup.sh",
+      "member": null,
+      "source_sha256": "b6c420440de304dec1f1df0abd6520ec17a2e7b71081cd85ce84f00ba9b565e4",
+      "sha256": "b6c420440de304dec1f1df0abd6520ec17a2e7b71081cd85ce84f00ba9b565e4",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/__init__.py",
+      "source": "research/flexor_v1/src/flexor_v1/__init__.py",
+      "member": null,
+      "source_sha256": "27e8febb48ada44153ea2add9969a2c50a9831a74d9755fdd53c549a888b1cc2",
+      "sha256": "27e8febb48ada44153ea2add9969a2c50a9831a74d9755fdd53c549a888b1cc2",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/__main__.py",
+      "source": "research/flexor_v1/src/flexor_v1/__main__.py",
+      "member": null,
+      "source_sha256": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+      "sha256": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/cli.py",
+      "source": "research/flexor_v1/src/flexor_v1/cli.py",
+      "member": null,
+      "source_sha256": "8464416ac4960aa06cb494344ca1ed3ccaca4de1ce31bf162a5ef2ddd574f7fe",
+      "sha256": "8464416ac4960aa06cb494344ca1ed3ccaca4de1ce31bf162a5ef2ddd574f7fe",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/controller.py",
+      "source": "research/flexor_v1/src/flexor_v1/controller.py",
+      "member": null,
+      "source_sha256": "3a1184ca2e574204fe0b24550fed44a2a1636b0a78f7a3dddb57fe37f9d79506",
+      "sha256": "3a1184ca2e574204fe0b24550fed44a2a1636b0a78f7a3dddb57fe37f9d79506",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/controller_workers.py",
+      "source": "research/flexor_v1/src/flexor_v1/controller_workers.py",
+      "member": null,
+      "source_sha256": "e684ed222154d9e6bebc29966c002b676350f2e015eaeda80170e45477630c23",
+      "sha256": "e684ed222154d9e6bebc29966c002b676350f2e015eaeda80170e45477630c23",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/demonstrations.py",
+      "source": "research/flexor_v1/src/flexor_v1/demonstrations.py",
+      "member": null,
+      "source_sha256": "3d37cdeda7d6f1f5b427962c7ea297471c3950b45deb1815864ee42f9d7bdbb6",
+      "sha256": "3d37cdeda7d6f1f5b427962c7ea297471c3950b45deb1815864ee42f9d7bdbb6",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/engine.py",
+      "source": "research/flexor_v1/src/flexor_v1/engine.py",
+      "member": null,
+      "source_sha256": "b0f1f50a1aa985dc3f3e40f7fbea237ed470d47236090a991f69e6c57fe554a7",
+      "sha256": "b0f1f50a1aa985dc3f3e40f7fbea237ed470d47236090a991f69e6c57fe554a7",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/errors.py",
+      "source": "research/flexor_v1/src/flexor_v1/errors.py",
+      "member": null,
+      "source_sha256": "5f19e4625f3d82cb462b433fe98658a2bab6b2ccdd428a84d242cba6838e7ced",
+      "sha256": "5f19e4625f3d82cb462b433fe98658a2bab6b2ccdd428a84d242cba6838e7ced",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/inference/__init__.py",
+      "source": "research/flexor_v1/src/flexor_v1/inference/__init__.py",
+      "member": null,
+      "source_sha256": "2efa5687f8b5e7130d22fa8f3a41c7190ddf8969354aca7ab0cbf8e9900aaa1b",
+      "sha256": "2efa5687f8b5e7130d22fa8f3a41c7190ddf8969354aca7ab0cbf8e9900aaa1b",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/inference/_validation.py",
+      "source": "research/flexor_v1/src/flexor_v1/inference/_validation.py",
+      "member": null,
+      "source_sha256": "f4eb0df26c1e9a362ddf46f2cdf682badc5fcdf8263af3e7cf45e999f7e182b6",
+      "sha256": "f4eb0df26c1e9a362ddf46f2cdf682badc5fcdf8263af3e7cf45e999f7e182b6",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/inference/finite.py",
+      "source": "research/flexor_v1/src/flexor_v1/inference/finite.py",
+      "member": null,
+      "source_sha256": "6f8da05f813d8226124e4962e8a5e5a7596e5c7bfd5f71af1c9d2e8bbde1e9d5",
+      "sha256": "6f8da05f813d8226124e4962e8a5e5a7596e5c7bfd5f71af1c9d2e8bbde1e9d5",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/inference/learning.py",
+      "source": "research/flexor_v1/src/flexor_v1/inference/learning.py",
+      "member": null,
+      "source_sha256": "5914a99d8dca3fdce741297674a8bf4659c8ed20f744d9af7f35e07c9c11e010",
+      "sha256": "5914a99d8dca3fdce741297674a8bf4659c8ed20f744d9af7f35e07c9c11e010",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/inference/mechanisms.py",
+      "source": "research/flexor_v1/src/flexor_v1/inference/mechanisms.py",
+      "member": null,
+      "source_sha256": "c42c02ebe059e156adf8cdafd04687069a759cf1ad5ef1ddd4005d60eb0f4e1d",
+      "sha256": "c42c02ebe059e156adf8cdafd04687069a759cf1ad5ef1ddd4005d60eb0f4e1d",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/inference/temporal.py",
+      "source": "research/flexor_v1/src/flexor_v1/inference/temporal.py",
+      "member": null,
+      "source_sha256": "525f36618361065fbee268c51cd8f51d56d43842f4b678ff801457f54fafdb33",
+      "sha256": "525f36618361065fbee268c51cd8f51d56d43842f4b678ff801457f54fafdb33",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/inspector.py",
+      "source": "research/flexor_v1/src/flexor_v1/inspector.py",
+      "member": null,
+      "source_sha256": "8601d3c4e8757a828ac4cd7f66c9d7a2d2b41b083385e61167b92e16959c923e",
+      "sha256": "8601d3c4e8757a828ac4cd7f66c9d7a2d2b41b083385e61167b92e16959c923e",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/ir.py",
+      "source": "research/flexor_v1/src/flexor_v1/ir.py",
+      "member": null,
+      "source_sha256": "1978e4280fc8d2b6136026a3bdda506c27ffe80d0d4b5c07d8680f720ba2874f",
+      "sha256": "1978e4280fc8d2b6136026a3bdda506c27ffe80d0d4b5c07d8680f720ba2874f",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/language/__init__.py",
+      "source": "research/flexor_v1/src/flexor_v1/language/__init__.py",
+      "member": null,
+      "source_sha256": "847276d8ba6394ff0f5103cbede21def964cadcc5fa3404f52ba0993539b3ee8",
+      "sha256": "847276d8ba6394ff0f5103cbede21def964cadcc5fa3404f52ba0993539b3ee8",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/language/backend.py",
+      "source": "research/flexor_v1/src/flexor_v1/language/backend.py",
+      "member": null,
+      "source_sha256": "639109a96fd438da8309a3ac32e7883b4d3884f3552929fb8454b57e68d01953",
+      "sha256": "c7802a04dc1103f7c8f408baf76c7ad80a1f0340540d6bf9d7243b7eb0f39241",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": "Use portable loopback HTTP as default; explicit local Windows bridge remains available."
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/language/compiler.py",
+      "source": "research/flexor_v1/src/flexor_v1/language/compiler.py",
+      "member": null,
+      "source_sha256": "36d4425d8a95ae713703dd2a18029fdfb6e47a428609719906b594870fbf3200",
+      "sha256": "36d4425d8a95ae713703dd2a18029fdfb6e47a428609719906b594870fbf3200",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/language/query.py",
+      "source": "research/flexor_v1/src/flexor_v1/language/query.py",
+      "member": null,
+      "source_sha256": "0244a01a4e1feb484eb4d8bca29a6c35f4058e547412d181b517f52cdc52af61",
+      "sha256": "0244a01a4e1feb484eb4d8bca29a6c35f4058e547412d181b517f52cdc52af61",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/language/realizer.py",
+      "source": "research/flexor_v1/src/flexor_v1/language/realizer.py",
+      "member": null,
+      "source_sha256": "faa0c9c195f134c0ee49d06b17d6d2ea0f7a33202f5672d759b472f97cb44d16",
+      "sha256": "faa0c9c195f134c0ee49d06b17d6d2ea0f7a33202f5672d759b472f97cb44d16",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/migration.py",
+      "source": "research/flexor_v1/src/flexor_v1/migration.py",
+      "member": null,
+      "source_sha256": "77c084644f8b548243e2b3a0d520660c2dea101aea391d12812c1fdff6992e94",
+      "sha256": "77c084644f8b548243e2b3a0d520660c2dea101aea391d12812c1fdff6992e94",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/packaging.py",
+      "source": "research/flexor_v1/src/flexor_v1/packaging.py",
+      "member": null,
+      "source_sha256": "16e870feea447c654e5cfa8fbb3f5800108de703144480b77309deb753061fe8",
+      "sha256": "16e870feea447c654e5cfa8fbb3f5800108de703144480b77309deb753061fe8",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/process_reuse_demo.py",
+      "source": "research/flexor_v1/src/flexor_v1/process_reuse_demo.py",
+      "member": null,
+      "source_sha256": "b77e435f57a196b1732d256a3944fd7dd9cef630c52ed664b74f7dca39308927",
+      "sha256": "b77e435f57a196b1732d256a3944fd7dd9cef630c52ed664b74f7dca39308927",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/publication.py",
+      "source": "research/flexor_v1/src/flexor_v1/publication.py",
+      "member": null,
+      "source_sha256": "d51838e8baf6669fb0cb31f4c6043eeb7802d32136b7d020299dcafc765f3b60",
+      "sha256": "d51838e8baf6669fb0cb31f4c6043eeb7802d32136b7d020299dcafc765f3b60",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/representations/__init__.py",
+      "source": "research/flexor_v1/src/flexor_v1/representations/__init__.py",
+      "member": null,
+      "source_sha256": "6e448b924fe642c3a472b7e4a52443608ac00192dade83850a12ecb85c80b19b",
+      "sha256": "6e448b924fe642c3a472b7e4a52443608ac00192dade83850a12ecb85c80b19b",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/representations/_common.py",
+      "source": "research/flexor_v1/src/flexor_v1/representations/_common.py",
+      "member": null,
+      "source_sha256": "80bc6c970e56b064fe9eb24cd207e2683853d9acbe08696e40079b98cd09c89c",
+      "sha256": "80bc6c970e56b064fe9eb24cd207e2683853d9acbe08696e40079b98cd09c89c",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/representations/diffusion.py",
+      "source": "research/flexor_v1/src/flexor_v1/representations/diffusion.py",
+      "member": null,
+      "source_sha256": "061f4283c88472b988e8b9111926f2ba8f31785bd3cbfdf4e33dccb6629152e9",
+      "sha256": "061f4283c88472b988e8b9111926f2ba8f31785bd3cbfdf4e33dccb6629152e9",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/representations/moments.py",
+      "source": "research/flexor_v1/src/flexor_v1/representations/moments.py",
+      "member": null,
+      "source_sha256": "70c4186bec0bbd05a2a9c6d7403d5f9a1b4dc2053727e0224a69b59e1d79f701",
+      "sha256": "70c4186bec0bbd05a2a9c6d7403d5f9a1b4dc2053727e0224a69b59e1d79f701",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/representations/payload_worker.py",
+      "source": "research/flexor_v1/src/flexor_v1/representations/payload_worker.py",
+      "member": null,
+      "source_sha256": "053172d297a1f1445d21e4e2e0a53ea3548ea95f824f437bc83aa805ffb18eeb",
+      "sha256": "053172d297a1f1445d21e4e2e0a53ea3548ea95f824f437bc83aa805ffb18eeb",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/representations/response.py",
+      "source": "research/flexor_v1/src/flexor_v1/representations/response.py",
+      "member": null,
+      "source_sha256": "0f461eca55132dae35f56434558ab0d41d8f5388e566dcd92fd6d7085bd81d04",
+      "sha256": "0f461eca55132dae35f56434558ab0d41d8f5388e566dcd92fd6d7085bd81d04",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/store.py",
+      "source": "research/flexor_v1/src/flexor_v1/store.py",
+      "member": null,
+      "source_sha256": "f38c4558089dae7c8a1be29a663a003f95220a3cc1936cc48a04b21431edaf9c",
+      "sha256": "f38c4558089dae7c8a1be29a663a003f95220a3cc1936cc48a04b21431edaf9c",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/units.py",
+      "source": "research/flexor_v1/src/flexor_v1/units.py",
+      "member": null,
+      "source_sha256": "03dff9c677c6e81572f3426652da8fc9b756aad6ac896dc4fc521e29dd15e1a2",
+      "sha256": "03dff9c677c6e81572f3426652da8fc9b756aad6ac896dc4fc521e29dd15e1a2",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/unseen.py",
+      "source": "research/flexor_v1/src/flexor_v1/unseen.py",
+      "member": null,
+      "source_sha256": "8833608d124dc77748c548b6fcb52d73ea89068d82c6a21d01bfb5667bc9a993",
+      "sha256": "8833608d124dc77748c548b6fcb52d73ea89068d82c6a21d01bfb5667bc9a993",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/util.py",
+      "source": "research/flexor_v1/src/flexor_v1/util.py",
+      "member": null,
+      "source_sha256": "4a60bd6646d46b4b420b30f36cd256e332497dfe2f19dccd994aea30c4c053ef",
+      "sha256": "4a60bd6646d46b4b420b30f36cd256e332497dfe2f19dccd994aea30c4c053ef",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/src/flexor_v1/verification.py",
+      "source": "research/flexor_v1/src/flexor_v1/verification.py",
+      "member": null,
+      "source_sha256": "d95476c54cfe575c57d667f642f870159427badcd9f3d8d8664ab7d2e683c501",
+      "sha256": "d95476c54cfe575c57d667f642f870159427badcd9f3d8d8664ab7d2e683c501",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/tests/interfaces/test_atlas_integration.py",
+      "source": "research/flexor_v1/tests/interfaces/test_atlas_integration.py",
+      "member": null,
+      "source_sha256": "4a94bad1a2cbc75ef75dd8b4bbd157de649f9d562f78e43b468ec8cbdbefbe70",
+      "sha256": "4a94bad1a2cbc75ef75dd8b4bbd157de649f9d562f78e43b468ec8cbdbefbe70",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/tests/interfaces/test_contract_audit.py",
+      "source": "research/flexor_v1/tests/interfaces/test_contract_audit.py",
+      "member": null,
+      "source_sha256": "bd6fb3004c768752dbb08e4aa87ce866ceedcc6f9f6cf89e4005d134e7d3a5df",
+      "sha256": "bd6fb3004c768752dbb08e4aa87ce866ceedcc6f9f6cf89e4005d134e7d3a5df",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/tests/interfaces/test_engine.py",
+      "source": "research/flexor_v1/tests/interfaces/test_engine.py",
+      "member": null,
+      "source_sha256": "55085622855585090750289e1c560365a54858e6b2e4fc7ca57e487774633c3d",
+      "sha256": "55085622855585090750289e1c560365a54858e6b2e4fc7ca57e487774633c3d",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/tests/interfaces/test_language.py",
+      "source": "research/flexor_v1/tests/interfaces/test_language.py",
+      "member": null,
+      "source_sha256": "5089d289fa1b8b764dc94a9b001c8bc8244a650767c60f3a24615c3517a57785",
+      "sha256": "5089d289fa1b8b764dc94a9b001c8bc8244a650767c60f3a24615c3517a57785",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/tests/interfaces/test_migration.py",
+      "source": "research/flexor_v1/tests/interfaces/test_migration.py",
+      "member": null,
+      "source_sha256": "48088ad21362c575228b53e500e1b835ec077f309070ee317168d78f53b44a20",
+      "sha256": "48088ad21362c575228b53e500e1b835ec077f309070ee317168d78f53b44a20",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/tests/interfaces/test_numerics.py",
+      "source": "research/flexor_v1/tests/interfaces/test_numerics.py",
+      "member": null,
+      "source_sha256": "6e3ca66aaa0368b36acdc0b23450f7fe8343bb96ef045dfbc25fa30b0e7df837",
+      "sha256": "6e3ca66aaa0368b36acdc0b23450f7fe8343bb96ef045dfbc25fa30b0e7df837",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    },
+    {
+      "path": "flexor-v1/tests/interfaces/test_representations.py",
+      "source": "research/flexor_v1/tests/interfaces/test_representations.py",
+      "member": null,
+      "source_sha256": "443b271a6d8074340e7823ecccf99e542e018cf923541555e25fa5c27778e1e4",
+      "sha256": "443b271a6d8074340e7823ecccf99e542e018cf923541555e25fa5c27778e1e4",
+      "provenance": "First-party Flexor implementation, mathematical documentation, original project schema or synthetic fixture. Dependencies and model weights are external.",
+      "change": null
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "utc": "2026-12-13T00:11:50.461072+00:00",
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "choices": {
+    "41": {
+      "unit": 3,
+      "holdout_predicted": 169,
+      "all_predicted": 654,
+      "intact_holdout_correct": 2048
+    },
+    "42": {
+      "unit": 23,
+      "holdout_predicted": 71,
+      "all_predicted": 255,
+      "intact_holdout_correct": 2048
+    },
+    "43": {
+      "unit": 17,
+      "holdout_predicted": 122,
+      "all_predicted": 507,
+      "intact_holdout_correct": 2048
+    }
+  },
+  "source_sha256": {
+    "pilot.py": "613fdb6122d2e2fa48da75951ba9c10bbc6e5db04bec1ea3bee2672cfe54e0b8",
+    "protocol.md": "815c73a20a6689b19a05efc82e4b208af536e413c239015955a71ee209beb446",
+    "ladder16.json": "a406df590e3361ac4f44ee1349067bbc4caad707c037236159e7018b20c55d0a"
+  },
+  "file_sha256": {
+    "weights-41.npz": "7f1db5d64ff53061b48cf59463d08db0f2c91413a91bb16c602607d52bd01d09",
+    "predictions-41.csv": "381114a1760fadae500073acfbee8afeda85b345609b77061944b34664c63c0d",
+    "weights-42.npz": "eda19583b9bb1915884944ff62cd312944f01018ec646af0444800dbf542f320",
+    "predictions-42.csv": "986efb0944f5d0f9191a251821490d4792b68cca8562d985f8f0b98f0a83b6ea",
+    "weights-43.npz": "0a9544850916d28fcee755d3656086adbeeeeb7e97c10cacb125d47c45309157",
+    "predictions-43.csv": "edc0fb527f77da1d6b4c4c8bb8679a7268352c46dedb56dd948ac90fdb50297b"
+  }
+}

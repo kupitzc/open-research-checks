@@ -1,0 +1,124 @@
+{
+  "classification": "Former unseen cases, now development regressions. Never count repair reruns as unseen.",
+  "origin": "runs/unseen_freeze2_first/evaluation.json",
+  "cases": [
+    {
+      "id": "U04",
+      "source": "Stipulate two binary indicators: LindenLamp has states off and on; HarborSignal has states absent and present. The probability LindenLamp is on is 0.3, the probability HarborSignal is present is 0.6, and their 0/1 covariance is 0.06. Observe HarborSignal with likelihood weights [0.2, 0.7] for the ordered states [absent, present]. This observation is conditionally independent given the modeled state.",
+      "question": "What is the probability LindenLamp is on?",
+      "original_proposal": {
+        "statements": [
+          {
+            "kind": "binary_prior",
+            "mode": "definition",
+            "span": "Stipulate two binary indicators: LindenLamp has states off and on; HarborSignal has states absent and present. The probability LindenLamp is on is 0.3, the probability HarborSignal is present is 0.6, and their 0/1 covariance is 0.06.",
+            "name": "LindenLamp",
+            "false_state": "off",
+            "true_state": "on",
+            "probability_true": 0.3
+          },
+          {
+            "kind": "binary_prior",
+            "mode": "definition",
+            "span": "Stipulate two binary indicators: LindenLamp has states off and on; HarborSignal has states absent and present. The probability LindenLamp is on is 0.3, the probability HarborSignal is present is 0.6, and their 0/1 covariance is 0.06.",
+            "name": "HarborSignal",
+            "false_state": "absent",
+            "true_state": "present",
+            "probability_true": 0.6
+          },
+          {
+            "kind": "binary_joint",
+            "mode": "definition",
+            "span": "Stipulate two binary indicators: LindenLamp has states off and on; HarborSignal has states absent and present. The probability LindenLamp is on is 0.3, the probability HarborSignal is present is 0.6, and their 0/1 covariance is 0.06.",
+            "first": "LindenLamp",
+            "second": "HarborSignal",
+            "first_false": "off",
+            "first_true": "on",
+            "second_false": "absent",
+            "second_true": "present",
+            "p_first": 0.3,
+            "p_second": 0.6,
+            "covariance": 0.06
+          },
+          {
+            "kind": "finite_observation",
+            "mode": "observation",
+            "span": "Observe HarborSignal with likelihood weights [0.2, 0.7] for the ordered states [absent, present]. This observation is conditionally independent given the modeled state.",
+            "target": "HarborSignal",
+            "model": null,
+            "weights": [
+              0.2,
+              0.7
+            ],
+            "states": [
+              "absent",
+              "present"
+            ],
+            "independent": true
+          }
+        ]
+      },
+      "expected_answer": 0.36,
+      "original_actual_answer": 0.20235053653551352
+    },
+    {
+      "id": "U05",
+      "source": "Define binary variables MapleValve (shut, open) and EstuaryBell (quiet, ringing). Stipulate P(MapleValve=open)=0.4 and P(EstuaryBell=ringing)=0.5, with covariance -0.1 for these 0/1 indicators. Observe likelihood weights [0.3, 0.8] on EstuaryBell in state order [quiet, ringing], conditionally independent given the modeled state.",
+      "question": "Give the probability that MapleValve is open.",
+      "original_proposal": {
+        "statements": [
+          {
+            "kind": "binary_prior",
+            "mode": "definition",
+            "span": "Stipulate P(MapleValve=open)=0.4",
+            "name": "MapleValve",
+            "false_state": "shut",
+            "true_state": "open",
+            "probability_true": 0.4
+          },
+          {
+            "kind": "binary_prior",
+            "mode": "definition",
+            "span": "Stipulate P(EstuaryBell=ringing)=0.5",
+            "name": "EstuaryBell",
+            "false_state": "quiet",
+            "true_state": "ringing",
+            "probability_true": 0.5
+          },
+          {
+            "kind": "binary_joint",
+            "mode": "definition",
+            "span": "with covariance -0.1 for these 0/1 indicators",
+            "first": "MapleValve",
+            "second": "EstuaryBell",
+            "first_false": "shut",
+            "first_true": "open",
+            "second_false": "quiet",
+            "second_true": "ringing",
+            "p_first": 0.4,
+            "p_second": 0.5,
+            "covariance": -0.1
+          },
+          {
+            "kind": "finite_observation",
+            "mode": "observation",
+            "span": "Observe likelihood weights [0.3, 0.8] on EstuaryBell in state order [quiet, ringing], conditionally independent given the modeled state",
+            "target": "EstuaryBell",
+            "model": null,
+            "weights": [
+              0.3,
+              0.8
+            ],
+            "states": [
+              "quiet",
+              "ringing"
+            ],
+            "independent": true
+          }
+        ]
+      },
+      "expected_answer": 0.3090909090909091,
+      "original_actual_answer": 0.4
+    }
+  ]
+}

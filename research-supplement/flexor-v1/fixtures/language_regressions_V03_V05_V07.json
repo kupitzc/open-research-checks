@@ -1,0 +1,151 @@
+{
+  "classification": "Former freeze3 unseen failures, now regression data. No unexecuted heldout cases copied.",
+  "cases": [
+    {
+      "id": "V03",
+      "source": "Define VioletGate as latched or released. Stipulate the prior probability of released is 58%, and otherwise it is latched.",
+      "question": "How likely is VioletGate to be released?",
+      "expected_answer": 0.58,
+      "actual_answer": null,
+      "original_proposal": {
+        "statements": [
+          {
+            "kind": "variable",
+            "mode": "definition",
+            "span": "Define VioletGate as latched or released.",
+            "name": "VioletGate",
+            "domain": [
+              "latched",
+              "released"
+            ],
+            "unit": ""
+          },
+          {
+            "kind": "binary_prior",
+            "mode": "definition",
+            "span": "Stipulate the prior probability of released is 58%, and otherwise it is latched.",
+            "name": "VioletGate",
+            "false_state": "latched",
+            "true_state": "released",
+            "probability_true": 0.58
+          }
+        ]
+      }
+    },
+    {
+      "id": "V05",
+      "source": "Define binary variables FlintValve (closed, open) and DuneAlarm (silent, sounding). Stipulate P(FlintValve=open)=0.45 and P(DuneAlarm=sounding)=0.65, with covariance -0.07 for these 0/1 indicators. Observe likelihood weights [0.25, 0.85] on DuneAlarm in state order [silent, sounding], conditionally independent given the modeled state.",
+      "question": "Give the probability FlintValve is open.",
+      "expected_answer": 0.38437499999999997,
+      "actual_answer": 0.384375,
+      "original_proposal": {
+        "statements": [
+          {
+            "kind": "binary_prior",
+            "mode": "definition",
+            "span": "Stipulate P(FlintValve=open)=0.45",
+            "name": "FlintValve",
+            "false_state": "closed",
+            "true_state": "open",
+            "probability_true": 0.45
+          },
+          {
+            "kind": "binary_prior",
+            "mode": "definition",
+            "span": "Stipulate P(DuneAlarm=sounding)=0.65",
+            "name": "DuneAlarm",
+            "false_state": "silent",
+            "true_state": "sounding",
+            "probability_true": 0.65
+          },
+          {
+            "kind": "binary_joint",
+            "mode": "definition",
+            "span": "Stipulate P(FlintValve=open)=0.45 and P(DuneAlarm=sounding)=0.65, with covariance -0.07 for these 0/1 indicators.",
+            "first": "FlintValve",
+            "second": "DuneAlarm",
+            "first_false": "closed",
+            "first_true": "open",
+            "second_false": "silent",
+            "second_true": "sounding",
+            "p_first": 0.45,
+            "p_second": 0.65,
+            "covariance": -0.07
+          },
+          {
+            "kind": "finite_observation",
+            "mode": "observation",
+            "span": "Observe likelihood weights [0.25, 0.85] on DuneAlarm in state order [silent, sounding], conditionally independent given the modeled state.",
+            "target": "DuneAlarm",
+            "model": null,
+            "weights": [
+              0.25,
+              0.85
+            ],
+            "states": [
+              "silent",
+              "sounding"
+            ],
+            "independent": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "V07",
+      "source": "Observe model birch_height at event time 1: [240] cm is the measured vector. Measurement errors are conditionally independent given the modeled state.",
+      "question": "Forecast the latent state of birch_height 0 steps ahead.",
+      "expected_answer": 1.5,
+      "actual_answer": null,
+      "setup": [
+        {
+          "A": [
+            [
+              1.0
+            ]
+          ],
+          "H": [
+            [
+              1.0
+            ]
+          ],
+          "Q": [
+            [
+              0.25
+            ]
+          ],
+          "R": [
+            [
+              0.75
+            ]
+          ],
+          "axes": [
+            "birch_height:state:0"
+          ],
+          "id": "birch_height",
+          "initial_cov": [
+            [
+              1.0
+            ]
+          ],
+          "initial_mean": [
+            0.0
+          ],
+          "kind": "gaussian_model",
+          "label": "birch_height",
+          "measurement_axes": [
+            "birch_height:measurement:0"
+          ],
+          "mode": "definition",
+          "start_time": 0,
+          "step": 1.0,
+          "timestep_unit": "s",
+          "unit": "m",
+          "valid_time": {
+            "kind": "unknown"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "K33": {
+    "clauses": 24,
+    "first_different_order": 6,
+    "histograms": [
+      [
+        16,
+        0,
+        240,
+        0,
+        240,
+        0,
+        16
+      ],
+      [
+        0,
+        96,
+        0,
+        320,
+        0,
+        96,
+        0
+      ]
+    ],
+    "normalized_gap": "45/2",
+    "scopes": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6
+      ],
+      [
+        7,
+        8,
+        9
+      ],
+      [
+        1,
+        4,
+        7
+      ],
+      [
+        2,
+        5,
+        8
+      ],
+      [
+        3,
+        6,
+        9
+      ]
+    ],
+    "uniform_raw_moments": [
+      [
+        "1",
+        "3",
+        "21/2",
+        "81/2",
+        "168",
+        "738",
+        "3408"
+      ],
+      [
+        "1",
+        "3",
+        "21/2",
+        "81/2",
+        "168",
+        "738",
+        "6771/2"
+      ]
+    ],
+    "variables": 9
+  },
+  "K4": {
+    "clauses": 16,
+    "first_different_order": 4,
+    "histograms": [
+      [
+        8,
+        0,
+        48,
+        0,
+        8
+      ],
+      [
+        0,
+        32,
+        0,
+        32,
+        0
+      ]
+    ],
+    "normalized_gap": "3",
+    "scopes": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        4,
+        5
+      ],
+      [
+        2,
+        4,
+        6
+      ],
+      [
+        3,
+        5,
+        6
+      ]
+    ],
+    "uniform_raw_moments": [
+      [
+        "1",
+        "2",
+        "5",
+        "14",
+        "44"
+      ],
+      [
+        "1",
+        "2",
+        "5",
+        "14",
+        "41"
+      ]
+    ],
+    "variables": 6
+  },
+  "majority_false_negative": {
+    "candidate_cost": 1,
+    "clauses": 9,
+    "signed_counts": [
+      -1,
+      0,
+      0,
+      5,
+      1
+    ],
+    "witness": "10010"
+  },
+  "signed_permutations": {
+    "10": {
+      "formulas_checked": 256,
+      "known_unsat_with_cost_one": 64,
+      "q": [
+        63,
+        64
+      ],
+      "sat_witnesses": 192
+    },
+    "18": {
+      "formulas_checked": 32,
+      "known_unsat_with_cost_one": 8,
+      "q": [
+        255,
+        256
+      ],
+      "sat_witnesses": 24
+    },
+    "34": {
+      "formulas_checked": 32,
+      "known_unsat_with_cost_one": 8,
+      "q": [
+        1023,
+        1024
+      ],
+      "sat_witnesses": 24
+    },
+    "66": {
+      "formulas_checked": 32,
+      "known_unsat_with_cost_one": 8,
+      "q": [
+        4095,
+        4096
+      ],
+      "sat_witnesses": 24
+    }
+  },
+  "table_two": {
+    "F63": {
+      "candidate_cost": 0,
+      "canonical_sha256": "8750f1f9a3f5f9335670ca68084ec5830ec25c2c071b03a775641c8eea59f362",
+      "clauses": 244,
+      "cost_by_prefix": [
+        0,
+        29,
+        29,
+        64
+      ],
+      "discriminator_present": false,
+      "signed_counts": [
+        -128,
+        -128,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "solutions": 256
+    },
+    "F64": {
+      "candidate_cost": 0,
+      "canonical_sha256": "85baeed19fb029fc34ede2bcd464b787ad654daef9af793cc1e706b5209fbda1",
+      "clauses": 240,
+      "cost_by_prefix": [
+        0,
+        28,
+        28,
+        64
+      ],
+      "discriminator_present": false,
+      "signed_counts": [
+        -128,
+        -128,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "solutions": 256
+    },
+    "G63": {
+      "candidate_cost": 1,
+      "canonical_sha256": "bb671b7d32c320c77df34ae8b1b442f40b1b227f7b4e0ed30b007aee9e5d8c5a",
+      "clauses": 244,
+      "cost_by_prefix": [
+        63,
+        29,
+        29,
+        1
+      ],
+      "discriminator_present": true,
+      "signed_counts": [
+        124,
+        124,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "solutions": 0
+    },
+    "G64": {
+      "candidate_cost": 0,
+      "canonical_sha256": "02908af148dd78f60a880bf5d4c77458195fe45f700e3c6003661ccfd785fb59",
+      "clauses": 240,
+      "cost_by_prefix": [
+        64,
+        28,
+        28,
+        0
+      ],
+      "discriminator_present": true,
+      "signed_counts": [
+        128,
+        128,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "solutions": 256
+    }
+  }
+}

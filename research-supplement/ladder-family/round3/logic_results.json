@@ -1,0 +1,32 @@
+{
+  "starts": {
+    "perfect": 272,
+    "partial": 160,
+    "direct": 32
+  },
+  "passes": {
+    "start": 464,
+    "balance": 464,
+    "rewrite": 464,
+    "factor": 464,
+    "resubstitute": 464,
+    "balance-rewrite-resubstitute": 464,
+    "factor-balance-rewrite": 464,
+    "resubstitute-rewrite-factor": 464
+  },
+  "binary_gate_histogram": {
+    "55": 2186,
+    "56": 180,
+    "57": 222,
+    "58": 208,
+    "59": 213,
+    "60": 203,
+    "61": 166,
+    "62": 152,
+    "63": 182
+  },
+  "distinct_serialized_topologies": 3073,
+  "fully_priced_topologies": 0,
+  "best_count": 56,
+  "improvement": null
+}

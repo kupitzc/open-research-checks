@@ -1,0 +1,17 @@
+# v0.1 → v1 migration
+
+`migration.migrate(input_path, output_path, report_path, from_version='0.1.0', to_version='1.0.0')` validates the preserved original JSON Schema, checks IDs/references, maps recognized payloads, validates the new discriminated schema and numerical semantics, publishes new files, then reads them back. It returns the receipt dictionary. Other migration pairs are unsupported. Existing different output files and the input are protected from overwrite.
+
+The v1 collection schema is `configs/representation.schema.json`; `migration.schema()` deterministically reconstructs it. This interchange collection preserves original record envelopes. It is distinct from the live ingestion-operation schema: migration does not activate model hypotheses, source reports or old declarations as new observations.
+
+Mappings cover referents, variable domains, finite distributions and likelihood tables, complete Boolean spectra, marginal-only moment views, raw/quoted expressions, typed quantity/color claims, qualitative preferences, scoped constraints and local n-ary relations. Numeric values carry explicit dtype/shape/domain order. Conditional numeric claims retain their original mode and epistemic status. A qualitative preference does not acquire an invented utility number. A marginal-only view does not acquire a hidden full distribution.
+
+Underspecified legacy update-rule, derivative, calibration, capacity, action-schema and transfer-template payloads remain `LegacyPayload` with operational support unavailable. This preserves their meaning without pretending their prose defines complete v1 parameters, feature conventions, validity contracts or applicability conditions.
+
+Every output record retains its entire original record under `migration.legacy_record`, original ID/version, sort/level/substrate/mode, provenance, uncertainty and loss fields. All free-form valid-time strings remain `opaque_legacy` with the exact original label; recorded time remains separate. Capability declarations change to `declared_legacy`, with their old support value retained explicitly. They do not silently become executable backend promises.
+
+Original `loss.recoverability_scope=payload_only` is unchanged. The separate system recovery route can retrieve the original encoded legacy record only; it cannot recover distinctions that record never stored. Dangling lineage is preserved and enumerated in the receipt as unresolved. A recognized invalid numerical table rejects migration before publishing; unknown payloads are preserved opaquely. No legacy record or edge is dropped to pass validation.
+
+Targets are deterministic across runs and destinations. The receipt records source/target/schema/importer hashes, counts, all ID/version mappings, time handling, unresolved references and computed preservation checks. Writes use fully flushed staging files followed by atomic exclusive hard-link publication; staging links remain preserved rather than being destructively cleaned. This is not a transaction spanning both output filenames, but every published individual file is complete and validated. A retry with identical destinations/content is idempotent.
+
+Verification covers numerical usability after migration, sparse-view ambiguity, full original retention, source hash stability, deterministic target hashes, previous-output protection, unresolved references, unknown encodings, malformed source/version, semantic probability failure, duplicate IDs and v1 payload/sort validation.

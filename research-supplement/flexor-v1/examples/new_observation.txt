@@ -1,0 +1,1 @@
+Observe a positive report from detector. This observation is conditionally independent given the motor state.

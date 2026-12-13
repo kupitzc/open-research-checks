@@ -1,0 +1,18 @@
+{
+  "train.csv": "8d5101214a3164e861066d3273dc97b2b1d9969dd869652b405a362d39adb098",
+  "blind.csv": "c2cbe1c46e0de6d92f61a1fe18395f294bd26b263f2136d1be868665ae2887e0",
+  "key.csv": "d32edf3f4581541f11be260f48aeed2821da6f04bf51c492a7157fa22c2b9693",
+  "seeds.json": "9c0362ab2c59b3fc593b6c6bbeb5430e9c40f20d71572b13a2af5747d308dd45",
+  "redraws": {
+    "train": {
+      "equal_four": 0,
+      "tuned_122_four": 2,
+      "equal_five": 0
+    },
+    "blind": {
+      "equal_four": 0,
+      "tuned_122_four": 0,
+      "equal_five": 1
+    }
+  }
+}

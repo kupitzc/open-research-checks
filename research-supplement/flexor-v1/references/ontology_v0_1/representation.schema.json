@@ -1,0 +1,369 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Flexor representation collection v0.1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "records",
+    "edges"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "sort",
+          "level",
+          "substrate",
+          "mode",
+          "scope",
+          "payload",
+          "about",
+          "provenance",
+          "epistemic_status",
+          "uncertainty",
+          "capabilities",
+          "loss",
+          "version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*:[A-Za-z0-9_.:/-]+$"
+          },
+          "sort": {
+            "enum": [
+              "referent",
+              "variable",
+              "relation",
+              "process",
+              "constraint",
+              "distribution",
+              "model",
+              "valuation",
+              "expression"
+            ]
+          },
+          "level": {
+            "enum": [
+              "L0",
+              "L1",
+              "L2",
+              "L3",
+              "L4"
+            ]
+          },
+          "substrate": {
+            "enum": [
+              "raw",
+              "symbolic",
+              "graph",
+              "probabilistic",
+              "spectral",
+              "executable",
+              "latent",
+              "hybrid"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "assertion",
+              "report",
+              "hypothesis",
+              "prediction",
+              "question",
+              "instruction",
+              "norm",
+              "preference",
+              "quotation",
+              "fiction",
+              "counterfactual",
+              "definition"
+            ]
+          },
+          "scope": {
+            "type": "object",
+            "required": [
+              "world",
+              "perspective",
+              "valid_time",
+              "recorded_time"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "world": {
+                "type": "string"
+              },
+              "perspective": {
+                "type": "string"
+              },
+              "valid_time": {
+                "type": "string"
+              },
+              "recorded_time": {
+                "type": "string"
+              },
+              "units": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "payload": {
+            "type": "object"
+          },
+          "about": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*:[A-Za-z0-9_.:/-]+$"
+            },
+            "uniqueItems": true
+          },
+          "provenance": {
+            "type": "object",
+            "required": [
+              "sources",
+              "derived_from",
+              "assumptions"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]*:[A-Za-z0-9_.:/-]+$"
+                },
+                "uniqueItems": true
+              },
+              "derived_from": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]*:[A-Za-z0-9_.:/-]+$"
+                },
+                "uniqueItems": true
+              },
+              "assumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "epistemic_status": {
+            "enum": [
+              "recorded",
+              "reported",
+              "assumed",
+              "inferred",
+              "stipulated",
+              "unverified",
+              "withdrawn",
+              "unresolved",
+              "not_truth_apt"
+            ]
+          },
+          "uncertainty": {
+            "type": "object",
+            "required": [
+              "kind",
+              "detail"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "distribution",
+                  "interval",
+                  "set",
+                  "unknown",
+                  "not_applicable"
+                ]
+              },
+              "detail": {},
+              "semantics": {
+                "type": "string"
+              }
+            }
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "operation",
+                "support",
+                "conditions"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "operation": {
+                  "type": "string"
+                },
+                "support": {
+                  "enum": [
+                    "exact",
+                    "bounded",
+                    "approximate",
+                    "unavailable",
+                    "declarative"
+                  ]
+                },
+                "conditions": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "loss": {
+            "type": "object",
+            "required": [
+              "retained",
+              "discarded",
+              "recoverability",
+              "recoverability_scope",
+              "basis",
+              "precision"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "retained": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "discarded": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "recoverability": {
+                "enum": [
+                  "exact_from_payload",
+                  "source_retained",
+                  "bounded_only",
+                  "generative_only",
+                  "irrecoverable",
+                  "not_applicable"
+                ]
+              },
+              "recoverability_scope": {
+                "const": "payload_only"
+              },
+              "basis": {
+                "type": "string"
+              },
+              "precision": {
+                "type": "string"
+              }
+            }
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "predicate",
+          "arguments",
+          "scope",
+          "epistemic_status",
+          "evidence"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*:[A-Za-z0-9_.:/-]+$"
+          },
+          "predicate": {
+            "enum": [
+              "is_a",
+              "instance_of",
+              "part_of",
+              "about",
+              "encodes",
+              "derived_from",
+              "supports",
+              "causes",
+              "abstracts",
+              "refines",
+              "enables",
+              "permits",
+              "requires",
+              "prefers",
+              "contradicts",
+              "withdraws"
+            ]
+          },
+          "arguments": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": [
+                "role",
+                "ref"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "role": {
+                  "type": "string"
+                },
+                "ref": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]*:[A-Za-z0-9_.:/-]+$"
+                }
+              }
+            }
+          },
+          "scope": {
+            "type": "string"
+          },
+          "epistemic_status": {
+            "enum": [
+              "recorded",
+              "reported",
+              "assumed",
+              "inferred",
+              "stipulated",
+              "unverified",
+              "withdrawn",
+              "unresolved",
+              "not_truth_apt"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*:[A-Za-z0-9_.:/-]+$"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+}

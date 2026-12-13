@@ -1,0 +1,2 @@
+# Preserve frozen replay byte streams, including imported text fixtures.
+* -text

@@ -1,0 +1,13 @@
+{
+  "endpoint": "http://127.0.0.1:11434/api/chat",
+  "model": "qwen2.5-coder:14b",
+  "transport": "http",
+  "windows_python": "python.exe",
+  "model_digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+  "quantization": "Q4_K_M",
+  "context": 8192,
+  "max_tokens": 2048,
+  "seed": 1729,
+  "timeout_s": 200,
+  "keep_alive": "15m"
+}

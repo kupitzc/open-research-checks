@@ -1,0 +1,1174 @@
+{
+  "metadata": {
+    "fixture_version": "1.0.0",
+    "mission_date": "2026-11-30",
+    "status": "mission fixture verification, not executed Flexor v1",
+    "arithmetic": "fractions.Fraction; decimal fields are display approximations",
+    "dependencies": "Python standard library only",
+    "production_imports": [],
+    "third_party_source_code_copied": false,
+    "novelty_claim": "None; standard formulas and elementary independently checked fixtures.",
+    "important_limit": "Expected values do not certify implementation, ingestion, controller decisions, source provenance, or language output."
+  },
+  "fixtures": {
+    "bernoulli_likelihood_update": {
+      "prior_probability": {
+        "fraction": "1/5",
+        "numerator": 1,
+        "denominator": 5,
+        "decimal": 0.2
+      },
+      "likelihood_ratio": {
+        "fraction": "9",
+        "numerator": 9,
+        "denominator": 1,
+        "decimal": 9.0
+      },
+      "posterior_one_factor": {
+        "fraction": "9/13",
+        "numerator": 9,
+        "denominator": 13,
+        "decimal": 0.6923076923076923
+      },
+      "posterior_two_conditionally_independent_factors": {
+        "fraction": "81/85",
+        "numerator": 81,
+        "denominator": 85,
+        "decimal": 0.9529411764705882
+      },
+      "expected_after_retracting_one_of_two_factors": {
+        "fraction": "9/13",
+        "numerator": 9,
+        "denominator": 13,
+        "decimal": 0.6923076923076923
+      },
+      "expected_after_retracting_both": {
+        "fraction": "1/5",
+        "numerator": 1,
+        "denominator": 5,
+        "decimal": 0.2
+      },
+      "expected_after_duplicate_delivery_of_same_factor": {
+        "fraction": "9/13",
+        "numerator": 9,
+        "denominator": 13,
+        "decimal": 0.6923076923076923
+      },
+      "scope": "Numerical expectations only; source deduplication and retraction code are not tested here."
+    },
+    "two_bit_dependence": {
+      "variables": [
+        "A",
+        "B"
+      ],
+      "state_order": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "likelihood_weights_for_B0_B1": [
+        {
+          "fraction": "1/10",
+          "numerator": 1,
+          "denominator": 10,
+          "decimal": 0.1
+        },
+        {
+          "fraction": "9/10",
+          "numerator": 9,
+          "denominator": 10,
+          "decimal": 0.9
+        }
+      ],
+      "worlds": [
+        {
+          "name": "positive_dependence",
+          "prior_cells": [
+            {
+              "fraction": "9/20",
+              "numerator": 9,
+              "denominator": 20,
+              "decimal": 0.45
+            },
+            {
+              "fraction": "1/20",
+              "numerator": 1,
+              "denominator": 20,
+              "decimal": 0.05
+            },
+            {
+              "fraction": "1/20",
+              "numerator": 1,
+              "denominator": 20,
+              "decimal": 0.05
+            },
+            {
+              "fraction": "9/20",
+              "numerator": 9,
+              "denominator": 20,
+              "decimal": 0.45
+            }
+          ],
+          "covariance": {
+            "fraction": "1/5",
+            "numerator": 1,
+            "denominator": 5,
+            "decimal": 0.2
+          },
+          "posterior_probability_A1_soft_B": {
+            "fraction": "41/50",
+            "numerator": 41,
+            "denominator": 50,
+            "decimal": 0.82
+          },
+          "posterior_probability_A1_hard_B1": {
+            "fraction": "9/10",
+            "numerator": 9,
+            "denominator": 10,
+            "decimal": 0.9
+          }
+        },
+        {
+          "name": "negative_dependence",
+          "prior_cells": [
+            {
+              "fraction": "1/20",
+              "numerator": 1,
+              "denominator": 20,
+              "decimal": 0.05
+            },
+            {
+              "fraction": "9/20",
+              "numerator": 9,
+              "denominator": 20,
+              "decimal": 0.45
+            },
+            {
+              "fraction": "9/20",
+              "numerator": 9,
+              "denominator": 20,
+              "decimal": 0.45
+            },
+            {
+              "fraction": "1/20",
+              "numerator": 1,
+              "denominator": 20,
+              "decimal": 0.05
+            }
+          ],
+          "covariance": {
+            "fraction": "-1/5",
+            "numerator": -1,
+            "denominator": 5,
+            "decimal": -0.2
+          },
+          "posterior_probability_A1_soft_B": {
+            "fraction": "9/50",
+            "numerator": 9,
+            "denominator": 50,
+            "decimal": 0.18
+          },
+          "posterior_probability_A1_hard_B1": {
+            "fraction": "1/10",
+            "numerator": 1,
+            "denominator": 10,
+            "decimal": 0.1
+          }
+        }
+      ],
+      "marginal_only_soft_evidence_probability_interval": [
+        {
+          "fraction": "1/10",
+          "numerator": 1,
+          "denominator": 10,
+          "decimal": 0.1
+        },
+        {
+          "fraction": "9/10",
+          "numerator": 9,
+          "denominator": 10,
+          "decimal": 0.9
+        }
+      ],
+      "marginal_only_hard_evidence_probability_interval": [
+        {
+          "fraction": "0",
+          "numerator": 0,
+          "denominator": 1,
+          "decimal": 0.0
+        },
+        {
+          "fraction": "1",
+          "numerator": 1,
+          "denominator": 1,
+          "decimal": 1.0
+        }
+      ]
+    },
+    "three_spin_parity": {
+      "variables": [
+        "A",
+        "B",
+        "C"
+      ],
+      "domain": [
+        -1,
+        1
+      ],
+      "state_order": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "tanh_evidence_fields": {
+        "A": {
+          "fraction": "3/5",
+          "numerator": 3,
+          "denominator": 5,
+          "decimal": 0.6
+        },
+        "B": {
+          "fraction": "4/5",
+          "numerator": 4,
+          "denominator": 5,
+          "decimal": 0.8
+        }
+      },
+      "formula": "m'_Q = sum_{S subset A} m_{Q symmetric_difference S} t_S / sum_{S subset A} m_S t_S",
+      "normalizer_note": "D is cosh-scaled. The actual exponential-field normalizer is D times product_i cosh(eta_i).",
+      "exact_query_comparisons": 16,
+      "worlds": [
+        {
+          "parity_sign": 1,
+          "prior_cells": [
+            {
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1,
+              "decimal": 0.0
+            },
+            {
+              "fraction": "1/4",
+              "numerator": 1,
+              "denominator": 4,
+              "decimal": 0.25
+            },
+            {
+              "fraction": "1/4",
+              "numerator": 1,
+              "denominator": 4,
+              "decimal": 0.25
+            },
+            {
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1,
+              "decimal": 0.0
+            },
+            {
+              "fraction": "1/4",
+              "numerator": 1,
+              "denominator": 4,
+              "decimal": 0.25
+            },
+            {
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1,
+              "decimal": 0.0
+            },
+            {
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1,
+              "decimal": 0.0
+            },
+            {
+              "fraction": "1/4",
+              "numerator": 1,
+              "denominator": 4,
+              "decimal": 0.25
+            }
+          ],
+          "cosh_scaled_normalizer": {
+            "fraction": "1",
+            "numerator": 1,
+            "denominator": 1,
+            "decimal": 1.0
+          },
+          "all_queries": [
+            {
+              "query_indices": [],
+              "query_variables": [],
+              "prior_moment": {
+                "fraction": "1",
+                "numerator": 1,
+                "denominator": 1,
+                "decimal": 1.0
+              },
+              "updated_moment": {
+                "fraction": "1",
+                "numerator": 1,
+                "denominator": 1,
+                "decimal": 1.0
+              }
+            },
+            {
+              "query_indices": [
+                0
+              ],
+              "query_variables": [
+                "A"
+              ],
+              "prior_moment": {
+                "fraction": "0",
+                "numerator": 0,
+                "denominator": 1,
+                "decimal": 0.0
+              },
+              "updated_moment": {
+                "fraction": "3/5",
+                "numerator": 3,
+                "denominator": 5,
+                "decimal": 0.6
+              }
+            },
+            {
+              "query_indices": [
+                1
+              ],
+              "query_variables": [
+                "B"
+              ],
+              "prior_moment": {
+                "fraction": "0",
+                "numerator": 0,
+                "denominator": 1,
+                "decimal": 0.0
+              },
+              "updated_moment": {
+                "fraction": "4/5",
+                "numerator": 4,
+                "denominator": 5,
+                "decimal": 0.8
+              }
+            },
+            {
+              "query_indices": [
+                2
+              ],
+              "query_variables": [
+                "C"
+              ],
+              "prior_moment": {
+                "fraction": "0",
+                "numerator": 0,
+                "denominator": 1,
+                "decimal": 0.0
+              },
+              "updated_moment": {
+                "fraction": "12/25",
+                "numerator": 12,
+                "denominator": 25,
+                "decimal": 0.48
+              }
+            },
+            {
+              "query_indices": [
+                0,
+                1
+              ],
+              "query_variables": [
+                "A",
+                "B"
+              ],
+              "prior_moment": {
+                "fraction": "0",
+                "numerator": 0,
+                "denominator": 1,
+                "decimal": 0.0
+              },
+              "updated_moment": {
+                "fraction": "12/25",
+                "numerator": 12,
+                "denominator": 25,
+                "decimal": 0.48
+              }
+            },
+            {
+              "query_indices": [
+                0,
+                2
+              ],
+              "query_variables": [
+                "A",
+                "C"
+              ],
+              "prior_moment": {
+                "fraction": "0",
+                "numerator": 0,
+                "denominator": 1,
+                "decimal": 0.0
+              },
+              "updated_moment": {
+                "fraction": "4/5",
+                "numerator": 4,
+                "denominator": 5,
+                "decimal": 0.8
+              }
+            },
+            {
+              "query_indices": [
+                1,
+                2
+              ],
+              "query_variables": [
+                "B",
+                "C"
+              ],
+              "prior_moment": {
+                "fraction": "0",
+                "numerator": 0,
+                "denominator": 1,
+                "decimal": 0.0
+              },
+              "updated_moment": {
+                "fraction": "3/5",
+                "numerator": 3,
+                "denominator": 5,
+                "decimal": 0.6
+              }
+            },
+            {
+              "query_indices": [
+                0,
+                1,
+                2
+              ],
+              "query_variables": [
+                "A",
+                "B",
+                "C"
+              ],
+              "prior_moment": {
+                "fraction": "1",
+                "numerator": 1,
+                "denominator": 1,
+                "decimal": 1.0
+              },
+              "updated_moment": {
+                "fraction": "1",
+                "numerator": 1,
+                "denominator": 1,
+                "decimal": 1.0
+              }
+            }
+          ],
+          "updated_mean_C": {
+            "fraction": "12/25",
+            "numerator": 12,
+            "denominator": 25,
+            "decimal": 0.48
+          },
+          "updated_probability_C_plus_one": {
+            "fraction": "37/50",
+            "numerator": 37,
+            "denominator": 50,
+            "decimal": 0.74
+          },
+          "C_mean_outer_intervals_by_retained_degree": {
+            "1": [
+              {
+                "fraction": "-1",
+                "numerator": -1,
+                "denominator": 1,
+                "decimal": -1.0
+              },
+              {
+                "fraction": "1",
+                "numerator": 1,
+                "denominator": 1,
+                "decimal": 1.0
+              }
+            ],
+            "2": [
+              {
+                "fraction": "-12/25",
+                "numerator": -12,
+                "denominator": 25,
+                "decimal": -0.48
+              },
+              {
+                "fraction": "12/25",
+                "numerator": 12,
+                "denominator": 25,
+                "decimal": 0.48
+              }
+            ],
+            "3": [
+              {
+                "fraction": "12/25",
+                "numerator": 12,
+                "denominator": 25,
+                "decimal": 0.48
+              },
+              {
+                "fraction": "12/25",
+                "numerator": 12,
+                "denominator": 25,
+                "decimal": 0.48
+              }
+            ]
+          }
+        },
+        {
+          "parity_sign": -1,
+          "prior_cells": [
+            {
+              "fraction": "1/4",
+              "numerator": 1,
+              "denominator": 4,
+              "decimal": 0.25
+            },
+            {
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1,
+              "decimal": 0.0
+            },
+            {
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1,
+              "decimal": 0.0
+            },
+            {
+              "fraction": "1/4",
+              "numerator": 1,
+              "denominator": 4,
+              "decimal": 0.25
+            },
+            {
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1,
+              "decimal": 0.0
+            },
+            {
+              "fraction": "1/4",
+              "numerator": 1,
+              "denominator": 4,
+              "decimal": 0.25
+            },
+            {
+              "fraction": "1/4",
+              "numerator": 1,
+              "denominator": 4,
+              "decimal": 0.25
+            },
+            {
+              "fraction": "0",
+              "numerator": 0,
+              "denominator": 1,
+              "decimal": 0.0
+            }
+          ],
+          "cosh_scaled_normalizer": {
+            "fraction": "1",
+            "numerator": 1,
+            "denominator": 1,
+            "decimal": 1.0
+          },
+          "all_queries": [
+            {
+              "query_indices": [],
+              "query_variables": [],
+              "prior_moment": {
+                "fraction": "1",
+                "numerator": 1,
+                "denominator": 1,
+                "decimal": 1.0
+              },
+              "updated_moment": {
+                "fraction": "1",
+                "numerator": 1,
+                "denominator": 1,
+                "decimal": 1.0
+              }
+            },
+            {
+              "query_indices": [
+                0
+              ],
+              "query_variables": [
+                "A"
+              ],
+              "prior_moment": {
+                "fraction": "0",
+                "numerator": 0,
+                "denominator": 1,
+                "decimal": 0.0
+              },
+              "updated_moment": {
+                "fraction": "3/5",
+                "numerator": 3,
+                "denominator": 5,
+                "decimal": 0.6
+              }
+            },
+            {
+              "query_indices": [
+                1
+              ],
+              "query_variables": [
+                "B"
+              ],
+              "prior_moment": {
+                "fraction": "0",
+                "numerator": 0,
+                "denominator": 1,
+                "decimal": 0.0
+              },
+              "updated_moment": {
+                "fraction": "4/5",
+                "numerator": 4,
+                "denominator": 5,
+                "decimal": 0.8
+              }
+            },
+            {
+              "query_indices": [
+                2
+              ],
+              "query_variables": [
+                "C"
+              ],
+              "prior_moment": {
+                "fraction": "0",
+                "numerator": 0,
+                "denominator": 1,
+                "decimal": 0.0
+              },
+              "updated_moment": {
+                "fraction": "-12/25",
+                "numerator": -12,
+                "denominator": 25,
+                "decimal": -0.48
+              }
+            },
+            {
+              "query_indices": [
+                0,
+                1
+              ],
+              "query_variables": [
+                "A",
+                "B"
+              ],
+              "prior_moment": {
+                "fraction": "0",
+                "numerator": 0,
+                "denominator": 1,
+                "decimal": 0.0
+              },
+              "updated_moment": {
+                "fraction": "12/25",
+                "numerator": 12,
+                "denominator": 25,
+                "decimal": 0.48
+              }
+            },
+            {
+              "query_indices": [
+                0,
+                2
+              ],
+              "query_variables": [
+                "A",
+                "C"
+              ],
+              "prior_moment": {
+                "fraction": "0",
+                "numerator": 0,
+                "denominator": 1,
+                "decimal": 0.0
+              },
+              "updated_moment": {
+                "fraction": "-4/5",
+                "numerator": -4,
+                "denominator": 5,
+                "decimal": -0.8
+              }
+            },
+            {
+              "query_indices": [
+                1,
+                2
+              ],
+              "query_variables": [
+                "B",
+                "C"
+              ],
+              "prior_moment": {
+                "fraction": "0",
+                "numerator": 0,
+                "denominator": 1,
+                "decimal": 0.0
+              },
+              "updated_moment": {
+                "fraction": "-3/5",
+                "numerator": -3,
+                "denominator": 5,
+                "decimal": -0.6
+              }
+            },
+            {
+              "query_indices": [
+                0,
+                1,
+                2
+              ],
+              "query_variables": [
+                "A",
+                "B",
+                "C"
+              ],
+              "prior_moment": {
+                "fraction": "-1",
+                "numerator": -1,
+                "denominator": 1,
+                "decimal": -1.0
+              },
+              "updated_moment": {
+                "fraction": "-1",
+                "numerator": -1,
+                "denominator": 1,
+                "decimal": -1.0
+              }
+            }
+          ],
+          "updated_mean_C": {
+            "fraction": "-12/25",
+            "numerator": -12,
+            "denominator": 25,
+            "decimal": -0.48
+          },
+          "updated_probability_C_plus_one": {
+            "fraction": "13/50",
+            "numerator": 13,
+            "denominator": 50,
+            "decimal": 0.26
+          },
+          "C_mean_outer_intervals_by_retained_degree": {
+            "1": [
+              {
+                "fraction": "-1",
+                "numerator": -1,
+                "denominator": 1,
+                "decimal": -1.0
+              },
+              {
+                "fraction": "1",
+                "numerator": 1,
+                "denominator": 1,
+                "decimal": 1.0
+              }
+            ],
+            "2": [
+              {
+                "fraction": "-12/25",
+                "numerator": -12,
+                "denominator": 25,
+                "decimal": -0.48
+              },
+              {
+                "fraction": "12/25",
+                "numerator": 12,
+                "denominator": 25,
+                "decimal": 0.48
+              }
+            ],
+            "3": [
+              {
+                "fraction": "-12/25",
+                "numerator": -12,
+                "denominator": 25,
+                "decimal": -0.48
+              },
+              {
+                "fraction": "-12/25",
+                "numerator": -12,
+                "denominator": 25,
+                "decimal": -0.48
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "normal_inverse_gamma_regression": {
+      "model": "intercept-only y | beta,sigma2 ~ Normal(beta,sigma2)",
+      "prior_convention": "beta|sigma2 ~ N(mean,sigma2/precision); sigma2 ~ InvGamma(shape,scale), density proportional to sigma2^(-shape-1)*exp(-scale/sigma2)",
+      "prior": {
+        "precision": {
+          "fraction": "1",
+          "numerator": 1,
+          "denominator": 1,
+          "decimal": 1.0
+        },
+        "mean": {
+          "fraction": "0",
+          "numerator": 0,
+          "denominator": 1,
+          "decimal": 0.0
+        },
+        "shape": {
+          "fraction": "2",
+          "numerator": 2,
+          "denominator": 1,
+          "decimal": 2.0
+        },
+        "scale": {
+          "fraction": "1",
+          "numerator": 1,
+          "denominator": 1,
+          "decimal": 1.0
+        }
+      },
+      "observations": [
+        {
+          "fraction": "1",
+          "numerator": 1,
+          "denominator": 1,
+          "decimal": 1.0
+        },
+        {
+          "fraction": "3",
+          "numerator": 3,
+          "denominator": 1,
+          "decimal": 3.0
+        }
+      ],
+      "sufficient_statistics": {
+        "n": 2,
+        "sum_y": {
+          "fraction": "4",
+          "numerator": 4,
+          "denominator": 1,
+          "decimal": 4.0
+        },
+        "sum_y_squared": {
+          "fraction": "10",
+          "numerator": 10,
+          "denominator": 1,
+          "decimal": 10.0
+        }
+      },
+      "posterior": {
+        "precision": {
+          "fraction": "3",
+          "numerator": 3,
+          "denominator": 1,
+          "decimal": 3.0
+        },
+        "mean": {
+          "fraction": "4/3",
+          "numerator": 4,
+          "denominator": 3,
+          "decimal": 1.3333333333333333
+        },
+        "shape": {
+          "fraction": "3",
+          "numerator": 3,
+          "denominator": 1,
+          "decimal": 3.0
+        },
+        "scale": {
+          "fraction": "10/3",
+          "numerator": 10,
+          "denominator": 3,
+          "decimal": 3.3333333333333335
+        }
+      },
+      "predictive_next_observation": {
+        "family": "Student-t",
+        "degrees_of_freedom": {
+          "fraction": "6",
+          "numerator": 6,
+          "denominator": 1,
+          "decimal": 6.0
+        },
+        "location": {
+          "fraction": "4/3",
+          "numerator": 4,
+          "denominator": 3,
+          "decimal": 1.3333333333333333
+        },
+        "scale_squared": {
+          "fraction": "40/27",
+          "numerator": 40,
+          "denominator": 27,
+          "decimal": 1.4814814814814814
+        },
+        "variance": {
+          "fraction": "20/9",
+          "numerator": 20,
+          "denominator": 9,
+          "decimal": 2.2222222222222223
+        }
+      },
+      "expected_after_retracting_observation_3": {
+        "precision": {
+          "fraction": "2",
+          "numerator": 2,
+          "denominator": 1,
+          "decimal": 2.0
+        },
+        "mean": {
+          "fraction": "1/2",
+          "numerator": 1,
+          "denominator": 2,
+          "decimal": 0.5
+        },
+        "shape": {
+          "fraction": "5/2",
+          "numerator": 5,
+          "denominator": 2,
+          "decimal": 2.5
+        },
+        "scale": {
+          "fraction": "5/4",
+          "numerator": 5,
+          "denominator": 4,
+          "decimal": 1.25
+        }
+      },
+      "scope": "Exact intercept fixture; multivariate learner and source lifecycle still require implementation tests."
+    },
+    "linear_gaussian_filter": {
+      "inputs": {
+        "mean0": {
+          "fraction": "0",
+          "numerator": 0,
+          "denominator": 1,
+          "decimal": 0.0
+        },
+        "variance0": {
+          "fraction": "1",
+          "numerator": 1,
+          "denominator": 1,
+          "decimal": 1.0
+        },
+        "A": {
+          "fraction": "1",
+          "numerator": 1,
+          "denominator": 1,
+          "decimal": 1.0
+        },
+        "Q": {
+          "fraction": "1/4",
+          "numerator": 1,
+          "denominator": 4,
+          "decimal": 0.25
+        },
+        "H": {
+          "fraction": "1",
+          "numerator": 1,
+          "denominator": 1,
+          "decimal": 1.0
+        },
+        "R": {
+          "fraction": "3/4",
+          "numerator": 3,
+          "denominator": 4,
+          "decimal": 0.75
+        },
+        "observation": {
+          "fraction": "2",
+          "numerator": 2,
+          "denominator": 1,
+          "decimal": 2.0
+        }
+      },
+      "predicted_mean": {
+        "fraction": "0",
+        "numerator": 0,
+        "denominator": 1,
+        "decimal": 0.0
+      },
+      "predicted_variance": {
+        "fraction": "5/4",
+        "numerator": 5,
+        "denominator": 4,
+        "decimal": 1.25
+      },
+      "innovation_variance": {
+        "fraction": "2",
+        "numerator": 2,
+        "denominator": 1,
+        "decimal": 2.0
+      },
+      "gain": {
+        "fraction": "5/8",
+        "numerator": 5,
+        "denominator": 8,
+        "decimal": 0.625
+      },
+      "posterior_mean": {
+        "fraction": "5/4",
+        "numerator": 5,
+        "denominator": 4,
+        "decimal": 1.25
+      },
+      "posterior_variance": {
+        "fraction": "15/32",
+        "numerator": 15,
+        "denominator": 32,
+        "decimal": 0.46875
+      },
+      "next_latent_mean": {
+        "fraction": "5/4",
+        "numerator": 5,
+        "denominator": 4,
+        "decimal": 1.25
+      },
+      "next_latent_variance": {
+        "fraction": "23/32",
+        "numerator": 23,
+        "denominator": 32,
+        "decimal": 0.71875
+      },
+      "next_measurement_variance": {
+        "fraction": "47/32",
+        "numerator": 47,
+        "denominator": 32,
+        "decimal": 1.46875
+      }
+    }
+  },
+  "verification": {
+    "passed": true,
+    "check_count": 68,
+    "checks": [
+      "bernoulli_odds_equals_enumeration",
+      "bernoulli_one_factor_expected",
+      "bernoulli_two_independent_factors_expected",
+      "positive_dependence_marginals",
+      "positive_dependence_formula_equals_enumeration",
+      "positive_dependence_soft_expected",
+      "positive_dependence_hard_expected",
+      "negative_dependence_marginals",
+      "negative_dependence_formula_equals_enumeration",
+      "negative_dependence_soft_expected",
+      "negative_dependence_hard_expected",
+      "two_bit_marginal_only_bounds",
+      "parity_1_prior_normalization",
+      "parity_1_scaled_normalizer",
+      "parity_1_query_constant",
+      "parity_1_query_A",
+      "parity_1_query_B",
+      "parity_1_query_C",
+      "parity_1_query_A_B",
+      "parity_1_query_A_C",
+      "parity_1_query_B_C",
+      "parity_1_query_A_B_C",
+      "parity_1_C_expected",
+      "parity_1_order_1_positive_normalizer",
+      "parity_1_order_1_contains_truth",
+      "parity_1_order_2_positive_normalizer",
+      "parity_1_order_2_contains_truth",
+      "parity_1_order_3_positive_normalizer",
+      "parity_1_order_3_contains_truth",
+      "parity_1_first_order_interval",
+      "parity_1_second_order_interval",
+      "parity_1_full_interval",
+      "parity_-1_prior_normalization",
+      "parity_-1_scaled_normalizer",
+      "parity_-1_query_constant",
+      "parity_-1_query_A",
+      "parity_-1_query_B",
+      "parity_-1_query_C",
+      "parity_-1_query_A_B",
+      "parity_-1_query_A_C",
+      "parity_-1_query_B_C",
+      "parity_-1_query_A_B_C",
+      "parity_-1_C_expected",
+      "parity_-1_order_1_positive_normalizer",
+      "parity_-1_order_1_contains_truth",
+      "parity_-1_order_2_positive_normalizer",
+      "parity_-1_order_2_contains_truth",
+      "parity_-1_order_3_positive_normalizer",
+      "parity_-1_order_3_contains_truth",
+      "parity_-1_first_order_interval",
+      "parity_-1_second_order_interval",
+      "parity_-1_full_interval",
+      "parity_all_eight_queries_both_worlds",
+      "nig_batch_equals_online",
+      "nig_batch_equals_reversed_online",
+      "nig_expected_posterior",
+      "nig_downdated_stats_equal_single_observation",
+      "nig_expected_after_retraction",
+      "nig_predictive_df",
+      "nig_predictive_scale_squared",
+      "nig_predictive_variance_independent_check",
+      "kalman_precision_mean",
+      "kalman_three_variance_forms",
+      "kalman_predictive_variance",
+      "kalman_innovation_variance",
+      "kalman_gain",
+      "kalman_next_latent_variance",
+      "kalman_next_measurement_variance"
+    ],
+    "parity_queries_compared": 16
+  }
+}
