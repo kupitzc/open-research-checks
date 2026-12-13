@@ -34,3 +34,5 @@ Run `node --test reward-rules/tests/rules.test.mjs` with Node 20 or later. The m
 ## Application sources
 
 [SPARE web app, procedural game textures, and the EPUB edition builder](applications/README.md).
+
+[Finite-horizon authority and decision-regret evaluator](authority-regret/README.md) · [Standalone resource controls](https://github.com/kupitzc/open-resource-controls).

@@ -41,6 +41,13 @@
     "source_path": "Tests/MagenesisCore.Tests/Program.cs",
     "source_revision": "8aa4070a4ecdd752d71091cf8fabdbaf68c3e5e3"
   },
+  "authority-regret/evaluator.py": {
+    "original_sha256": "097fded0f1bedef6b874669729b9df30349eaf26676432a8990b5b619591b244",
+    "released_sha256": "52d044ddd3440c8f3d84e6361d58f379bf91adb3b34a15c7e3b635d7b88d5f5c",
+    "selection": "The eleven named constants and finite-horizon functions in evaluator.py, with standalone imports.",
+    "source_path": "ppc_esc_experiment_2b1_v0_1.py",
+    "source_revision": "74c1421ac9c38eb4582fb3b51d5fafcc45b4fab0"
+  },
   "ladder/ladder2x6.json": {
     "original_sha256": "d2e784adb5e0f179559b4712e9374ed032b67e858e18d32e9d92432ca4a88d99",
     "released_sha256": "d2e784adb5e0f179559b4712e9374ed032b67e858e18d32e9d92432ca4a88d99",
