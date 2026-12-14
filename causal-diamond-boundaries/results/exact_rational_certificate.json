@@ -1,0 +1,42 @@
+{
+  "T1_2d_telescoping": {
+    "status": "PROVED_EXACT_Q",
+    "grid": "5x7",
+    "exact_diff": "0"
+  },
+  "T2_4d_jacobson_fixed_volume_cancellation": {
+    "status": "PROVED_EXACT_Q",
+    "dA_V_coeff_of_pi_ell4_G00": "-4/15",
+    "K_mat_radial_coeff_of_pi_ell4": "4/15",
+    "Einstein_constant_over_pi": "8"
+  },
+  "T3_4d_s2_weyl_quadrupole_exact": {
+    "status": "PROVED_EXACT_Q",
+    "verified_full_5_element_traceless_basis": true,
+    "vacuum_monopole": "0",
+    "Q_ab_coeff_of_pi_ell4_E_ab": "-4/45",
+    "exact_Weyl_to_Ricci_O_ell4_ratio": "1/3"
+  },
+  "T4_4d_ricci_rank_over_Q": {
+    "status": "PROVED_EXACT_Q",
+    "single_frame_grid_rank": 1,
+    "rest_plus_3axis_rank": 4,
+    "rest_plus_6pm_axis_rank": 7,
+    "explicit_10_pythagorean_boosts_rank": 10
+  },
+  "T5_4d_weyl_and_coupled_20x20_rank_over_Q": {
+    "status": "PROVED_EXACT_Q",
+    "weyl_symmetries_first_bianchi_and_trace_verified": true,
+    "exact_ricci_flat_basis_count": 10,
+    "weyl_rank_1_frame": 5,
+    "weyl_rank_2_frames": 9,
+    "weyl_rank_3_pythagorean_frames": 10,
+    "coupled_nonvacuum_20x20_riemann_rank": 20
+  },
+  "T6_deadzone_vs_unbiased_click": {
+    "status": "PROVED_EXACT_Q",
+    "det_dead_zone_rel_bias_for_mu_lt_half": "1 (100%)",
+    "stoch_click_bias": "0",
+    "stoch_click_max_var": "1/4"
+  }
+}

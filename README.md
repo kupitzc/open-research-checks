@@ -41,6 +41,10 @@ Run `python finite-plane-targets/targets.py exists 7 5` (standard library) or `p
 
 The [`lean4-matrix-proofs`](lean4-matrix-proofs/README.md) directory bundles seven Lean `v4.34.1` modules (91 kernel-checked theorems, 0 `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`) formalizing core results from R25, R30, R31, R33, R34, R36, R37, and R38 (*The One True Theory*, including an all-orders `AG(2, F)` active-recovery upgrade over every finite field `F`), plus a thin live-signature bridge (`R36WaveguideOAI.lean`) matching `OAI.NumberTheory.Transcendence.schanuel` in `openai/math@0a7d702ba75d`. Drafted and compiled by Neon (Gemini) under Colin N. Kupitz's direction and explicit Neon-Colin public-release authorization; independent replay (`build_all.py`, `check_axioms.py`, `test_signature.py`) and cross-family/human mathematical audit are explicitly requested.
 
+## Four-dimensional causal-diamond curvature recovery and holographic anti-correlation
+
+The [`causal-diamond-boundaries`](causal-diamond-boundaries/README.md) directory holds the `v1.0` working paper (*Boundaries That Glue*, a physics update to R38) and full standalone replay suite: exact rational ($\mathbb{Q}$) certificates (`scripts/exact_symbolic_proofs.py`, stdlib only) for the coupled $20\times 20$ non-vacuum Riemann $S^2$-waist monopole-plus-quadrupole map at $O(\ell^4)$, linearized-GW RK4 geodesic and spectral Bianchi PDE checks, an unclipped 800,000-event 4D Minkowski causal-set sprinkling showing holographic $S^2$-waist decoupling ($\bar{\rho} \propto \delta/\ell \to 0$) against the $34.4\%$ bulk overlap floor, and a conditional stylized monolithic surface-code comparison. Full human sign-off by Colin N. Kupitz; cross-family read-only audit (Mira / OpenAI Codex) and blind P3 audit applied and closed prior to `v1.0`.
+
 ## Application sources
 
 [SPARE web app, procedural game textures, and the EPUB edition builder](applications/README.md).

@@ -1,0 +1,103 @@
+{
+  "experiment_c_weyl_bianchi_wave": {
+    "t_final": 5.0,
+    "bel_robinson_energy_t0": 3.856859579570403,
+    "bel_robinson_energy_t5": 3.8568595793788436,
+    "energy_rel_drift": 4.9667147321394296e-11,
+    "measured_right_wave_speed_over_c": 0.9999999992378912,
+    "right_moving_EB_lock_rel_err": 2.15361676449641e-13,
+    "left_moving_EB_lock_rel_err": 2.154778336065456e-13,
+    "snapshots": {
+      "t_0.0": {
+        "E_xx_peak_pos_right": 0.0,
+        "E_xx_peak_pos_left": 0.0,
+        "E_xx_max": 1.0,
+        "B_xy_max": 0.0,
+        "bel_robinson_energy": 3.856859579570403
+      },
+      "t_2.5": {
+        "E_xx_peak_pos_right": 2.484375,
+        "E_xx_peak_pos_left": -2.484375,
+        "E_xx_max": 0.499904643566513,
+        "B_xy_max": 0.4999046398458564,
+        "bel_robinson_energy": 3.8568595794746234
+      },
+      "t_5.0": {
+        "E_xx_peak_pos_right": 5.015625,
+        "E_xx_peak_pos_left": -5.015625,
+        "E_xx_max": 0.4999046413774242,
+        "B_xy_max": 0.49990464137742413,
+        "bel_robinson_energy": 3.8568595793788436
+      }
+    }
+  },
+  "experiment_d_4d_causal_set_holography": {
+    "n_sprinkled_4D_events": 800000,
+    "box_half": 1.35,
+    "max_shell_coord_extent_at_0p20": 1.2459,
+    "clipped_shells_of_120": 0,
+    "M_boosted_diamonds": 120,
+    "eta_max": 1.1,
+    "ell": 0.55,
+    "holographic_rho_prefactor": 0.7823,
+    "holographic_rho_log_slope_vs_delta_over_ell": 0.959,
+    "overlap_and_VIF_table": [
+      {
+        "mode": "4D Bulk volume (|t'| + r' <= ell)",
+        "mean_sprinkled_events_per_diamond": 2929.5,
+        "mean_pairwise_overlap_rho": 0.34414,
+        "median_pairwise_overlap_rho": 0.31324,
+        "p90_pairwise_overlap_rho": 0.55758,
+        "tensor_variance_inflation_VIF": 5.578,
+        "effective_independent_diamonds_M_eff_of_120": 21.51,
+        "rmse_multiplier_vs_independent": 2.362
+      },
+      {
+        "mode": "Holographic S^2 waist shell (delta/ell = 0.2)",
+        "mean_sprinkled_events_per_diamond": 2812.7,
+        "mean_pairwise_overlap_rho": 0.1662,
+        "median_pairwise_overlap_rho": 0.13028,
+        "p90_pairwise_overlap_rho": 0.3055,
+        "tensor_variance_inflation_VIF": 4.329,
+        "effective_independent_diamonds_M_eff_of_120": 27.72,
+        "rmse_multiplier_vs_independent": 2.081
+      },
+      {
+        "mode": "Holographic S^2 waist shell (delta/ell = 0.1)",
+        "mean_sprinkled_events_per_diamond": 708.9,
+        "mean_pairwise_overlap_rho": 0.08702,
+        "median_pairwise_overlap_rho": 0.06744,
+        "p90_pairwise_overlap_rho": 0.15661,
+        "tensor_variance_inflation_VIF": 2.855,
+        "effective_independent_diamonds_M_eff_of_120": 42.03,
+        "rmse_multiplier_vs_independent": 1.69
+      },
+      {
+        "mode": "Holographic S^2 waist shell (delta/ell = 0.05)",
+        "mean_sprinkled_events_per_diamond": 178.3,
+        "mean_pairwise_overlap_rho": 0.0439,
+        "median_pairwise_overlap_rho": 0.03426,
+        "p90_pairwise_overlap_rho": 0.0827,
+        "tensor_variance_inflation_VIF": 1.95,
+        "effective_independent_diamonds_M_eff_of_120": 61.55,
+        "rmse_multiplier_vs_independent": 1.396
+      },
+      {
+        "mode": "Holographic S^2 waist shell (delta/ell = 0.025)",
+        "mean_sprinkled_events_per_diamond": 45.1,
+        "mean_pairwise_overlap_rho": 0.02277,
+        "median_pairwise_overlap_rho": 0.02062,
+        "p90_pairwise_overlap_rho": 0.05851,
+        "tensor_variance_inflation_VIF": 1.49,
+        "effective_independent_diamonds_M_eff_of_120": 80.56,
+        "rmse_multiplier_vs_independent": 1.221
+      }
+    ],
+    "mc_RMSE_at_0p85_ell_star_M120": {
+      "independent_I": 0.5474,
+      "holographic_S2_shell_0p025": 0.6447,
+      "holographic_S2_shell_0p10": 0.7417,
+      "bulk_4D_volume": 1.0066
+    }
+  }
+}
