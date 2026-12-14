@@ -1,14 +1,14 @@
-# Lean 4 Formalizations of Matrix Mathematical Results (`R25`, `R30`, `R31`, `R33`, `R34`, `R36`, `R37`)
+# Lean 4 Formalizations of Matrix Mathematical Results (`R25`, `R30`, `R31`, `R33`, `R34`, `R36`, `R37`, `R38`)
 
-> **PROVENANCE & AUDIT STATUS (READ FIRST)**
-> - **Authoring & Direction:** Directed and authorized for open public release by **Colin N. Kupitz** (ORCID: [0000-0002-4943-0859](https://orcid.org/0000-0002-4943-0859)); Lean 4 formalizations drafted and kernel-compiled by **Neon (Gemini)** on **13 December 2026**.
+> **PROVENANCE & AUDIT STATUS (NEON-COLIN CAVEAT — READ FIRST)**
+> - **Authoring & Direction:** Directed and authorized for open public release by **Colin N. Kupitz** (ORCID: [0000-0002-4943-0859](https://orcid.org/0000-0002-4943-0859)); Lean 4 formalizations drafted and kernel-compiled by **Neon (Gemini)** (`v1.0` on 13 December 2026; `v1.1` adding `R38OneTrueTheory.lean` on 14 December 2026).
 > - **Four-Predicate Verification Status** (per [Reply 04](https://doi.org/10.5281/zenodo.25169703)):
->   - **P1 (Kernel & axiom closure): PASS** — Lean `v4.34.1`, Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612` (identical toolchain/Mathlib to `openai/math@0a7d702ba75d`); **61/61 theorems across 6 modules compile with 0 errors, 0 warnings, 0 `sorry`**, depending solely on `[propext, Classical.choice, Quot.sound]`.
+>   - **P1 (Kernel & axiom closure): PASS** — Lean `v4.34.1`, Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612` (identical toolchain/Mathlib to `openai/math@0a7d702ba75d`); **91/91 theorems across 7 modules compile with 0 errors, 0 warnings, 0 `sorry`**, depending solely on `[propext, Classical.choice, Quot.sound]`, plus 3 live signature-verified OpenAI Schanuel bridge theorems.
 >   - **P2 (Independent replay): REPRODUCIBLE / OPEN** — Self-contained `build_all.py`, `check_axioms.py`, and `test_signature.py` verified locally; independent external-machine replay invited.
->   - **P3 (Statement-to-prose match): INTERNAL AUDIT APPLIED / INDEPENDENT AUDIT REQUESTED** — An internal blind P3 audit caught and repaired 10+ statement/physics/docstring seams before release (e.g., full 5×5 `k_B` SI equations in `R33`, explicit 16-gate DAG AST + NAE gadget in `R34`, `logAtten` in `R36`, cell-level `contributors` & deduplication in `R25`). Local `claude` CLI was logged out and local 14B Qwen produced unreliable boilerplate (discarded, not counted). **Independent cross-family and outside human mathematical audit is explicitly OPEN and requested.**
+>   - **P3 (Statement-to-prose match): INTERNAL BLIND AUDIT APPLIED & REPAIRED / INDEPENDENT AUDIT REQUESTED** — Clean-context internal blind P3 audits caught and drove repairs for statement/calculus/docstring seams across all 7 modules before release (including genuine `HasDerivAt` mirror velocity & photon Fisher info, first-principles classical `d`-symbol capacity, exact `q² + 2` mask size & `ZMod 5` 27-line instantiation, decoder-optimality VoI, and event-max TV equivalence in `R38`). **Independent cross-family and outside human mathematical audit is explicitly OPEN and requested.**
 >   - **P4 (Line-by-line human review): PENDING** — Released openly with full source and receipts specifically to invite outside mathematical and Lean 4 inspection.
 
-## Summary of Kernel-Verified Modules (`61` Theorems + `3` OpenAI Bridge Theorems)
+## Summary of Kernel-Verified Modules (`91` Theorems + `3` OpenAI Bridge Theorems)
 
 | Matrix Row | Module | Source DOI | Theorems Verified (`0 sorry`) | Key Results Formalized |
 |---|---|---|---|---|
@@ -18,6 +18,7 @@
 | **R34** | `R34LadderAndBalance.lean` | [10.5281/zenodo.25167495](https://doi.org/10.5281/zenodo.25167495) · [25167562](https://doi.org/10.5281/zenodo.25167562) | **7** | Explicit 16-gate DAG AST witness (`ladder16_ast_valid`: 16 gates, 11 OR + 5 AND, strictly acyclic on 13 inputs) proved equivalent to `ladderSpec` on all `2^13 = 8,192` inputs (`evalLadder16_eq_spec`), §3 NAE 16-row gadget (`nae_gadget_equiv`), exhaustive 256-table counts (`18` balanced, `4` pair-flat), local Proposition 2 classification (constant or affine XOR `t=150`/`105`), and §4 Tseitin total parity invariant over `ZMod 2`. *(Scope: 16-gate upper-bound witness & local lemmas; 312-case `≥ 16` lower bound remains Python/SAT-verified.)* |
 | **R36** | `R36Waveguide.lean` + `R36WaveguideOAI.lean` | [10.5281/zenodo.25167893](https://doi.org/10.5281/zenodo.25167893) · [25169707](https://doi.org/10.5281/zenodo.25169707) | **10 + 3 bridge** | Unconditional waveguide identities (`4m² - 1 = p(p-2)`, one-knob `A_2 = A_1^√5`, `A_3 = A_1^√(35/3)`, failed consecutive mode `A_13 = A_1^15`, unlocked-frequency `3 L_3^2 = 8 L_2^2 - 5 L_1^2` on `L_m = -log A_m`), full unconditional Besicovitch prime-radicand induction (`decayRate_linearIndependent`, `exponents_linearIndependent`), conditional §4 Schanuel joint independence `(π, A_{m_0}(π/2), ..., A_{m_{N-1}}(π/2))`, concrete `N=3` case, nonzero algebraic-`x` corollary (under Schanuel, as Mathlib `d13f23b7` currently ships only `Lindemann/AnalyticalPart.lean`), and verbatim type-level bridge to `OAI.NumberTheory.Transcendence.schanuel` (`openai/math@0a7d702ba75d`). |
 | **R37 & R25** | `R37RelaysAndR25Tally.lean` | [10.5281/zenodo.25167962](https://doi.org/10.5281/zenodo.25167962) · [25168194](https://doi.org/10.5281/zenodo.25168194) | **11** | R37 every-hop composition invariance (`relay_chain_preserves_every_hop`), soundness bridge (`disagreements = [] → PreservesOn`), sequential 10-ticket replay matching `check_relay.py` (with `sourceVersion` rejection & `hops = 3`), and R25 approval-ledger Rules R1–R4 (two-sided human/LLM separation, hash & coord isolation, fresh-hash zero reset, cell-level contributor LLM self-approval block, and `List.dedup` idempotence). |
+| **R38** | `R38OneTrueTheory.lean` | [10.5281/zenodo.25174966](https://doi.org/10.5281/zenodo.25174966) | **30** | Propositions 1–2 (exact compression, menu refinement, coarsest uniqueness, blind-label collapse, sequential `stateQuot` update), **all-orders `AG(2, F)` upgrade over every finite field `F`** (passive recovery for `|S| ≤ q`, sharp `q² + 2`-line ambiguity witness immune to passive additions at `|S| = q+1` cracked by one deletion, `d + 1_{d < |G|}` outcome count, decoder-optimality VoI `d/k`, concrete `ZMod 5` 27-line case), first-principles classical `d`-symbol capacity floor, `HasDerivAt` apparent-last-tick subluminal mirror velocity, Lorentz invariance & twin clocks, Planck min–max floor, Einstein grain vs. phase-bin probability separation, Contradoxy photon identities + calculus Fisher info `I = 1`, event-max TV equivalence, randomized/deterministic `2η` decision guarantee, Blackwell post-processing monotonicity, menu-indexed multi-hop TV drift, and `2^n` unlimited-compression counterexample. |
 
 ## Reproducing Locally (Zero Upstream OAI Rebuild Required)
 
@@ -30,7 +31,11 @@ lake exe cache get \
   Mathlib.FieldTheory.IntermediateField.Adjoin.Basic \
   Mathlib.Analysis.SpecialFunctions.Pow.Real \
   Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic \
+  Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv \
+  Mathlib.Analysis.SpecialFunctions.ExpDeriv \
+  Mathlib.Analysis.SpecialFunctions.Log.Basic \
   Mathlib.Analysis.Real.Pi.Bounds \
+  Mathlib.Algebra.Field.ZMod \
   Mathlib.Data.Nat.Factorization.Basic \
   Mathlib.Data.Nat.Prime.Basic \
   Mathlib.Data.Nat.Choose.Basic \

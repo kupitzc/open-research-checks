@@ -6,7 +6,8 @@ defaultTargets = [
   "R33EntropyDimension",
   "R34LadderAndBalance",
   "R36Waveguide",
-  "R37RelaysAndR25Tally"
+  "R37RelaysAndR25Tally",
+  "R38OneTrueTheory"
 ]
 
 [[require]]
@@ -31,3 +32,6 @@ name = "R36Waveguide"
 
 [[lean_lib]]
 name = "R37RelaysAndR25Tally"
+
+[[lean_lib]]
+name = "R38OneTrueTheory"

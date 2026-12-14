@@ -1,4 +1,4 @@
-"""Verify every theorem across all 6 Matrix Lean 4 modules depends ONLY on standard Lean axioms (0 sorry)."""
+"""Verify every theorem across all 7 Matrix Lean 4 modules depends ONLY on standard Lean axioms (0 sorry)."""
 import os
 import re
 import shutil
@@ -16,6 +16,7 @@ MODULES = [
     "R34LadderAndBalance",
     "R36Waveguide",
     "R37RelaysAndR25Tally",
+    "R38OneTrueTheory",
 ]
 
 THEOREMS = [
@@ -86,6 +87,37 @@ THEOREMS = [
     "R37RelaysAndR25Tally.vote_not_transferable_across_coords",
     "R37RelaysAndR25Tally.tally_zero_on_fresh_hash",
     "R37RelaysAndR25Tally.duplicate_reviewer_vote_idempotent",
+    # R38
+    "R38OneTrueTheory.exact_compression_iff",
+    "R38OneTrueTheory.menu_refinement_surjection",
+    "R38OneTrueTheory.coarsest_exact_unique_equiv",
+    "R38OneTrueTheory.inaccessible_label_quotient_equiv",
+    "R38OneTrueTheory.sequential_update_preserves_equiv",
+    "R38OneTrueTheory.ag2_total_lines_card",
+    "R38OneTrueTheory.ag2_linesThrough_card",
+    "R38OneTrueTheory.ag2_two_points_unique_line",
+    "R38OneTrueTheory.ag2_outsider_has_free_line",
+    "R38OneTrueTheory.ag2_le_q_unique_recovery",
+    "R38OneTrueTheory.ag2_deletion_changes_mask_iff",
+    "R38OneTrueTheory.ag2_deletion_outcome_count",
+    "R38OneTrueTheory.ag2_ambiguous_pair_at_q_plus_one",
+    "R38OneTrueTheory.ag2_fiber_value_of_deletion",
+    "R38OneTrueTheory.ag25_special_case",
+    "R38OneTrueTheory.capacity_bound_floor",
+    "R38OneTrueTheory.classical_capacity_bound_floor",
+    "R38OneTrueTheory.apparent_last_tick_subluminal",
+    "R38OneTrueTheory.lorentz_interval_invariant",
+    "R38OneTrueTheory.twin_clocks_exact",
+    "R38OneTrueTheory.planck_floor_optimal",
+    "R38OneTrueTheory.grain_vs_phase_bin_double_mass",
+    "R38OneTrueTheory.contradoxy_photon_identities",
+    "R38OneTrueTheory.tv_bounded_expectation_diff",
+    "R38OneTrueTheory.tvDist_eq_max_event",
+    "R38OneTrueTheory.tv_decision_guarantee_and_excess_risk",
+    "R38OneTrueTheory.tv_threshold_not_transitive",
+    "R38OneTrueTheory.blackwell_postprocessing_monotone",
+    "R38OneTrueTheory.anchored_menu_multihop_drift",
+    "R38OneTrueTheory.unlimited_compression_counterexample",
 ]
 
 
@@ -99,18 +131,31 @@ def resolve_tool(name: str, env: dict) -> str:
     return exe
 
 
-def main():
-    env = os.environ.copy()
+def resolve_lean_path(env: dict) -> str:
+    out_lib = HERE / ".lake" / "build" / "lib" / "lean"
+    pkg_dir = HERE / ".lake" / "packages"
+    if pkg_dir.is_dir():
+        dirs = [str(out_lib)] + sorted(
+            str(p / ".lake" / "build" / "lib" / "lean")
+            for p in pkg_dir.iterdir()
+            if (p / ".lake" / "build" / "lib" / "lean").is_dir()
+        )
+        if len(dirs) > 1:
+            return os.pathsep.join(dirs)
     lake = resolve_tool("lake", env)
-    lean = resolve_tool("lean", env)
     lp = subprocess.check_output(
         [lake, "env", "python", "-c", "import os; print(os.environ.get('LEAN_PATH', ''))"],
         cwd=str(HERE),
         env=env,
         text=True,
     ).strip()
-    out_lib = HERE / ".lake" / "build" / "lib" / "lean"
-    env["LEAN_PATH"] = f"{out_lib}{os.pathsep}{lp}" if lp else str(out_lib)
+    return f"{out_lib}{os.pathsep}{lp}" if lp else str(out_lib)
+
+
+def main():
+    env = os.environ.copy()
+    lean = resolve_tool("lean", env)
+    env["LEAN_PATH"] = resolve_lean_path(env)
 
     tmp = Path(tempfile.mkdtemp(prefix="matrix_axioms_"))
     try:

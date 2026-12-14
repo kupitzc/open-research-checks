@@ -28,6 +28,25 @@ def resolve_tool(name: str, env: dict) -> str:
     return exe
 
 
+def resolve_lean_path(env: dict) -> str:
+    pkg_dir = HERE / ".lake" / "packages"
+    if pkg_dir.is_dir():
+        dirs = sorted(
+            str(p / ".lake" / "build" / "lib" / "lean")
+            for p in pkg_dir.iterdir()
+            if (p / ".lake" / "build" / "lib" / "lean").is_dir()
+        )
+        if dirs:
+            return os.pathsep.join(dirs)
+    lake = resolve_tool("lake", env)
+    return subprocess.check_output(
+        [lake, "env", "python", "-c", "import os; print(os.environ.get('LEAN_PATH', ''))"],
+        cwd=str(HERE),
+        env=env,
+        text=True,
+    ).strip()
+
+
 def main():
     upstream = urllib.request.urlopen(URL, timeout=30).read().decode("utf-8")
     m = re.search(r"(theorem schanuel[\s\S]*?:=)", upstream)
@@ -36,7 +55,6 @@ def main():
     sig_stub = m.group(1).replace("theorem schanuel", "axiom schanuel", 1)[:-2].rstrip()
 
     env = os.environ.copy()
-    lake = resolve_tool("lake", env)
     lean = resolve_tool("lean", env)
     tmp = Path(tempfile.mkdtemp(prefix="r36_oai_sig_"))
     try:
@@ -59,12 +77,7 @@ def main():
         shutil.copy2(HERE / "R36Waveguide.lean", tmp / "R36Waveguide.lean")
         shutil.copy2(HERE / "R36WaveguideOAI.lean", tmp / "R36WaveguideOAI.lean")
 
-        lp = subprocess.check_output(
-            [lake, "env", "python", "-c", "import os; print(os.environ.get('LEAN_PATH', ''))"],
-            cwd=str(HERE),
-            env=env,
-            text=True,
-        ).strip()
+        lp = resolve_lean_path(env)
         env["LEAN_PATH"] = f"{tmp}{os.pathsep}{lp}" if lp else str(tmp)
 
         subprocess.run(
