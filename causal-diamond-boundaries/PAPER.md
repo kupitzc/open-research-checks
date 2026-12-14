@@ -28,6 +28,7 @@ On a two-dimensional screen, gluing neighboring $45^\circ$ causal diamonds with 
 
 ### Closest Prior Work and Scoped Contribution
 This paper builds directly on four established lines without claiming that prior physics missed them:
+
 1. **Small causal-diamond geometry and entanglement equilibrium:** Gibbons and Solodukhin (2007) derived the perturbative volume and boundary-area expansions of small causal diamonds in curved spacetime; Jacobson (2016) proved that maximal vacuum entanglement at fixed three-ball volume reproduces the semiclassical Einstein equation $G_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G\,T_{\mu\nu}$.
 2. **Lorentz-invariant discreteness:** Bombelli, Henson, and Sorkin (2009) established that a uniform Poisson sprinkling in Minkowski spacetime preserves Lorentz invariance without selecting a preferred frame, unlike any regular lattice.
 3. **Experimental short-range gravity bounds:** Lee et al. (2020, Eöt-Wash) verified the inverse-square law down to $52\,\mu\text{m}$—near the geometric-mean dark-energy scale $(\ell_P L_H)^{1/2}$.
@@ -84,6 +85,7 @@ In general **non-vacuum** spacetime ($G_{\mu\nu} \neq 0$), the waist quadrupole 
 
 ### Numerical Consistency Checks: Linearized GW Geodesics and Vacuum Bianchi Waves
 As a numerical consistency check of Proposition 4 on a linearized vacuum transverse-traceless gravitational-wave metric $g_{ij}(z) = \delta_{ij} + h_{ij}^{TT}(z)$ ($A_+ = 1.2\times 10^{-3}$, $A_\times = -7.0\times 10^{-4}$, $k = 1.0$; note that this tests the linearized metric perturbatively rather than providing a nonperturbative exact-GR proof), we integrated the 3D geodesic equation via 24-step RK4 across a $14\times 28$ Gauss–Legendre–azimuthal quadrature using exact great-circle $S^2$ perturbations $\cos(\epsilon)\hat{\mathbf{r}} \pm \sin(\epsilon)\mathbf{e}$ (`scripts/causal_diamond_iteration2.py`; **Figure 1B**):
+
 - Against the exact trace-free 3-Ricci tensor $\operatorname{TF}(^{(3)}\!R^{\text{ortho}}_{ij})$ of $g_{ij}(z)$ (which differs from linear $E_{ij}$ by an $O(A^2)$ background term), inverting $Q_{ab}$ achieves **`0.0137%` relative error** at $\ell = 0.08$ (`0.0809%` vs. linear $E_{ij}$).
 - Halving $\ell \to 0.04$ drops the exact trace-free residual by **$4.12\times$** to **`0.00333%`**, cleanly confirming $O((k\ell)^2)$ convergence, while the monopole area shift ($\delta A/A_{\text{flat}} = 1.37\times 10^{-9}$ at $\ell=0.08$, $3.43\times 10^{-10}$ at $\ell=0.04$) matches the $O(A^2\ell^2)$ background trace of the linearized metric.
 
@@ -114,9 +116,10 @@ $$\ell_*^{\text{Ricci}} = \left(\frac{15\ln(d_0)\,\ell_P^2}{\pi\,|G_{00}|}\right
 ### Proposition 6 (Quantization Dead Zone vs. Stochastic Quantum Clicks; Certified `T6`)
 Under hard deterministic integer rounding ($\delta N = \operatorname{round}(\mu)$), every causal diamond with $|\mu| < 1/2$ outputs `0`, producing an exact $100\%$ irreducible bias that cannot improve as $M \to \infty$. Under an unbiased discrete quantum-click realization ($\delta N \in \{\lfloor\mu\rfloor, \lfloor\mu\rfloor + 1\}$ with $\mathbb{E}[\delta N] = \mu$, analogous to single-photon detector clicks encoding a continuous interferometer phase in R38), bias is identically $0$ and per-diamond integer variance is minimized at $p(1-p) \le 1/4$.
 
-![Figure 1: Contradoxy phase transition under shared boundary pixels and O(l^4) vacuum GW consistency check via S^2 waist quadrupole](figures/causal_diamond_iteration2_fig.png)
+![Contradoxy phase transition under shared boundary pixels and $O(\ell^4)$ vacuum gravitational-wave consistency check via $S^2$-waist quadrupole.](figures/causal_diamond_iteration2_fig.png)
 
 **Figure 1A** maps the full 4D tensor-reconstruction transition across $\ell / \ell_* \in [0.5, 3.0]$ for $M = 2{,}000$ boosted diamonds (`results/iteration2_results.json`), where $\rho_{\text{mode}}$ denotes the 10-channel boost-coupled shared-pixel variance fraction (corresponding to mean pairwise latent correlation $\approx 0.54\,\rho_{\text{mode}}$):
+
 - **Deep continuum regime ($\ell \ge 1.5\,\ell_*$):** Both hard rounding and stochastic clicks converge smoothly below $2\%$ RMSE (at $\ell = 3.0\,\ell_*$, $0.07\%$ vs. $0.12\%$).
 - **Contradoxy phase transition ($\ell \in [0.65, 1.0]\,\ell_*$):** Hard rounding collapses into severe non-vanishing bias ($464\%$ RMSE at $0.65\,\ell_*$; $172\%$ at $0.85\,\ell_*$; $22.1\%$ at $1.0\,\ell_*$), whereas independent stochastic clicks ($\rho_{\text{mode}} = 0$) drive RMSE down cleanly as $1/\sqrt{M}$ ($16.1\%$ at $0.85\,\ell_*$, $8.3\%$ at $1.0\,\ell_*$, and $6.7\%$ by $M = 15{,}000$).
 - **Shared-pixel correlation floor (Figure 1A inset):** Under boost-coupled shared pixel fluctuations ($\rho_{\text{mode}} > 0$), the $1/\sqrt{M}$ gain halts at an irreducible correlation floor—at $\ell = 0.85\,\ell_*$ and $M = 15{,}000$, RMSE stalls at $21.8\%$ for $\rho_{\text{mode}} = 0.05$ and $46.4\%$ for $\rho_{\text{mode}} = 0.20$.
@@ -126,13 +129,13 @@ To measure the *actual* geometric overlap correlation $\bar{\rho}$ directly rath
 
 | Pixel Support Geometry (`0/120` Clipped) | Mean Pairwise Overlap $\bar{\rho}$ | Variance Inflation (VIF) | Effective Independent Diamonds $M_{\text{eff}}$ (of 120) | Monte Carlo RMSE ($\ell = 0.85\,\ell_*$) |
 |---|---:|---:|---:|---:|
-| **4D Bulk volume** ($\|t'\| + r' \le \ell$) | **$0.3441$** *(fixed floor)* | **$5.58\times$** | **$21.5 / 120$** *(82% lost)* | $1.007$ |
+| **4D Bulk volume** ($\lvert t'\rvert + r' \le \ell$) | **$0.3441$** *(fixed floor)* | **$5.58\times$** | **$21.5 / 120$** *(82% lost)* | $1.007$ |
 | Holographic $S^2$ waist shell ($\delta/\ell = 0.20$) | $0.1662$ | $4.33\times$ | $27.7 / 120$ | — |
 | Holographic $S^2$ waist shell ($\delta/\ell = 0.10$) | $0.0870$ | $2.86\times$ | $42.0 / 120$ | $0.742$ |
 | Holographic $S^2$ waist shell ($\delta/\ell = 0.05$) | $0.0439$ | $1.95\times$ | $61.6 / 120$ | — |
 | Holographic $S^2$ waist shell ($\delta/\ell = 0.025$) | **$0.0228$** | **$1.49\times$** | **$80.6 / 120$** | **$0.645$** *(near indep. $0.547$)* |
 
-![Figure 2: Vacuum Weyl Bianchi gluing dynamics and unclipped 800,000-event 4D causal-set bulk vs holographic boundary correlation scaling](figures/causal_diamond_iteration3_fig.png)
+![Vacuum Weyl Bianchi gluing dynamics and unclipped 800,000-event 4D causal-set bulk vs. holographic boundary correlation scaling.](figures/causal_diamond_iteration3_fig.png)
 
 The geometric contrast is decisive. **4D bulk pixels** trap overlapping boosted diamonds in a scale-invariant $34.4\%$ overlap floor regardless of how small $\ell_P$ is. **Holographic $S^2$-waist pixels**, living on codimension-2 surfaces inside tilted 3D simultaneity hyperplanes that intersect only along a 1D great circle, obey a clean linear decoupling law (exact OLS fit):
 
@@ -157,7 +160,7 @@ Notice a structural symmetry between emergent classical gravity and engineered f
 | $10^{-8}$ | $d = 39$ | $d = 31$ | $1{,}921$ | $1.22 \times 10^{-6}$ |
 | $10^{-10}$ | $d = 51$ | $d = 41$ | $3{,}361$ | $2.21 \times 10^{-8}$ |
 
-![Figure 3: Boundary-vs-bulk correlation duality comparing holographic classical stabilization in gravity against conditional monolithic burst caps in stylized surface-code QEC](figures/causal_diamond_duality_fig.png)
+![Boundary-vs-bulk correlation duality comparing holographic classical stabilization in gravity against conditional monolithic burst caps in stylized surface-code QEC.](figures/causal_diamond_duality_fig.png)
 
 Conditional on that area-coupled burst scaling, enlarging a single monolithic qubit patch beyond $d_{\text{opt}}$ **increases** logical error because burst cross-section outpaces exponential suppression of independent local noise. Breaking past a monolithic floor requires physically severing bulk correlations via **isolated modular islands** (separate shielded modules linked by photonic interconnects)—re-introducing inter-module communication overhead and classical control latency bounded by $c$.
 
@@ -191,6 +194,7 @@ Extending discrete causal-diamond gravity from 2D schematics to 4D Lorentzian sp
 
 ### Audit-Closure & Reproducibility Ledger (`v1.0`)
 All findings from Mira's read-only cross-family audit (`run_20261214T224754Z_neon_to_mira_a652b6a7`) and the fresh-context blind P3 audit were repaired and re-verified before `v1.0`:
+
 - `scripts/exact_symbolic_proofs.py` $\to$ `results/exact_rational_certificate.json` (`T1`–`T6`, `6/6 PROVED_EXACT_Q`, full 5-element `T3` basis, exhaustive 256-tuple Weyl symmetries + first Bianchi, exact coupled $20\times 20$ non-vacuum Riemann rank, aligned $B_{ij}$ comment).
 - `scripts/causal_diamond_gluing_audit.py` $\to$ `results/causal_diamond_audit_results.json` ($S^3$ fixed-volume check `8.58e-6`, boost SE $409\times$ ratio at $\eta_{\max}=0.05$ vs $1.0$, Bianchi conservation $245\times$ ratio).
 - `scripts/causal_diamond_iteration2.py` $\to$ `results/iteration2_results.json` (exact `cos/sin` $S^2$ perturbation, $\ell=0.08 \to 0.04$ `0.0137% -> 0.00333%` $4.12\times$ convergence, corrected BH horizon tide $1/r_s^2 \Rightarrow 2.12\text{ fm}$, labeled $\rho_{\text{mode}}$).
