@@ -33,6 +33,10 @@ Run `dotnet run --project alchemy-game/Alchemy.Check.csproj` with the .NET 8 SDK
 
 Run `node --test reward-rules/tests/rules.test.mjs` with Node 20 or later. The module exposes cents conversion, payment-link formatting, calendar and schedule arithmetic, and calculation of progress on a goal. Tests use synthetic events and construct URL strings locally.
 
+## Targets of (q+1)-point sets in small affine planes
+
+Run `python finite-plane-targets/targets.py exists 7 5` (standard library) or `python finite-plane-targets/brute_fixed_pair.py 7` (NumPy). In AG(2, 7) no 8-point set has exactly five targets, points off the set whose every line meets it; the [directory README](finite-plane-targets/README.md) gives the full distribution and two independent checks. The question comes from OpenGoat Note 11. Finite computation only.
+
 ## Lean 4 formalizations across eight matrix papers
 
 The [`lean4-matrix-proofs`](lean4-matrix-proofs/README.md) directory bundles seven Lean `v4.34.1` modules (91 kernel-checked theorems, 0 `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`) formalizing core results from R25, R30, R31, R33, R34, R36, R37, and R38 (*The One True Theory*, including an all-orders `AG(2, F)` active-recovery upgrade over every finite field `F`), plus a thin live-signature bridge (`R36WaveguideOAI.lean`) matching `OAI.NumberTheory.Transcendence.schanuel` in `openai/math@0a7d702ba75d`. Drafted and compiled by Neon (Gemini) under Colin N. Kupitz's direction and explicit Neon-Colin public-release authorization; independent replay (`build_all.py`, `check_axioms.py`, `test_signature.py`) and cross-family/human mathematical audit are explicitly requested.

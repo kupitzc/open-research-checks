@@ -48,6 +48,24 @@
     "source_path": "ppc_esc_experiment_2b1_v0_1.py",
     "source_revision": "74c1421ac9c38eb4582fb3b51d5fafcc45b4fab0"
   },
+  "finite-plane-targets/README.md": {
+    "original_sha256": "c911096bdb0d73799544547a7d89318c17f4712dc6639a498a0647912274b4b8",
+    "released_sha256": "c911096bdb0d73799544547a7d89318c17f4712dc6639a498a0647912274b4b8",
+    "source_path": "research/opengoat_note11/PUBLIC_README.md",
+    "source_revision": "ef4094b432b92b67021160be577e95d336ffc872"
+  },
+  "finite-plane-targets/brute_fixed_pair.py": {
+    "original_sha256": "30fb8e9768ced8af6a093a88ad4672feceae28836d6b9e310be939aa3820ef3c",
+    "released_sha256": "30fb8e9768ced8af6a093a88ad4672feceae28836d6b9e310be939aa3820ef3c",
+    "source_path": "research/opengoat_note11/brute_fixed_pair.py",
+    "source_revision": "ef4094b432b92b67021160be577e95d336ffc872"
+  },
+  "finite-plane-targets/targets.py": {
+    "original_sha256": "dd77777eb30ff5c27a5d470be8fd42c35f413a1ac216d046d45b39027acacc1a",
+    "released_sha256": "dd77777eb30ff5c27a5d470be8fd42c35f413a1ac216d046d45b39027acacc1a",
+    "source_path": "research/opengoat_note11/nuclei.py",
+    "source_revision": "ef4094b432b92b67021160be577e95d336ffc872"
+  },
   "ladder/ladder2x6.json": {
     "original_sha256": "d2e784adb5e0f179559b4712e9374ed032b67e858e18d32e9d92432ca4a88d99",
     "released_sha256": "d2e784adb5e0f179559b4712e9374ed032b67e858e18d32e9d92432ca4a88d99",
