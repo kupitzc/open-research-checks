@@ -48,6 +48,30 @@
     "source_path": "ppc_esc_experiment_2b1_v0_1.py",
     "source_revision": "74c1421ac9c38eb4582fb3b51d5fafcc45b4fab0"
   },
+  "causal-diamond-boundaries/overlap-audit/README.md": {
+    "original_sha256": "8a70b3daf44bff1ecc5fb503bbeb44438988e4a2fac1d31cc0aecfcea58bc1e0",
+    "released_sha256": "8a70b3daf44bff1ecc5fb503bbeb44438988e4a2fac1d31cc0aecfcea58bc1e0",
+    "source_path": "research/c3_causal_diamond_boundaries/overlap-audit/README.md",
+    "source_revision": "4e95e1bb3a1f252bd01dbb848707ff129fc78efe"
+  },
+  "causal-diamond-boundaries/overlap-audit/overlap_floor.py": {
+    "original_sha256": "ad59c1a13f64588e8573b4b4f8f93f2cf9b7fc76d648c3c324a5d1c6e0eed827",
+    "released_sha256": "ad59c1a13f64588e8573b4b4f8f93f2cf9b7fc76d648c3c324a5d1c6e0eed827",
+    "source_path": "research/c3_causal_diamond_boundaries/overlap-audit/overlap_floor.py",
+    "source_revision": "4e95e1bb3a1f252bd01dbb848707ff129fc78efe"
+  },
+  "causal-diamond-boundaries/overlap-audit/results.json": {
+    "original_sha256": "5e1318a81627b5fe85bc422d489a4ff78f3ba283a88e940b49ccc9da932b972a",
+    "released_sha256": "5e1318a81627b5fe85bc422d489a4ff78f3ba283a88e940b49ccc9da932b972a",
+    "source_path": "research/c3_causal_diamond_boundaries/overlap-audit/results.json",
+    "source_revision": "4e95e1bb3a1f252bd01dbb848707ff129fc78efe"
+  },
+  "causal-diamond-boundaries/overlap-audit/test_overlap_floor.py": {
+    "original_sha256": "1f743b53a4cf0369221b7709b6aa7afe46e5a62fdf5c14eb5feef771421bf68a",
+    "released_sha256": "1f743b53a4cf0369221b7709b6aa7afe46e5a62fdf5c14eb5feef771421bf68a",
+    "source_path": "research/c3_causal_diamond_boundaries/overlap-audit/test_overlap_floor.py",
+    "source_revision": "4e95e1bb3a1f252bd01dbb848707ff129fc78efe"
+  },
   "finite-plane-targets/README.md": {
     "original_sha256": "c911096bdb0d73799544547a7d89318c17f4712dc6639a498a0647912274b4b8",
     "released_sha256": "c911096bdb0d73799544547a7d89318c17f4712dc6639a498a0647912274b4b8",

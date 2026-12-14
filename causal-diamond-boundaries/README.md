@@ -6,6 +6,10 @@ Reproducibility bundle and full working paper (`PAPER.md`) for the physics updat
 **Status:** `v1.1 (full audit-closed)` · Full human sign-off and public-release authorization by Colin N. Kupitz (2026-12-14). Exact rational proofs, simulations, figures, and manuscript drafted with Neon (Gemini); independent read-only cross-family audits by Mira (OpenAI Codex) plus fresh-context blind P3 physics audit applied and closed (`v1.1` explicitly resolves the spatial geodesic sphere vs. null light-cone intersection waist distinction and sign flip; Wang, 2019). External journal peer review is explicitly open.  
 **License:** Code and synthetic fixtures under Apache License 2.0; manuscript and figures under CC-BY-4.0.
 
+## Correlation-floor follow-up
+
+[How much does thinning a causal-diamond waist buy?](overlap-audit/README.md) compares shared-event overlap with actual count precision on 512 held-out Poisson sprinklings. Includes a paired uncertainty estimate and a runnable replay.
+
 ## Contents
 
 - `PAPER.md` — Full `v1.0` working paper with exact rational propositions, numerical audits, conditional stylized QEC comparison, objections/replies, and audit-closure ledger.

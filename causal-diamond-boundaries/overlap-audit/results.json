@@ -1,0 +1,224 @@
+{
+  "base_commit": "5405f9dbdd1ba1acb2a74ba945e798870d99c31a",
+  "M": [
+    15,
+    30,
+    60,
+    120
+  ],
+  "calibration_skies": 4,
+  "events_per_calibration_sky_expected": 800000,
+  "independent_holdout_skies": 512,
+  "events_per_holdout_sky_expected": 20000,
+  "seeds": [
+    381401,
+    381402,
+    381403
+  ],
+  "paired_bootstrap": {
+    "replicates": 4000,
+    "quantiles": [
+      0.025,
+      0.975
+    ]
+  },
+  "thin_shell_first_order_overlap_slope_for_M120": 0.8788007965912853,
+  "supports": {
+    "bulk": {
+      "mean_events_per_frame_at_reference_density": 2884.9899324796897,
+      "mean_pair_overlap_by_M": [
+        0.34208999461842604,
+        0.3319671338531446,
+        0.3376188969251888,
+        0.3328144062739648
+      ],
+      "predicted_standardized_mean_variance_by_M": [
+        0.3859506616438643,
+        0.35423489605803976,
+        0.3486585819764357,
+        0.33837428622168175
+      ],
+      "observed_standardized_mean_variance_by_M": [
+        0.43326712558609665,
+        0.40640522672169216,
+        0.3956397968965011,
+        0.38537769113328785
+      ],
+      "observed_variance_95pct_at_M120": [
+        0.3400298516604536,
+        0.42827081770641007
+      ],
+      "effective_frames_for_scalar_mean_at_M120": 2.9553073053100207,
+      "predicted_fractional_variance_at_reference_M120": 0.00011728785685253476,
+      "observed_fractional_variance_rescaled_to_reference_M120": 0.00013358025509712968,
+      "predicted_variance_with_one_percent_shared_mode_by_M": [
+        0.3920911550274257,
+        0.36069254709745935,
+        0.35517199615667133,
+        0.34499054335946494
+      ]
+    },
+    "shell_0.2": {
+      "mean_events_per_frame_at_reference_density": 2806.5182063162415,
+      "mean_pair_overlap_by_M": [
+        0.1664178628357466,
+        0.1612436834775842,
+        0.16812299780396317,
+        0.16592899238892891
+      ],
+      "predicted_standardized_mean_variance_by_M": [
+        0.2219900053133635,
+        0.18920222736166473,
+        0.18198761450723044,
+        0.17287958411902118
+      ],
+      "observed_standardized_mean_variance_by_M": [
+        0.22733432875331583,
+        0.197731913788945,
+        0.19049813936066815,
+        0.18204807959975913
+      ],
+      "observed_variance_95pct_at_M120": [
+        0.15785590462765844,
+        0.20664450970738193
+      ],
+      "effective_frames_for_scalar_mean_at_M120": 5.78437300792867,
+      "predicted_fractional_variance_at_reference_M120": 6.15993096819914e-05,
+      "observed_fractional_variance_rescaled_to_reference_M120": 6.486616733504481e-05,
+      "predicted_variance_with_one_percent_shared_mode_by_M": [
+        0.22977010526022987,
+        0.19731020508804809,
+        0.19016773836215814,
+        0.181150788277831
+      ]
+    },
+    "shell_0.1": {
+      "mean_events_per_frame_at_reference_density": 694.7055757411097,
+      "mean_pair_overlap_by_M": [
+        0.08638465971413034,
+        0.08271096723765982,
+        0.08699454176089848,
+        0.08552002685802342
+      ],
+      "predicted_standardized_mean_variance_by_M": [
+        0.14729234906652167,
+        0.11328726832973783,
+        0.10221129939821684,
+        0.09314069330087321
+      ],
+      "observed_standardized_mean_variance_by_M": [
+        0.14745263962714056,
+        0.11183738913941615,
+        0.10247546422867365,
+        0.09464037245862884
+      ],
+      "observed_variance_95pct_at_M120": [
+        0.08357397152071756,
+        0.1054089658660133
+      ],
+      "effective_frames_for_scalar_mean_at_M120": 10.736445742031263,
+      "predicted_fractional_variance_at_reference_M120": 0.0001340721833152282,
+      "observed_fractional_variance_rescaled_to_reference_M120": 0.0001362309095585807,
+      "predicted_variance_with_one_percent_shared_mode_by_M": [
+        0.15581942557585646,
+        0.12215439564644044,
+        0.11118918640423467,
+        0.10220928636786447
+      ]
+    },
+    "shell_0.05": {
+      "mean_events_per_frame_at_reference_density": 173.24364544540583,
+      "mean_pair_overlap_by_M": [
+        0.04443233128596797,
+        0.040723989590812415,
+        0.04317993712428256,
+        0.04256767867573371
+      ],
+      "predicted_standardized_mean_variance_by_M": [
+        0.1081368425335701,
+        0.07269985660445201,
+        0.05912693817221118,
+        0.05054628135343593
+      ],
+      "observed_standardized_mean_variance_by_M": [
+        0.10169193413431107,
+        0.07122128235041311,
+        0.057569173938476055,
+        0.050683915592615016
+      ],
+      "observed_variance_95pct_at_M120": [
+        0.04404075405050505,
+        0.05692781135929171
+      ],
+      "effective_frames_for_scalar_mean_at_M120": 19.78384904336833,
+      "predicted_fractional_variance_at_reference_M120": 0.0002917641292035993,
+      "observed_fractional_variance_rescaled_to_reference_M120": 0.00029255858396599606,
+      "predicted_variance_with_one_percent_shared_mode_by_M": [
+        0.1170554741082344,
+        0.08197285803840748,
+        0.06853566879048907,
+        0.06004081853990157
+      ]
+    },
+    "shell_0.025": {
+      "mean_events_per_frame_at_reference_density": 43.28386458073427,
+      "mean_pair_overlap_by_M": [
+        0.02112301484957202,
+        0.019996302311798515,
+        0.021262865318650223,
+        0.021063962303462233
+      ],
+      "predicted_standardized_mean_variance_by_M": [
+        0.08638148052626722,
+        0.052663092234738564,
+        0.03757515089667272,
+        0.02922176261760005
+      ],
+      "observed_standardized_mean_variance_by_M": [
+        0.09734454021365758,
+        0.05783202709131408,
+        0.04109725316857519,
+        0.0323852983971738
+      ],
+      "observed_variance_95pct_at_M120": [
+        0.028422447570218647,
+        0.03638572128560549
+      ],
+      "effective_frames_for_scalar_mean_at_M120": 34.22107054547447,
+      "predicted_fractional_variance_at_reference_M120": 0.0006751190749868188,
+      "observed_fractional_variance_rescaled_to_reference_M120": 0.0007482071832280097,
+      "predicted_variance_with_one_percent_shared_mode_by_M": [
+        0.09551766572100455,
+        0.06213646131239118,
+        0.04719939938770599,
+        0.03892954499142405
+      ]
+    }
+  },
+  "paired_ratios": {
+    "thin_over_bulk": {
+      "equal_marginal_variance_ratio": 0.0840352182866053,
+      "equal_marginal_95pct": [
+        0.0707674852009895,
+        0.10083186866546387
+      ],
+      "equal_event_density_relative_variance_ratio": 5.601180973070974,
+      "equal_event_density_95pct": [
+        4.716849669718116,
+        6.720724426775359
+      ]
+    },
+    "thin_over_shell_0.2": {
+      "equal_marginal_variance_ratio": 0.1778942050274539,
+      "equal_marginal_95pct": [
+        0.1505042828839526,
+        0.2114396897130154
+      ],
+      "equal_event_density_relative_variance_ratio": 11.534629128978626,
+      "equal_event_density_95pct": [
+        9.758671369431989,
+        13.709712486753375
+      ]
+    }
+  }
+}
