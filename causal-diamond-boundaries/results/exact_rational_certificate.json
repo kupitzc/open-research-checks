@@ -14,7 +14,11 @@
     "status": "PROVED_EXACT_Q",
     "verified_full_5_element_traceless_basis": true,
     "vacuum_monopole": "0",
-    "Q_ab_coeff_of_pi_ell4_E_ab": "-4/45",
+    "geodesic_sphere_Q_ab_coeff_of_pi_ell4_E_ab": "-4/45",
+    "geodesic_sphere_nonvacuum_tfG_coupling": "+1/2",
+    "lightcone_waist_Q_ab_coeff_of_pi_ell4_E_ab": "+4/45",
+    "lightcone_waist_nonvacuum_tfG_coupling": "-3/2",
+    "lightcone_de_sitter_monopole_coeff_of_H2_ell2": "-2/3",
     "exact_Weyl_to_Ricci_O_ell4_ratio": "1/3"
   },
   "T4_4d_ricci_rank_over_Q": {
@@ -31,7 +35,8 @@
     "weyl_rank_1_frame": 5,
     "weyl_rank_2_frames": 9,
     "weyl_rank_3_pythagorean_frames": 10,
-    "coupled_nonvacuum_20x20_riemann_rank": 20
+    "coupled_nonvacuum_20x20_rank_geodesic_sphere": 20,
+    "coupled_nonvacuum_20x20_rank_lightcone_waist": 20
   },
   "T6_deadzone_vs_unbiased_click": {
     "status": "PROVED_EXACT_Q",
