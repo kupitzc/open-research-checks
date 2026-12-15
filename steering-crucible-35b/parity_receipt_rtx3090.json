@@ -1,0 +1,55 @@
+{
+  "schema": "open_research_checks.parity_smoke.v1",
+  "timestamp_utc": "2026-12-15T09:50:43.198972+00:00",
+  "llama_version": "version: 1.1.1-dev (build 12977, commit 1579b0254)",
+  "model_sha256": "f4ffe03c9139e6a905a5d346f77d9fabdd179367c3280dfd005d1e75ca5ed8c8",
+  "smoke_manifest_sha256": "db1762668ab7daede0b2d245f6908f766ce84df095e9950fc3fd55a6fc4d61e2",
+  "results": [
+    {
+      "id": "smoke_01",
+      "content": "B",
+      "top1_token": "B",
+      "top1_logprob": -0.001838,
+      "top2_token": " B",
+      "top2_logprob": -7.432533,
+      "margin": 7.430694
+    },
+    {
+      "id": "smoke_02",
+      "content": "B",
+      "top1_token": "B",
+      "top1_logprob": -0.000308,
+      "top2_token": " B",
+      "top2_logprob": -8.879542,
+      "margin": 8.879234
+    },
+    {
+      "id": "smoke_03",
+      "content": "B",
+      "top1_token": "B",
+      "top1_logprob": -0.002221,
+      "top2_token": "A",
+      "top2_logprob": -7.063237,
+      "margin": 7.061016
+    },
+    {
+      "id": "smoke_04",
+      "content": "C",
+      "top1_token": "C",
+      "top1_logprob": -0.299086,
+      "top2_token": "A",
+      "top2_logprob": -2.164439,
+      "margin": 1.865353
+    },
+    {
+      "id": "smoke_05",
+      "content": "D",
+      "top1_token": "D",
+      "top1_logprob": -0.02604,
+      "top2_token": "C",
+      "top2_logprob": -3.848893,
+      "margin": 3.822853
+    }
+  ],
+  "results_sha256": "62eda8f8c485f7dd356c0ff04e95d3edc8e0bd43adea63d719c5b9cffe7b0807"
+}

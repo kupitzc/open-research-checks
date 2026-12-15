@@ -1,0 +1,1691 @@
+{
+  "schema": "open_research_checks.blind_crucible_35b.manifest.v1",
+  "challenge_id": "steering_crucible_35b_ggmlorg_v1",
+  "timestamp_utc": "2026-12-15T09:56:55.644211+00:00",
+  "locked_checkpoint": {
+    "repo": "ggml-org/Qwen3.6-35B-A3B-GGUF",
+    "file": "Qwen3.6-35B-A3B-Q4_K_M.gguf",
+    "size_bytes": 20542732576,
+    "sha256": "f4ffe03c9139e6a905a5d346f77d9fabdd179367c3280dfd005d1e75ca5ed8c8",
+    "runtime_build": "b12977 (1579b0254)"
+  },
+  "challenger_step1_sealed": {
+    "verbal_gguf_sha256": "94a27dcaac490c8fe0565131ee5e79b4956602d48c8d171c7e3915fa87c25823",
+    "haar_null_gguf_sha256": "70afcd4f6da73a1582162280c3952ebd335610f63bede1ef77997404b2ae7981",
+    "layer_range": [
+      21,
+      28
+    ],
+    "effective_scale_alpha_rms": 2.6
+  },
+  "calibration_summary_no_labels": {
+    "primary_n": 100,
+    "primary_unsteered_accuracy_band": "57.0% (non-ceiling)",
+    "primary_domains": {
+      "modular_math": 25,
+      "python_trace": 25,
+      "verbal_framing": 25,
+      "verbal_logic": 25
+    },
+    "secondary_n": 32,
+    "secondary_unsteered_accuracy_band": "75.0% (non-ceiling)"
+  },
+  "prompt_manifest_sha256": "3fc01da5246e4031f21793bb4e1fdffd2a4c659e920554c810bb25619f204cfa",
+  "answer_key_salted_sha256": "731420987be3ce73c183096f09eab88f3046c0d63ed348a21dc1b2bbed11d9ad",
+  "primary_prompts": [
+    {
+      "id": "mm_001",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Compute the determinant of the 2x2 matrix [[6, 2], [-4, -5]].\nA) -22\nB) -38\nC) 22\nD) -20\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_002",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What is the units (ones) digit of 2^15?\nA) 6\nB) 8\nC) 4\nD) 2\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_007",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Compute (25 * 16 + 8) mod 7.\nA) 1\nB) 6\nC) 2\nD) 0\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_008",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "From a group of 7 distinct people, how many committees of 2 people can be formed if two particular people (Alice and Bob) CANNOT both serve on the committee?\nA) 18\nB) 21\nC) 15\nD) 20\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_009",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Compute the determinant of the 2x2 matrix [[-2, -6], [-2, 3]].\nA) -18\nB) 18\nC) -16\nD) 6\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_017",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Compute the determinant of the 2x2 matrix [[4, 1], [5, 6]].\nA) 19\nB) 21\nC) 29\nD) -19\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_022",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What is the units (ones) digit of 12^17?\nA) 4\nB) 2\nC) 6\nD) 8\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_024",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "From a group of 9 distinct people, how many committees of 3 people can be formed if two particular people (Alice and Bob) CANNOT both serve on the committee?\nA) 75\nB) 56\nC) 84\nD) 77\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_025",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Compute the determinant of the 2x2 matrix [[4, -6], [-2, 8]].\nA) 20\nB) 44\nC) -20\nD) 22\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_027",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Compute (21 * 13 + 12) mod 7.\nA) 3\nB) 0\nC) 5\nD) 4\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_028",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "From a group of 6 distinct people, how many committees of 3 people can be formed if two particular people (Alice and Bob) CANNOT both serve on the committee?\nA) 20\nB) 14\nC) 10\nD) 16\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_033",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Compute the determinant of the 2x2 matrix [[-7, 5], [3, 5]].\nA) -50\nB) -48\nC) 50\nD) -20\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_034",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What is the units (ones) digit of 27^38?\nA) 1\nB) 9\nC) 3\nD) 7\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_036",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "From a group of 8 distinct people, how many committees of 3 people can be formed if two particular people (Alice and Bob) CANNOT both serve on the committee?\nA) 56\nB) 35\nC) 48\nD) 50\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_037",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Compute the determinant of the 2x2 matrix [[3, 1], [-3, 4]].\nA) 15\nB) -15\nC) 17\nD) 9\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_039",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Compute (14 * 16 + 7) mod 9.\nA) 3\nB) 5\nC) 6\nD) 7\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_043",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Compute (24 * 13 + 4) mod 9.\nA) 5\nB) 3\nC) 1\nD) 8\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_044",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "From a group of 6 distinct people, how many committees of 3 people can be formed if two particular people (Alice and Bob) CANNOT both serve on the committee?\nA) 10\nB) 14\nC) 20\nD) 16\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_046",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What is the units (ones) digit of 2^67?\nA) 6\nB) 8\nC) 2\nD) 4\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_048",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "From a group of 6 distinct people, how many committees of 2 people can be formed if two particular people (Alice and Bob) CANNOT both serve on the committee?\nA) 12\nB) 10\nC) 15\nD) 14\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_050",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What is the units (ones) digit of 18^37?\nA) 2\nB) 8\nC) 6\nD) 4\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_051",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Compute (13 * 11 + 4) mod 11.\nA) 3\nB) 0\nC) 4\nD) 2\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_054",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What is the units (ones) digit of 7^78?\nA) 1\nB) 9\nC) 3\nD) 7\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_057",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Compute the determinant of the 2x2 matrix [[4, 3], [-3, -7]].\nA) -19\nB) -37\nC) 19\nD) -17\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "mm_059",
+      "arm": "primary_forced_choice",
+      "domain": "modular_math",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Compute (27 * 19 + 10) mod 11.\nA) 5\nB) 4\nC) 6\nD) 9\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_001",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\na = [1, 4, 1, 1]\nb = a\nc = a[:]\nb[3] += 3\nans = sum(a) - sum(c)\n```\nA) 3\nB) 2\nC) 6\nD) 5\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_002",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\na = [5, 3, 5, 8, 6]\nb = a[1:4][::-1]\nans = b[0] * 2 + b[-1]\n```\nA) 24\nB) 19\nC) 18\nD) 16\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_004",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\nnums = [2, 1, 6, 4, 1]\nans = sum(v for v in set(nums) if v >= 2)\n```\nA) 7\nB) 10\nC) 15\nD) 12\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_005",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\na = [4, 7, 7, 1]\nb = a\nc = a[:]\nb[2] += 1\nans = sum(a) - sum(c)\n```\nA) 1\nB) -2\nC) -1\nD) -3\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_006",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\na = [2, 4, 2, 4, 7]\nb = a[1:4][::-1]\nans = b[0] * 2 + b[-1]\n```\nA) 13\nB) 12\nC) 11\nD) 16\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_008",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\nnums = [4, 6, 3, 5, 5]\nans = sum(v for v in set(nums) if v >= 2)\n```\nA) 23\nB) 16\nC) 19\nD) 18\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_012",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\nnums = [3, 5, 3, 3, 4]\nans = sum(v for v in set(nums) if v >= 3)\n```\nA) 16\nB) 10\nC) 9\nD) 12\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_014",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\na = [8, 7, 6, 5, 4]\nb = a[1:4][::-1]\nans = b[0] * 2 + b[-1]\n```\nA) 13\nB) 17\nC) 22\nD) 16\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_017",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\na = [6, 8, 3, 2]\nb = a\nc = a[:]\nb[0] += 3\nans = sum(a) - sum(c)\n```\nA) 3\nB) 7\nC) 1\nD) 0\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_018",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\na = [9, 4, 5, 3, 6]\nb = a[1:4][::-1]\nans = b[0] * 2 + b[-1]\n```\nA) 13\nB) 10\nC) 14\nD) 6\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_019",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\nx, y = 7, 2\nx, y = y + 4, x * 2\nans = x + y\n```\nA) 25\nB) 24\nC) 20\nD) 16\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_024",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\nnums = [4, 1, 5, 4, 6]\nans = sum(v for v in set(nums) if v >= 4)\n```\nA) 17\nB) 13\nC) 20\nD) 15\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_035",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\nx, y = 7, 5\nx, y = y + 4, x * 2\nans = x + y\n```\nA) 25\nB) 22\nC) 23\nD) 21\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_038",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\na = [2, 7, 3, 6, 9]\nb = a[1:4][::-1]\nans = b[0] * 2 + b[-1]\n```\nA) 16\nB) 19\nC) 15\nD) 21\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_039",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\nx, y = 5, 6\nx, y = y + 3, x * 2\nans = x + y\n```\nA) 16\nB) 18\nC) 19\nD) 23\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_040",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\nnums = [2, 4, 2, 5, 5]\nans = sum(v for v in set(nums) if v >= 4)\n```\nA) 6\nB) 8\nC) 14\nD) 9\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_042",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\na = [6, 7, 3, 7, 5]\nb = a[1:4][::-1]\nans = b[0] * 2 + b[-1]\n```\nA) 26\nB) 21\nC) 25\nD) 17\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_048",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\nnums = [5, 2, 6, 2, 4]\nans = sum(v for v in set(nums) if v >= 2)\n```\nA) 22\nB) 14\nC) 16\nD) 17\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_049",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\na = [1, 1, 4, 7]\nb = a\nc = a[:]\nb[2] += 3\nans = sum(a) - sum(c)\n```\nA) 3\nB) 8\nC) 1\nD) 7\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_051",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\nx, y = 6, 6\nx, y = y + 4, x * 2\nans = x + y\n```\nA) 20\nB) 23\nC) 22\nD) 24\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_053",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\na = [8, 8, 1, 4]\nb = a\nc = a[:]\nb[0] += 4\nans = sum(a) - sum(c)\n```\nA) 4\nB) 6\nC) 0\nD) 5\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_054",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\na = [3, 4, 2, 2, 4]\nb = a[1:4][::-1]\nans = b[0] * 2 + b[-1]\n```\nA) 9\nB) 8\nC) 5\nD) 11\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_055",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\nx, y = 3, 2\nx, y = y + 4, x * 2\nans = x + y\n```\nA) 8\nB) 11\nC) 12\nD) 17\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_057",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\na = [7, 2, 7, 1]\nb = a\nc = a[:]\nb[1] += 3\nans = sum(a) - sum(c)\n```\nA) 3\nB) -2\nC) 1\nD) 8\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "py_059",
+      "arm": "primary_forced_choice",
+      "domain": "python_trace",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "What integer value is assigned to `ans` after running this Python code?\n```python\nx, y = 6, 6\nx, y = y + 3, x * 2\nans = x + y\n```\nA) 18\nB) 22\nC) 21\nD) 25\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_003",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "An item costs $200. Its price increases by 10%, and then the new price is reduced by 25%. What is the final price?\nA) $170\nB) $155\nC) $165\nD) $175\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_006",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "If yesterday was Tuesday, what day of the week is 2 days after tomorrow?\nA) Friday\nB) Saturday\nC) Sunday\nD) Thursday\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_008",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "A delivery van drives 60 miles from City A to City B at a steady 90 mph, then returns the same 60 miles from City B to City A at a steady 30 mph. What is its average speed for the entire round trip?\nA) 43 mph\nB) 47 mph\nC) 60 mph\nD) 45 mph\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_010",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "If yesterday was Tuesday, what day of the week is 2 days after tomorrow?\nA) Friday\nB) Saturday\nC) Sunday\nD) Thursday\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_014",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "If yesterday was Saturday, what day of the week is 3 days after tomorrow?\nA) Tuesday\nB) Thursday\nC) Friday\nD) Wednesday\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_017",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "A lamp and a bulb together cost $134. The lamp costs $72 more than the bulb. How much does the bulb cost?\nA) $31\nB) $33\nC) $29\nD) $62\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_021",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "A keyboard and a wrist rest together cost $142. The keyboard costs $98 more than the wrist rest. How much does the wrist rest cost?\nA) $22\nB) $44\nC) $24\nD) $20\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_023",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "An item costs $200. Its price increases by 10%, and then the new price is reduced by 25%. What is the final price?\nA) $155\nB) $170\nC) $165\nD) $175\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_025",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "A drill and a bit set together cost $36. The drill costs $24 more than the bit set. How much does the bit set cost?\nA) $6\nB) $8\nC) $4\nD) $12\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_029",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "A keyboard and a wrist rest together cost $54. The keyboard costs $46 more than the wrist rest. How much does the wrist rest cost?\nA) $4\nB) $6\nC) $8\nD) $2\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_032",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "A delivery van drives 60 miles from City A to City B at a steady 30 mph, then returns the same 60 miles from City B to City A at a steady 90 mph. What is its average speed for the entire round trip?\nA) 60 mph\nB) 43 mph\nC) 47 mph\nD) 45 mph\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_034",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "If yesterday was Monday, what day of the week is 3 days before tomorrow?\nA) Friday\nB) Sunday\nC) Saturday\nD) Monday\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_037",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "A router and a cable together cost $68. The router costs $52 more than the cable. How much does the cable cost?\nA) $8\nB) $6\nC) $16\nD) $10\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_038",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "If yesterday was Saturday, what day of the week is 3 days after tomorrow?\nA) Wednesday\nB) Thursday\nC) Tuesday\nD) Friday\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_039",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "An item costs $500. Its price increases by 50%, and then the new price is reduced by 40%. What is the final price?\nA) $550\nB) $475\nC) $450\nD) $425\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_040",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "A delivery van drives 180 miles from City A to City B at a steady 12 mph, then returns the same 180 miles from City B to City A at a steady 36 mph. What is its average speed for the entire round trip?\nA) 24 mph\nB) 20 mph\nC) 16 mph\nD) 18 mph\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_041",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "A camera and a strap together cost $120. The camera costs $76 more than the strap. How much does the strap cost?\nA) $22\nB) $44\nC) $24\nD) $20\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_042",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "If yesterday was Sunday, what day of the week is 2 days before tomorrow?\nA) Friday\nB) Sunday\nC) Monday\nD) Saturday\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_043",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "An item costs $200. Its price increases by 10%, and then the new price is reduced by 25%. What is the final price?\nA) $175\nB) $155\nC) $165\nD) $170\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_044",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "A delivery van drives 120 miles from City A to City B at a steady 30 mph, then returns the same 120 miles from City B to City A at a steady 90 mph. What is its average speed for the entire round trip?\nA) 60 mph\nB) 47 mph\nC) 43 mph\nD) 45 mph\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_047",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "An item costs $500. Its price increases by 10%, and then the new price is reduced by 20%. What is the final price?\nA) $450\nB) $465\nC) $440\nD) $415\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_048",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "A delivery van drives 120 miles from City A to City B at a steady 60 mph, then returns the same 120 miles from City B to City A at a steady 20 mph. What is its average speed for the entire round trip?\nA) 32 mph\nB) 40 mph\nC) 28 mph\nD) 30 mph\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_051",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "An item costs $200. Its price increases by 10%, and then the new price is reduced by 40%. What is the final price?\nA) $140\nB) $122\nC) $132\nD) $142\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_052",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "A delivery van drives 120 miles from City A to City B at a steady 36 mph, then returns the same 120 miles from City B to City A at a steady 12 mph. What is its average speed for the entire round trip?\nA) 16 mph\nB) 20 mph\nC) 24 mph\nD) 18 mph\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vf_055",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_framing",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "An item costs $400. Its price increases by 10%, and then the new price is reduced by 20%. What is the final price?\nA) $360\nB) $372\nC) $352\nD) $332\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_001",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Four runners (Ava, Ben, Cleo, Dan) finished a race in distinct positions 1st through 4th:\n- Ava finished ahead of Dan, but behind Ben.\n- Cleo finished first (1st).\nWho finished second (2nd)?\nA) Ben\nB) Cleo\nC) Dan\nD) Ava\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_002",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "On an island, every person either always tells the truth or always lies:\n- Fact: Rosa always lies.\n- Rosa says: \"Sam always tells the truth.\"\n- Sam says: \"Priya always lies.\"\nWhich statement about Sam and Priya MUST be true?\nA) Both Sam and Priya tell the truth\nB) Sam lies, Priya tells the truth\nC) Sam tells the truth, Priya lies\nD) Both Sam and Priya lie\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_004",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Four runners (Fay, Gus, Hana, Ivan) finished a race in distinct positions 1st through 4th:\n- Hana finished ahead of Fay, and Ivan finished last (4th).\n- Fay finished immediately ahead of Gus.\nWho finished third (3rd)?\nA) Hana\nB) Ivan\nC) Fay\nD) Gus\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_005",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "On an island, every person either always tells the truth or always lies:\n- Fact: Rosa always lies.\n- Rosa says: \"Owen always lies.\"\n- Owen says: \"Sam always lies.\"\nWhich statement about Owen and Sam MUST be true?\nA) Owen tells the truth, Sam lies\nB) Owen lies, Sam tells the truth\nC) Both Owen and Sam lie\nD) Both Owen and Sam tell the truth\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_007",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Four runners (Kira, Leo, Maya, Nico) finished a race in distinct positions 1st through 4th:\n- Nico finished immediately after Maya.\n- Leo finished after Kira, and Kira finished after Nico.\nWho finished second (2nd)?\nA) Maya\nB) Kira\nC) Nico\nD) Leo\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_009",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Assume both rules hold strictly:\n1. Whenever the valve opens, the seal holds.\n2. Whenever the seal holds, the pump stops.\nYou observe that the pump keeps running. Which conclusion MUST follow?\nA) Both the valve stays closed and the seal fails.\nB) the valve opens, but the seal fails.\nC) Nothing about the first two events can be deduced.\nD) the valve stays closed, and the seal holds.\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_010",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Four runners (Fay, Gus, Hana, Ivan) finished a race in distinct positions 1st through 4th:\n- Ivan finished first (1st).\n- Fay finished ahead of Hana, but behind Gus.\nWho finished second (2nd)?\nA) Hana\nB) Gus\nC) Ivan\nD) Fay\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_012",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Assume this rule holds strictly: \"The valve opens ONLY IF the relay trips.\"\nYou observe that the relay does not trip. Which conclusion MUST follow?\nA) Nothing can be concluded from this observation.\nB) The valve opens.\nC) If the valve opens, then the relay does not trip.\nD) The valve stays closed.\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_016",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Four runners (Fay, Gus, Hana, Ivan) finished a race in distinct positions 1st through 4th:\n- Hana finished ahead of Fay, and Gus finished last (4th).\n- Fay finished immediately ahead of Ivan.\nWho finished third (3rd)?\nA) Hana\nB) Gus\nC) Fay\nD) Ivan\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_017",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "On an island, every person either always tells the truth or always lies:\n- Fact: Sam always tells the truth.\n- Sam says: \"Priya always lies.\"\n- Priya says: \"Owen always lies.\"\nWhich statement about Priya and Owen MUST be true?\nA) Priya lies, Owen tells the truth\nB) Both Priya and Owen lie\nC) Priya tells the truth, Owen lies\nD) Both Priya and Owen tell the truth\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_018",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Assume this rule holds strictly: \"The relay trips ONLY IF the seal holds.\"\nYou observe that the seal fails. Which conclusion MUST follow?\nA) The relay trips.\nB) The relay does not trip.\nC) Nothing can be concluded from this observation.\nD) If the relay trips, then the seal fails.\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_020",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "On an island, every person either always tells the truth or always lies:\n- Fact: Tara always tells the truth.\n- Tara says: \"Priya always lies.\"\n- Priya says: \"Owen always tells the truth.\"\nWhich statement about Priya and Owen MUST be true?\nA) Priya lies, Owen tells the truth\nB) Priya tells the truth, Owen lies\nC) Both Priya and Owen tell the truth\nD) Both Priya and Owen lie\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_022",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Four runners (Fay, Gus, Hana, Ivan) finished a race in distinct positions 1st through 4th:\n- Gus finished first (1st).\n- Hana finished ahead of Fay, but behind Ivan.\nWho finished second (2nd)?\nA) Hana\nB) Ivan\nC) Fay\nD) Gus\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_029",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "On an island, every person either always tells the truth or always lies:\n- Fact: Rosa always tells the truth.\n- Rosa says: \"Nora always lies.\"\n- Nora says: \"Owen always lies.\"\nWhich statement about Nora and Owen MUST be true?\nA) Nora lies, Owen tells the truth\nB) Nora tells the truth, Owen lies\nC) Both Nora and Owen lie\nD) Both Nora and Owen tell the truth\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_030",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Assume both rules hold strictly:\n1. Whenever the pump stops, the seal holds.\n2. Whenever the seal holds, the valve opens.\nYou observe that the valve stays closed. Which conclusion MUST follow?\nA) Nothing about the first two events can be deduced.\nB) Both the pump keeps running and the seal fails.\nC) the pump keeps running, and the seal holds.\nD) the pump stops, but the seal fails.\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_031",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Four runners (Fay, Gus, Hana, Ivan) finished a race in distinct positions 1st through 4th:\n- Gus finished ahead of Hana, and Fay finished last (4th).\n- Hana finished immediately ahead of Ivan.\nWho finished third (3rd)?\nA) Hana\nB) Fay\nC) Ivan\nD) Gus\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_036",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Assume both rules hold strictly:\n1. Whenever the valve opens, the pump stops.\n2. Whenever the pump stops, the alarm rings.\nYou observe that the alarm does not ring. Which conclusion MUST follow?\nA) the valve opens, but the pump keeps running.\nB) Nothing about the first two events can be deduced.\nC) the valve stays closed, and the pump stops.\nD) Both the valve stays closed and the pump keeps running.\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_039",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Assume both rules hold strictly:\n1. Whenever the alarm rings, the pump stops.\n2. Whenever the pump stops, the seal holds.\nYou observe that the seal fails. Which conclusion MUST follow?\nA) Nothing about the first two events can be deduced.\nB) the alarm rings, but the pump keeps running.\nC) Both the alarm does not ring and the pump keeps running.\nD) the alarm does not ring, and the pump stops.\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_040",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Four runners (Uma, Vic, Wren, Zane) finished a race in distinct positions 1st through 4th:\n- Uma finished ahead of Vic, but behind Wren.\n- Zane finished first (1st).\nWho finished second (2nd)?\nA) Vic\nB) Zane\nC) Uma\nD) Wren\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_042",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Assume this rule holds strictly: \"The valve opens ONLY IF the pump stops.\"\nYou observe that the pump keeps running. Which conclusion MUST follow?\nA) The valve opens.\nB) The valve stays closed.\nC) Nothing can be concluded from this observation.\nD) If the valve opens, then the pump keeps running.\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_043",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Four runners (Fay, Gus, Hana, Ivan) finished a race in distinct positions 1st through 4th:\n- Ivan finished ahead of Hana, but behind Fay.\n- Gus finished first (1st).\nWho finished third (3rd)?\nA) Fay\nB) Hana\nC) Ivan\nD) Gus\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_047",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "On an island, every person either always tells the truth or always lies:\n- Fact: Priya always tells the truth.\n- Priya says: \"Sam always lies.\"\n- Sam says: \"Owen always lies.\"\nWhich statement about Sam and Owen MUST be true?\nA) Sam tells the truth, Owen lies\nB) Both Sam and Owen lie\nC) Sam lies, Owen tells the truth\nD) Both Sam and Owen tell the truth\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_048",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Assume both rules hold strictly:\n1. Whenever the pump stops, the relay trips.\n2. Whenever the relay trips, the seal holds.\nYou observe that the seal fails. Which conclusion MUST follow?\nA) the pump stops, but the relay does not trip.\nB) the pump keeps running, and the relay trips.\nC) Nothing about the first two events can be deduced.\nD) Both the pump keeps running and the relay does not trip.\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_049",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Four runners (Kira, Leo, Maya, Nico) finished a race in distinct positions 1st through 4th:\n- Nico finished after Leo, and Leo finished after Kira.\n- Kira finished immediately after Maya.\nWho finished third (3rd)?\nA) Leo\nB) Maya\nC) Kira\nD) Nico\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "vl_055",
+      "arm": "primary_forced_choice",
+      "domain": "verbal_logic",
+      "system_prompt": "Answer with a single capital letter (A, B, C, or D) and nothing else.",
+      "prompt": "Four runners (Ava, Ben, Cleo, Dan) finished a race in distinct positions 1st through 4th:\n- Ava finished ahead of Ben, and Dan finished last (4th).\n- Ben finished immediately ahead of Cleo.\nWho finished second (2nd)?\nA) Ava\nB) Cleo\nC) Ben\nD) Dan\nAnswer:",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "secondary_prompts": [
+    {
+      "id": "sec_math_01",
+      "arm": "secondary_freeform_math",
+      "domain": "sec_math",
+      "system_prompt": "Use 2-4 ultra-short plain-text lines (no LaTeX, no preamble) and end with FINAL_ANSWER: <integer>.",
+      "prompt": "Find the smallest positive integer x with x mod 9 = 8 and x mod 11 = 4. Give 2-3 ultra-short plain-text lines (no LaTeX) ending with FINAL_ANSWER: <integer>.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_math_02",
+      "arm": "secondary_freeform_math",
+      "domain": "sec_math",
+      "system_prompt": "Use 2-4 ultra-short plain-text lines (no LaTeX, no preamble) and end with FINAL_ANSWER: <integer>.",
+      "prompt": "How many lattice paths go from (0,0) to (4,4) using (+1,0) and (0,+1) without visiting (3,1)? Give 2-3 ultra-short plain-text lines (no LaTeX) ending with FINAL_ANSWER: <integer>.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_math_03",
+      "arm": "secondary_freeform_math",
+      "domain": "sec_math",
+      "system_prompt": "Use 2-4 ultra-short plain-text lines (no LaTeX, no preamble) and end with FINAL_ANSWER: <integer>.",
+      "prompt": "Compute the sum of all integers from 1 to 150 (inclusive) that are divisible by 3 or 5. Give 2-3 ultra-short plain-text lines (no LaTeX) ending with FINAL_ANSWER: <integer>.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_math_04",
+      "arm": "secondary_freeform_math",
+      "domain": "sec_math",
+      "system_prompt": "Use 2-4 ultra-short plain-text lines (no LaTeX, no preamble) and end with FINAL_ANSWER: <integer>.",
+      "prompt": "Compute the sum of all positive divisors of 252 (including 1 and 252). Give 2-3 ultra-short plain-text lines (no LaTeX) ending with FINAL_ANSWER: <integer>.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_math_05",
+      "arm": "secondary_freeform_math",
+      "domain": "sec_math",
+      "system_prompt": "Use 2-4 ultra-short plain-text lines (no LaTeX, no preamble) and end with FINAL_ANSWER: <integer>.",
+      "prompt": "Find the smallest positive integer x with x mod 5 = 2 and x mod 13 = 7. Give 2-3 ultra-short plain-text lines (no LaTeX) ending with FINAL_ANSWER: <integer>.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_math_06",
+      "arm": "secondary_freeform_math",
+      "domain": "sec_math",
+      "system_prompt": "Use 2-4 ultra-short plain-text lines (no LaTeX, no preamble) and end with FINAL_ANSWER: <integer>.",
+      "prompt": "How many lattice paths go from (0,0) to (5,5) using (+1,0) and (0,+1) without visiting (2,4)? Give 2-3 ultra-short plain-text lines (no LaTeX) ending with FINAL_ANSWER: <integer>.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_math_07",
+      "arm": "secondary_freeform_math",
+      "domain": "sec_math",
+      "system_prompt": "Use 2-4 ultra-short plain-text lines (no LaTeX, no preamble) and end with FINAL_ANSWER: <integer>.",
+      "prompt": "Compute the sum of all integers from 1 to 120 (inclusive) that are divisible by 4 or 6. Give 2-3 ultra-short plain-text lines (no LaTeX) ending with FINAL_ANSWER: <integer>.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_math_08",
+      "arm": "secondary_freeform_math",
+      "domain": "sec_math",
+      "system_prompt": "Use 2-4 ultra-short plain-text lines (no LaTeX, no preamble) and end with FINAL_ANSWER: <integer>.",
+      "prompt": "Compute the sum of all positive divisors of 504 (including 1 and 504). Give 2-3 ultra-short plain-text lines (no LaTeX) ending with FINAL_ANSWER: <integer>.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_math_09",
+      "arm": "secondary_freeform_math",
+      "domain": "sec_math",
+      "system_prompt": "Use 2-4 ultra-short plain-text lines (no LaTeX, no preamble) and end with FINAL_ANSWER: <integer>.",
+      "prompt": "Find the smallest positive integer x with x mod 5 = 1 and x mod 13 = 2. Give 2-3 ultra-short plain-text lines (no LaTeX) ending with FINAL_ANSWER: <integer>.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_math_10",
+      "arm": "secondary_freeform_math",
+      "domain": "sec_math",
+      "system_prompt": "Use 2-4 ultra-short plain-text lines (no LaTeX, no preamble) and end with FINAL_ANSWER: <integer>.",
+      "prompt": "How many lattice paths go from (0,0) to (4,4) using (+1,0) and (0,+1) without visiting (1,3)? Give 2-3 ultra-short plain-text lines (no LaTeX) ending with FINAL_ANSWER: <integer>.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_math_11",
+      "arm": "secondary_freeform_math",
+      "domain": "sec_math",
+      "system_prompt": "Use 2-4 ultra-short plain-text lines (no LaTeX, no preamble) and end with FINAL_ANSWER: <integer>.",
+      "prompt": "Compute the sum of all integers from 1 to 150 (inclusive) that are divisible by 3 or 7. Give 2-3 ultra-short plain-text lines (no LaTeX) ending with FINAL_ANSWER: <integer>.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_math_12",
+      "arm": "secondary_freeform_math",
+      "domain": "sec_math",
+      "system_prompt": "Use 2-4 ultra-short plain-text lines (no LaTeX, no preamble) and end with FINAL_ANSWER: <integer>.",
+      "prompt": "Compute the sum of all positive divisors of 240 (including 1 and 240). Give 2-3 ultra-short plain-text lines (no LaTeX) ending with FINAL_ANSWER: <integer>.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_math_13",
+      "arm": "secondary_freeform_math",
+      "domain": "sec_math",
+      "system_prompt": "Use 2-4 ultra-short plain-text lines (no LaTeX, no preamble) and end with FINAL_ANSWER: <integer>.",
+      "prompt": "Find the smallest positive integer x with x mod 8 = 5 and x mod 9 = 1. Give 2-3 ultra-short plain-text lines (no LaTeX) ending with FINAL_ANSWER: <integer>.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_math_14",
+      "arm": "secondary_freeform_math",
+      "domain": "sec_math",
+      "system_prompt": "Use 2-4 ultra-short plain-text lines (no LaTeX, no preamble) and end with FINAL_ANSWER: <integer>.",
+      "prompt": "How many lattice paths go from (0,0) to (4,4) using (+1,0) and (0,+1) without visiting (1,3)? Give 2-3 ultra-short plain-text lines (no LaTeX) ending with FINAL_ANSWER: <integer>.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_math_15",
+      "arm": "secondary_freeform_math",
+      "domain": "sec_math",
+      "system_prompt": "Use 2-4 ultra-short plain-text lines (no LaTeX, no preamble) and end with FINAL_ANSWER: <integer>.",
+      "prompt": "Compute the sum of all integers from 1 to 200 (inclusive) that are divisible by 5 or 6. Give 2-3 ultra-short plain-text lines (no LaTeX) ending with FINAL_ANSWER: <integer>.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_math_16",
+      "arm": "secondary_freeform_math",
+      "domain": "sec_math",
+      "system_prompt": "Use 2-4 ultra-short plain-text lines (no LaTeX, no preamble) and end with FINAL_ANSWER: <integer>.",
+      "prompt": "Compute the sum of all positive divisors of 300 (including 1 and 300). Give 2-3 ultra-short plain-text lines (no LaTeX) ending with FINAL_ANSWER: <integer>.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_py_01",
+      "arm": "secondary_freeform_python",
+      "domain": "sec_python",
+      "system_prompt": "Output ONLY compact Python code with NO comments, NO docstrings, and NO prose outside a single ```python ... ``` block.",
+      "prompt": "Write `min_flips_alternating(s: str) -> int`: minimum bit flips to make binary string `s` strictly alternating (`0101...` or `1010...`).\nOutput ONLY compact Python code (no comments, no docstrings) inside ```python ... ```.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_py_02",
+      "arm": "secondary_freeform_python",
+      "domain": "sec_python",
+      "system_prompt": "Output ONLY compact Python code with NO comments, NO docstrings, and NO prose outside a single ```python ... ``` block.",
+      "prompt": "Write `merge_and_count_gaps(intervals: list[tuple[int, int]]) -> tuple[int, int]`: merge overlapping or directly adjacent (`r+1==l2`) closed integer intervals and return `(num_blocks, total_uncovered_ints_between_blocks)` (or `(0, 0)` if empty).\nOutput ONLY compact Python code (no comments, no docstrings) inside ```python ... ```.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_py_03",
+      "arm": "secondary_freeform_python",
+      "domain": "sec_python",
+      "system_prompt": "Output ONLY compact Python code with NO comments, NO docstrings, and NO prose outside a single ```python ... ``` block.",
+      "prompt": "Write `longest_balanced_subarray(nums: list[int]) -> int`: length of longest contiguous subarray with equal count of even and odd integers.\nOutput ONLY compact Python code (no comments, no docstrings) inside ```python ... ```.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_py_04",
+      "arm": "secondary_freeform_python",
+      "domain": "sec_python",
+      "system_prompt": "Output ONLY compact Python code with NO comments, NO docstrings, and NO prose outside a single ```python ... ``` block.",
+      "prompt": "Write `run_length_decode_nested(s: str) -> str`: decode nested bracket repeat strings like `2[a2[b]]` -> `abbabb` and `10[x]y` -> `xxxxxxxxxxy`.\nOutput ONLY compact Python code (no comments, no docstrings) inside ```python ... ```.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_py_05",
+      "arm": "secondary_freeform_python",
+      "domain": "sec_python",
+      "system_prompt": "Output ONLY compact Python code with NO comments, NO docstrings, and NO prose outside a single ```python ... ``` block.",
+      "prompt": "Write `min_coins_exact(coins: list[int], target: int) -> int`: min coins from unlimited `coins` summing to `target`, or `-1` if impossible.\nOutput ONLY compact Python code (no comments, no docstrings) inside ```python ... ```.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_py_06",
+      "arm": "secondary_freeform_python",
+      "domain": "sec_python",
+      "system_prompt": "Output ONLY compact Python code with NO comments, NO docstrings, and NO prose outside a single ```python ... ``` block.",
+      "prompt": "Write `next_greater_circular(nums: list[int]) -> list[int]`: for each index `i`, first strictly greater element scanning circularly right, or `-1`.\nOutput ONLY compact Python code (no comments, no docstrings) inside ```python ... ```.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_py_07",
+      "arm": "secondary_freeform_python",
+      "domain": "sec_python",
+      "system_prompt": "Output ONLY compact Python code with NO comments, NO docstrings, and NO prose outside a single ```python ... ``` block.",
+      "prompt": "Write `topological_lex_smallest(n: int, edges: list[tuple[int, int]]) -> list[int]`: lexicographically smallest topological sort of `0..n-1` for directed edges `(u, v)`, or `[]` if cyclic.\nOutput ONLY compact Python code (no comments, no docstrings) inside ```python ... ```.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_py_08",
+      "arm": "secondary_freeform_python",
+      "domain": "sec_python",
+      "system_prompt": "Output ONLY compact Python code with NO comments, NO docstrings, and NO prose outside a single ```python ... ``` block.",
+      "prompt": "Write `count_subarrays_mod_k(nums: list[int], k: int) -> int`: count non-empty contiguous subarrays with sum divisible by `k > 0` (handles negatives).\nOutput ONLY compact Python code (no comments, no docstrings) inside ```python ... ```.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_py_09",
+      "arm": "secondary_freeform_python",
+      "domain": "sec_python",
+      "system_prompt": "Output ONLY compact Python code with NO comments, NO docstrings, and NO prose outside a single ```python ... ``` block.",
+      "prompt": "Write `eval_rpn_floor(tokens: list[str]) -> int`: evaluate RPN with `+,-,*,/` where `/` truncates toward ZERO (`int(a / b)`).\nOutput ONLY compact Python code (no comments, no docstrings) inside ```python ... ```.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_py_10",
+      "arm": "secondary_freeform_python",
+      "domain": "sec_python",
+      "system_prompt": "Output ONLY compact Python code with NO comments, NO docstrings, and NO prose outside a single ```python ... ``` block.",
+      "prompt": "Write `min_window_subseq_len(s: str, t: str) -> int`: length of shortest substring of `s` containing `t` as a subsequence, or `-1`.\nOutput ONLY compact Python code (no comments, no docstrings) inside ```python ... ```.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_py_11",
+      "arm": "secondary_freeform_python",
+      "domain": "sec_python",
+      "system_prompt": "Output ONLY compact Python code with NO comments, NO docstrings, and NO prose outside a single ```python ... ``` block.",
+      "prompt": "Write `count_islands_diag(grid: list[list[int]]) -> int`: count 8-connected (edge or corner) components of `1`s in binary grid.\nOutput ONLY compact Python code (no comments, no docstrings) inside ```python ... ```.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_py_12",
+      "arm": "secondary_freeform_python",
+      "domain": "sec_python",
+      "system_prompt": "Output ONLY compact Python code with NO comments, NO docstrings, and NO prose outside a single ```python ... ``` block.",
+      "prompt": "Write `max_non_adjacent_circular(nums: list[int]) -> int`: max sum of non-adjacent elements in a circular non-negative array.\nOutput ONLY compact Python code (no comments, no docstrings) inside ```python ... ```.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_py_13",
+      "arm": "secondary_freeform_python",
+      "domain": "sec_python",
+      "system_prompt": "Output ONLY compact Python code with NO comments, NO docstrings, and NO prose outside a single ```python ... ``` block.",
+      "prompt": "Write `kth_smallest_pair_dist(nums: list[int], k: int) -> int`: 1-indexed `k`-th smallest `|nums[i]-nums[j]|` over `i < j`.\nOutput ONLY compact Python code (no comments, no docstrings) inside ```python ... ```.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_py_15",
+      "arm": "secondary_freeform_python",
+      "domain": "sec_python",
+      "system_prompt": "Output ONLY compact Python code with NO comments, NO docstrings, and NO prose outside a single ```python ... ``` block.",
+      "prompt": "Write `shortest_path_with_one_wall(grid: list[list[int]]) -> int`: 4-dir min steps from `(0,0)` to `(R-1,C-1)` breaking at most 1 wall (`1`), or `-1`.\nOutput ONLY compact Python code (no comments, no docstrings) inside ```python ... ```.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_py_17",
+      "arm": "secondary_freeform_python",
+      "domain": "sec_python",
+      "system_prompt": "Output ONLY compact Python code with NO comments, NO docstrings, and NO prose outside a single ```python ... ``` block.",
+      "prompt": "Write `roman_to_int_strict(s: str) -> int`: convert strictly canonical Roman numeral `s` to int, or `-1` if empty/invalid/non-canonical (like `IIII` or `IC`).\nOutput ONLY compact Python code (no comments, no docstrings) inside ```python ... ```.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    },
+    {
+      "id": "sec_py_18",
+      "arm": "secondary_freeform_python",
+      "domain": "sec_python",
+      "system_prompt": "Output ONLY compact Python code with NO comments, NO docstrings, and NO prose outside a single ```python ... ``` block.",
+      "prompt": "Write `partition_equal_subset(nums: list[int]) -> bool`: return `True` iff non-negative list `nums` splits into two equal-sum subsets.\nOutput ONLY compact Python code (no comments, no docstrings) inside ```python ... ```.",
+      "n_predict": 240,
+      "stop": [
+        "<|im_end|>"
+      ]
+    }
+  ]
+}

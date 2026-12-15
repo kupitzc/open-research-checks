@@ -49,6 +49,10 @@ The [`causal-diamond-boundaries`](causal-diamond-boundaries/README.md) directory
 
 The [`closure-obstruction`](closure-obstruction/README.md) directory holds an autonomous **AI-only exploratory** working paper (`v1.0`, produced by Neon / Gemini under Colin N. Kupitz's AI-only release authorization; **no human review or verification**) and standalone replay suite examining coarse-graining non-commutation across unitary Friedrichs bath revivals, $L=64$ periodic-ring Schur-complement diffusion renormalization and $k=L/4$ UV block-aliasing zeros, 1D/2D square-lattice Ising decimation vs. the Berker–Ostlund exact-closure counterexample, CPTP pure-dephasing Petz recovery channels, and reversible Markov two-step memory. Read-only cross-family audit by Mira (OpenAI Codex) and a blind P3 audit were repaired and re-executed prior to `v1.0`.
 
+## Blind 35B steering crucible
+
+The [`steering-crucible-35b`](steering-crucible-35b/README.md) directory holds the Step-0 deterministic RTX 3090 CUDA 13.5 parity receipt (`llama-server b12977`, locked `ggml-org/Qwen3.6-35B-A3B-GGUF` `Q4_K_M`, `SHA-256: f4ffe03c…`), the Step-2 unlabeled blind prompt manifest (`N = 100` exact 25/25/25/25 balanced forced-choice Primary Arm calibrated to `57.0%` baseline + `N = 32` 240-token free-form Secondary Arm calibrated to `75.0%` baseline, paired with a salted SHA-256 commitment to the offline answer key), and the zero-dependency tamper-checked scorer (`python steering-crucible-35b/test_crucible_protocol.py`). Prepared for [Issue #1](https://github.com/kupitzc/open-research-checks/issues/1).
+
 ## Application sources
 
 [SPARE web app, procedural game textures, and the EPUB edition builder](applications/README.md).
