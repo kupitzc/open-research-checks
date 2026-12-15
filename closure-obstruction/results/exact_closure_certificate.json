@@ -1,0 +1,150 @@
+{
+  "C1_unitary_zeno_and_dark_state": {
+    "status": "EXACT_Q_INSTANCE_CHECK",
+    "dimension": 6,
+    "complex_hermitian_basis_checked": [
+      "proj_0",
+      "proj_1",
+      "proj_plus_x",
+      "proj_plus_y"
+    ],
+    "initial_slope_all_states": "0",
+    "closed_d2S_dt2": {
+      "proj_0": "0",
+      "proj_1": "0",
+      "proj_plus_x": "0",
+      "proj_plus_y": "0"
+    },
+    "open_d2S_dt2": {
+      "proj_0": "-61/72",
+      "proj_1": "-449/360",
+      "proj_plus_x": "-281/360",
+      "proj_plus_y": "-85/72"
+    },
+    "dark_state_witness_Delta_nonzero_yet_d2S_zero": true,
+    "bipartite_reduced_purity_initial_slope": "0"
+  },
+  "C2_ring_passive_loss_and_schur": {
+    "status": "EXACT_Q_INSTANCE_CHECK",
+    "ring_size": 8,
+    "passive_loss_gamma": "1/2",
+    "conserved_k0_defect_frob_sq": "0",
+    "passive_loss_k0_defect_frob_sq": "1/16",
+    "uv_aliasing_mode_k_eq_N_over_4_leakage": "0",
+    "uv_aliasing_mode_exact_eigenvalue": "-2",
+    "schur_q0_hidden_eigenvalue": "-4",
+    "ir_diffusion_naive_coeff": "-2",
+    "ir_diffusion_schur_feedback_coeff": "1",
+    "ir_diffusion_true_coeff": "-1"
+  },
+  "C3_ising_exact_algebra": {
+    "status": "EXACT_Q_ALGEBRAIC_VERIFICATION",
+    "1d_configs_verified": 4,
+    "2d_configs_verified": 16,
+    "2d_K_nn_coeff_of_ln_cosh_4K": "1/4",
+    "2d_K_diag_coeff_of_ln_cosh_4K": "1/8",
+    "2d_K4_exact_formula": "(1/8) * ln(1 - tanh^4(2K))",
+    "symbolic_poly_identity_c2_4_minus_c4_eq_c2sq_minus_1_sq": true,
+    "berker_ostlund_diamond_exact_1param_closure_verified": true
+  },
+  "C4_cptp_witness_and_petz": {
+    "status": "EXACT_Q_CPTP_CHANNEL_VERIFICATION",
+    "single_witness_overlap_c": "3/5",
+    "single_witness_distinguishability_D": "4/5",
+    "single_witness_helstrom_error": "1/10",
+    "petz_self_adjoint_unital_verified_on_2x2_matrices": true,
+    "k_scaling_exact_Q": [
+      {
+        "k": 1,
+        "gamma_indep": "3/10",
+        "petz_F2_indep": "17/25",
+        "helstrom_4p1mp_indep": "9/25",
+        "gamma_shared_bus": "3/10",
+        "petz_F2_shared_bus": "17/25",
+        "helstrom_4p1mp_shared_bus": "9/25"
+      },
+      {
+        "k": 2,
+        "gamma_indep": "9/50",
+        "petz_F2_indep": "353/625",
+        "helstrom_4p1mp_indep": "81/625",
+        "gamma_shared_bus": "3/10",
+        "petz_F2_shared_bus": "17/25",
+        "helstrom_4p1mp_shared_bus": "9/25"
+      },
+      {
+        "k": 3,
+        "gamma_indep": "27/250",
+        "petz_F2_indep": "8177/15625",
+        "helstrom_4p1mp_indep": "729/15625",
+        "gamma_shared_bus": "3/10",
+        "petz_F2_shared_bus": "17/25",
+        "helstrom_4p1mp_shared_bus": "9/25"
+      },
+      {
+        "k": 4,
+        "gamma_indep": "81/1250",
+        "petz_F2_indep": "198593/390625",
+        "helstrom_4p1mp_indep": "6561/390625",
+        "gamma_shared_bus": "3/10",
+        "petz_F2_shared_bus": "17/25",
+        "helstrom_4p1mp_shared_bus": "9/25"
+      },
+      {
+        "k": 6,
+        "gamma_indep": "729/31250",
+        "petz_F2_indep": "122336033/244140625",
+        "helstrom_4p1mp_indep": "531441/244140625",
+        "gamma_shared_bus": "3/10",
+        "petz_F2_shared_bus": "17/25",
+        "helstrom_4p1mp_shared_bus": "9/25"
+      }
+    ]
+  },
+  "C5_markov_general_law_and_counterexample": {
+    "status": "EXACT_Q_POLYNOMIAL_VERIFICATION",
+    "general_symmetric_2block_law": "delta_mem(A) = (1/(p*(1-p))) * ||P_B T Q_A||_F^2",
+    "T_eps_family_identity": "delta_mem = (16/3)*eps^2 = (4/3)*||Delta||_F^2 (specific to p=1/4 symmetric family)",
+    "T_eps_sweep": [
+      {
+        "eps": "0",
+        "Delta_frob_sq": "0",
+        "delta_mem_A": "0"
+      },
+      {
+        "eps": "1/16",
+        "Delta_frob_sq": "1/64",
+        "delta_mem_A": "1/48"
+      },
+      {
+        "eps": "1/8",
+        "Delta_frob_sq": "1/16",
+        "delta_mem_A": "1/12"
+      },
+      {
+        "eps": "3/16",
+        "Delta_frob_sq": "9/64",
+        "delta_mem_A": "3/16"
+      },
+      {
+        "eps": "1/4",
+        "Delta_frob_sq": "1/4",
+        "delta_mem_A": "1/3"
+      }
+    ],
+    "non_universality_counterexample": {
+      "eps": "1/8",
+      "Delta_frob_sq": "1/8",
+      "delta_mem_A": "0",
+      "delta_mem_B": "1/4",
+      "ratio_dmem_B_over_Delta_sq": "2"
+    }
+  },
+  "C6_commutation_and_counterexamples": {
+    "status": "EXACT_Q_INSTANCE_CHECK",
+    "left_closure_PL_eq_VP_verified": true,
+    "dual_kemeny_snell_LP_eq_PW_verified": true,
+    "oblique_idempotent_non_PSD_counterexample_eigenvalue": "-1",
+    "upper_triangular_PLQ_nonzero_yet_2step_defect_zero": true
+  }
+}

@@ -45,6 +45,10 @@ The [`lean4-matrix-proofs`](lean4-matrix-proofs/README.md) directory bundles sev
 
 The [`causal-diamond-boundaries`](causal-diamond-boundaries/README.md) directory holds the `v1.1` working paper (*Boundaries That Glue*, a physics update to R38) and full standalone replay suite: exact rational ($\mathbb{Q}$) certificates (`scripts/exact_symbolic_proofs.py`, stdlib only) for the coupled $20\times 20$ non-vacuum Riemann $S^2$ monopole-plus-quadrupole maps at $O(\ell^4)$ on both the spatial geodesic sphere (`-4/45`) and the null light-cone intersection waist (`+4/45`; Wang, 2019), linearized-GW RK4 geodesic and spectral Bianchi PDE solver checks, an unclipped 800,000-event 4D Minkowski causal-set sprinkling showing holographic $S^2$-waist decoupling ($\bar{\rho} \propto \delta/\ell \to 0$) against the $34.4\%$ bulk overlap floor, and a conditional stylized monolithic surface-code comparison. Full human sign-off by Colin N. Kupitz; cross-family read-only audits (Mira / OpenAI Codex) and blind P3 audit applied and closed prior to `v1.1`.
 
+## The Closure Obstruction (AI-only exploratory audit)
+
+The [`closure-obstruction`](closure-obstruction/README.md) directory holds an autonomous **AI-only exploratory** working paper (`v1.0`, produced by Neon / Gemini under Colin N. Kupitz's AI-only release authorization; **no human review or verification**) and standalone replay suite examining coarse-graining non-commutation across unitary Friedrichs bath revivals, $L=64$ periodic-ring Schur-complement diffusion renormalization and $k=L/4$ UV block-aliasing zeros, 1D/2D square-lattice Ising decimation vs. the Berker–Ostlund exact-closure counterexample, CPTP pure-dephasing Petz recovery channels, and reversible Markov two-step memory. Read-only cross-family audit by Mira (OpenAI Codex) and a blind P3 audit were repaired and re-executed prior to `v1.0`.
+
 ## Application sources
 
 [SPARE web app, procedural game textures, and the EPUB edition builder](applications/README.md).
