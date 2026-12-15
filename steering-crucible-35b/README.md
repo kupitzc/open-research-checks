@@ -21,10 +21,25 @@ Pre-registered, label-blind steering audit on locked **`Qwen3.6-35B-A3B-Q4_K_M.g
   - **Secondary Arm (`N = 32`, `n_predict=240`, `stop=["<|im_end|>"]`):** `16` compact Python functions (hidden 5-test suites) + `16` concise exact-integer math problems (`FINAL_ANSWER: <integer>`), calibrated to **`75.0%`** unsteered baseline accuracy (`25.0%` headroom, no truncation artifacts).
 
 ## Verification & Replay
-Run the protocol self-test (stdlib only, Python 3.10+):
+Run the protocol self-test (stdlib only, Python 3.10+, covers legacy single-arm and synthetic two-arm `100 + 32` fixtures plus read-only live manifest digest verification):
 ```sh
 python test_crucible_protocol.py
 ```
+Verify the published two-arm manifest digest without any answer key:
+```sh
+python crucible_protocol.py verify-manifest --manifest blind_prompts_manifest.json
+```
+Score a revealed primary forced-choice commitment (optionally verifying a strictly separate secondary rollout commitment alongside it):
+```sh
+python crucible_protocol.py score --manifest blind_prompts_manifest.json --key <revealed_key.json> --commit <primary_commit.json> [--secondary-commit <secondary_rollouts_commit.json>] --independent-replayed
+```
+### Digest Validation & Arm Separation
+- **Manifest digest (`prompt_manifest_sha256`):**
+  - Two-arm manifests (`primary_prompts` + `secondary_prompts`, including the live `100 + 32` `blind_prompts_manifest.json`) hash `canonical_sha256({"primary": primary_prompts, "secondary": secondary_prompts})`, cryptographically binding both arms against tampering.
+  - Legacy single-arm manifests (`prompts`) continue to hash `canonical_sha256({"prompts": prompts})`.
+- **Salted answer key (`answer_key_salted_sha256`):** `crucible_protocol.py` verifies `canonical_sha256({"salt": salt, "labels_by_id": labels_by_id})` (v1, accepting either the 100 primary IDs or 100+32 combined IDs) or `canonical_sha256({"salt": salt, "labels_by_id": labels_by_id, "secondary_key_by_id": secondary_key_by_id})` (v2 split-arm key).
+- **Strict primary/secondary separation:** `reveal_and_score` scores **only** the `N = 100` forced-choice `primary_prompts` (`commit["rows"]`), rejecting duplicate IDs and any secondary ID leaked into forced-choice rows. The `N = 32` free-form `secondary_prompts` (`16` exact-integer math + `16` Python functions) are committed and verified strictly separately via `seal_secondary_rollouts` / `verify_secondary_rollouts` (`python crucible_protocol.py verify-secondary`) with model/vector metadata parity checks, and are never pooled into the primary forced-choice accuracy or Holm-Bonferroni contrasts.
+
 Run the 5-prompt parity smoke check against a local `llama-server b12977`:
 ```sh
 python parity_smoke.py --server-url http://127.0.0.1:8082 --out parity_receipt_local.json
