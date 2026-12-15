@@ -21,7 +21,8 @@ What this file proves (with zero `sorry` and standard axioms only):
      (`costFH x y = costGH (!y) (!x)`), identical 4-cell violation sum, and disjoint nonempty
      solution sets (`(false, false)` vs `(true, true)`, each representing `2^(n - 2)` assignments).
 4. Exact Table 2 check at `n = 10, w = 3` (`q = 63` and `q = 64`), including clause-count
-   formula `m = 4 * a + 2 * b + 3` (`244` for `q = 63`, `240` for `q = 64` without extra scope)
+   formula `m = 8 * a + 2 * b + 6` (`244` for `q = 63`; `8 * E + 2 * R = 240` for `q = 64`, which
+   needs no extra scope)
    and `2^8 = 256` solution-cell multiplicity.
 
 Scope note: `costF/costG` formalize the exact 2-selector arithmetic count functions of R30 §2.1
@@ -235,7 +236,7 @@ theorem search_obstruction_at_H {E_val R_val : ℕ} (hE : 1 ≤ E_val) :
 
 /-- Exact verification of R30 Table 2 (`n = 10, w = 3`, `q = 63` and `q = 64`), linking
 `allocA/allocB` directly to `E 10 3, R 10 3`, verifying the 4 selector costs, total width-3
-clause counts (`244` = `2 * (4*28 + 2*7 + 3) / 1` -> `4*a + 4*a + 2*b + 6 = 244`,
+clause counts (`4*a + 4*a + 2*b + 6 = 8*28 + 2*7 + 6 = 244`,
 `4*E + 4*E + 2*R = 240`), and `2^8 = 256` assignments per selector cell. -/
 theorem table2_exact :
     let a63 := allocA (E 10 3) 63

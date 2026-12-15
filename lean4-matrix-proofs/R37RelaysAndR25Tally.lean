@@ -10,7 +10,9 @@ What this file proves (with zero `sorry` and standard axioms only):
    - Soundness bridge: whenever `disagreements pred p = []` and `sourceVersion` matches,
      `evalPacket p` agrees pointwise with `pred` on all 10 tickets (`PreservesOn Set.univ`),
      and `guardedHop` always preserves `pred`.
-2. R37 Exact 10-Ticket Replay Verification (verbatim `check_relay.py`):
+2. R37 Exact 10-Ticket Replay Verification (same proposals and outcomes as `check_relay.py`; that
+   script binds a SHA-256 of the source and checks witness length, while here the version is a fixed
+   label and the witness type `Fin 10 → Bool` has ten entries by construction):
    - Includes `sourceVersion` binding, rejects mismatched versions, verifies all 6 handoff
      proposals sequentially on the actual chained `guardedHop` state, verifies exact `hops = 3`
      accepted transitions, and confirms the shifted `[1..8]` packet preserves total count (`8 = 8`)

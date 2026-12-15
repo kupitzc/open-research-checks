@@ -4,7 +4,9 @@ Companion Lean 4 formalization to Kupitz (2026), DOI: 10.5281/zenodo.25174966 (v
 plus an all-orders generalization of §2 from AG(2, 5) to every finite affine plane AG(2, F).
 
 Provenance: Drafted and compiled by Neon (Gemini) under Colin N. Kupitz's direction and
-explicit Neon-Colin public-release authorization (14 December 2026); internal blind P3
+explicit Neon-Colin public-release authorization (14 December 2026). On 15 December 2026 Claude
+(Anthropic) strengthened `ag2_fiber_value_of_deletion` at Colin's direction, adding attainment and
+the no-deletion baseline to the earlier upper bound. Internal blind P3
 audit repairs applied; independent cross-family P3 and human line-by-line audit explicitly
 open and requested.
 
@@ -18,7 +20,7 @@ What this file proves (with zero `sorry` and standard axioms only):
      commuting with the summary maps.
    - `inaccessible_label_quotient_equiv` (§4 "Two axes of description"): appending an observation-blind
      label `L` (`[Nonempty L]`) leaves the operational quotient equivalent to `H/≡`.
-   - `sequential_update_preserves_equiv` (§1 Prop. 2): menu-equivalent histories (`stateQuot K h₁ =
+   - `sequential_update_preserves_equiv` (§1 Prop. 2, single-branch step): menu-equivalent histories (`stateQuot K h₁ =
      stateQuot K h₂`) with positive one-step probability `K oneStep h₁ y₀ > 0` yield continuation-
      equivalent extended histories (`stateQuot Kcont (extend h₁) = stateQuot Kcont (extend h₂)`).
 2. §2 All-Orders Finite Affine Plane Theorems AG(2, F) (Upgrading AG(2, 5) to Every Finite Field F):
@@ -33,8 +35,9 @@ What this file proves (with zero `sorry` and standard axioms only):
    - `ag2_ambiguous_pair_at_q_plus_one`: sharp threshold at size `q+1` over EVERY finite field `F` —
      explicit distinct `(q+1)`-subsets with identical line masks of exact cardinality `q² + 2`,
      immune to ALL passive additions, yet separated by deleting `(0, 0)` on horizontal line `y = 0`.
-   - `ag2_fiber_value_of_deletion`: exact uniform-prior value of one deletion on any `k`-member
-     ambiguity fiber hitting `d < k` members is `d / k` (`3/5` when `k = 5, d = 3`).
+   - `ag2_fiber_value_of_deletion`: on any `k`-member ambiguity fiber with the deletion point in
+     `d < k` members, the best deterministic decoder names `1` member before the deletion and `d + 1`
+     after it (upper bound and attainment both proved), so one deletion is worth exactly `d / k`.
    - `ag25_special_case`: instantiates `F = ZMod 5` (30 lines, degree 6, and the explicit 27-line
      hand-checkable pair `S₀, S₁` separated by deleting `(0, 0)`).
 3. §3 & §3–4 Physics Capacity Floor, Apparent Last Tick, Relativity, Planck Floor,
@@ -219,7 +222,9 @@ noncomputable def inaccessible_label_quotient_equiv (K : P → H → Law) (L : T
     rcases Quotient.exists_rep q with ⟨h, rfl⟩
     rfl
 
-/-- **R38 §1 Proposition 2 (Sequential / Bayesian update preservation).**
+/-- **R38 §1 Proposition 2 (Sequential / Bayesian update preservation), single-branch step.**
+This is the cancellation step for one fixed extension map `extend` and one observed outcome `y₀`.
+It does not quantify over actions or outcomes, and no finite-horizon induction is formalized.
 Given a protocol menu `P` containing the one-step experiment `oneStep : P` and composite
 continuations `compose : P' → P` whose joint laws factor consistently with conditioning
 `K (compose p') h e = K oneStep h y₀ * Kcont p' (extend h) e`, any two menu-equivalent histories
@@ -271,7 +276,8 @@ the sharp passive/active recovery theorems universally over EVERY finite field `
   (immune to ALL passive additions, yet separated by one deletion) ALWAYS exist over every
   finite field `F` (`ag2_ambiguous_pair_at_q_plus_one`).
 - Exact uniform-prior value of deletion on any `k`-member ambiguity fiber hitting `d < k`
-  members is `d / k` (`ag2_fiber_value_of_deletion`).
+  members is `d / k`, with attainment proved before and after the deletion
+  (`ag2_fiber_value_of_deletion`).
 -/
 
 section AffinePlaneAllOrders
@@ -680,11 +686,45 @@ theorem ag2_ambiguous_pair_at_q_plus_one (F : Type*) [Field F] [Fintype F] [Deci
     fun h => hdark1 (h ▸ hlit0)
   exact ⟨hc0, hc1, hne, hmaskCard, hmask, hadd, hlit0, hdark1, hsep⟩
 
+/-- A decoder that sees only `f S` is right on at most one member of `G` per value of `f`. -/
+private lemma decoder_card_le {α β : Type*} [DecidableEq α] [DecidableEq β]
+    (G : Finset α) (f : α → β) (dec : β → α) :
+    (G.filter (fun S => dec (f S) = S)).card ≤ (G.image f).card := by
+  have hinj : Set.InjOn f (G.filter (fun S => dec (f S) = S)) := fun S₁ h₁ S₂ h₂ hfeq => by
+    have e₁ := (Finset.mem_filter.mp h₁).2
+    have e₂ := (Finset.mem_filter.mp h₂).2
+    rw [← e₁, ← e₂, hfeq]
+  rw [← Finset.card_image_of_injOn hinj]
+  exact Finset.card_le_card (Finset.image_subset_image (Finset.filter_subset _ _))
+
+/-- Some decoder attains that bound: it answers each value of `f` with one member producing it. -/
+private lemma exists_decoder_card_eq {α β : Type*} [DecidableEq α] [DecidableEq β] [Nonempty α]
+    (G : Finset α) (f : α → β) :
+    ∃ dec : β → α, (G.filter (fun S => dec (f S) = S)).card = (G.image f).card := by
+  classical
+  let dec : β → α := fun m =>
+    if h : ∃ S ∈ G, f S = m then h.choose else Classical.arbitrary α
+  refine ⟨dec, le_antisymm (decoder_card_le G f dec) ?_⟩
+  have hsub : G.image f ⊆ (G.filter (fun S => dec (f S) = S)).image f := by
+    intro m hm
+    obtain ⟨S, hS, hSm⟩ := Finset.mem_image.mp hm
+    have h : ∃ S ∈ G, f S = m := ⟨S, hS, hSm⟩
+    have hdec : dec m = h.choose := dite_eq_left h
+    obtain ⟨hmem, hval⟩ := h.choose_spec
+    refine Finset.mem_image.mpr ⟨h.choose, Finset.mem_filter.mpr ⟨hmem, ?_⟩, hval⟩
+    rw [hval, hdec]
+  exact (Finset.card_le_card hsub).trans Finset.card_image_le
+
 /-- **R38 §5 Uniform-Prior Value of Deletion on an Ambiguity Fiber:**
-On any `k`-member ambiguity fiber `G` (`k > 0`) of `(q + 1)`-subsets sharing mask `R`,
-querying a deletion point `p` contained in `d < k` members raises uniform-prior optimal
-identification accuracy from `1 / k` to `(d + 1) / k`, yielding exact unit-loss value of
-information `d / k` (at `k = 5, d = 3`: `4/5 - 1/5 = 3/5`). -/
+Let `G` be a `k`-member ambiguity fiber of `(q + 1)`-subsets sharing mask `R`, and let the deletion
+point `p` lie in `d < k` members. Count the members a deterministic decoder names correctly:
+1. from the original mask alone, every decoder names at most `1`, and some decoder names `1`;
+2. from the mask after deleting `p`, every decoder names at most `d + 1`, and some decoder names `d + 1`.
+Dividing by `k` (the uniform prior) gives optimal accuracies `1 / k` and `(d + 1) / k`, so under unit
+loss the deletion is worth exactly `d / k`.
+
+Scope: decoders are deterministic. The paper's `4/5 - 1/5 = 3/5` is the case `k = 5, d = 3`; that such
+a fiber exists in `AG(2, 5)` comes from the paper's exhaustive table, not from this theorem. -/
 theorem ag2_fiber_value_of_deletion {F : Type*} [Field F] [Fintype F] [DecidableEq F]
     (G : Finset (Finset (F × F))) (R : Finset (AffineLine F))
     (hsize : ∀ S ∈ G, S.card = Fintype.card F + 1)
@@ -692,33 +732,36 @@ theorem ag2_fiber_value_of_deletion {F : Type*} [Field F] [Fintype F] [Decidable
     (p : F × F)
     (hlt : (G.filter (fun S => p ∈ S)).card < G.card) :
     let d := (G.filter (fun S => p ∈ S)).card
-    let outcomes := (G.image (fun S => lineMask (S.erase p))).card
     (∀ dec : Finset (AffineLine F) → Finset (F × F),
-      (G.filter (fun S => dec (lineMask (S.erase p)) = S)).card ≤ outcomes) ∧
-    (outcomes : ℚ) / (G.card : ℚ) = ((d : ℚ) + 1) / (G.card : ℚ) ∧
-    (outcomes : ℚ) / (G.card : ℚ) - (1 : ℚ) / (G.card : ℚ) = (d : ℚ) / (G.card : ℚ) := by
-  intro d outcomes
-  have hcnt := (ag2_deletion_outcome_count G R hsize hrec p).2.2
-  have hout : outcomes = d + 1 := by
-    dsimp only [outcomes, d]
-    simp only [hcnt, hlt, ↓reduceIte]
-  have hGne : (G.card : ℚ) ≠ 0 := by
-    have hpos : 0 < G.card := Nat.lt_of_le_of_lt (Nat.zero_le _) hlt
-    exact Nat.cast_ne_zero.mpr (ne_of_gt hpos)
-  have hdec : ∀ dec : Finset (AffineLine F) → Finset (F × F),
-      (G.filter (fun S => dec (lineMask (S.erase p)) = S)).card ≤ outcomes := by
-    intro dec
-    let f : Finset (F × F) → Finset (AffineLine F) := fun S => lineMask (S.erase p)
-    let C := G.filter (fun S => dec (f S) = S)
-    have hinj : Set.InjOn f C := fun S₁ h₁ S₂ h₂ hfeq => by
-      have e₁ := (Finset.mem_filter.mp h₁).2
-      have e₂ := (Finset.mem_filter.mp h₂).2
-      rw [← e₁, ← e₂, hfeq]
-    calc C.card = (C.image f).card := (Finset.card_image_of_injOn hinj).symm
-      _ ≤ (G.image f).card := Finset.card_le_card (Finset.image_subset_image (Finset.filter_subset _ _))
-  refine ⟨hdec, ?_, ?_⟩
-  · rw [hout, Nat.cast_add, Nat.cast_one]
-  · rw [hout, Nat.cast_add, Nat.cast_one]
+      (G.filter (fun S => dec (lineMask S) = S)).card ≤ 1) ∧
+    (∃ dec : Finset (AffineLine F) → Finset (F × F),
+      (G.filter (fun S => dec (lineMask S) = S)).card = 1) ∧
+    (∀ dec : Finset (AffineLine F) → Finset (F × F),
+      (G.filter (fun S => dec (lineMask (S.erase p)) = S)).card ≤ d + 1) ∧
+    (∃ dec : Finset (AffineLine F) → Finset (F × F),
+      (G.filter (fun S => dec (lineMask (S.erase p)) = S)).card = d + 1) ∧
+    ((d : ℚ) + 1) / (G.card : ℚ) - (1 : ℚ) / (G.card : ℚ) = (d : ℚ) / (G.card : ℚ) := by
+  intro d
+  have hpos : 0 < G.card := Nat.lt_of_le_of_lt (Nat.zero_le _) hlt
+  have hbase : (G.image (fun S => lineMask S)).card = 1 := by
+    refine Finset.card_eq_one.mpr ⟨R, ?_⟩
+    ext m
+    simp only [Finset.mem_image, Finset.mem_singleton]
+    constructor
+    · rintro ⟨S, hS, rfl⟩
+      exact hrec S hS
+    · rintro rfl
+      obtain ⟨S, hS⟩ := Finset.card_pos.mp hpos
+      exact ⟨S, hS, hrec S hS⟩
+  have hout : (G.image (fun S => lineMask (S.erase p))).card = d + 1 := by
+    have hcnt := (ag2_deletion_outcome_count G R hsize hrec p).2.2
+    simp only [hcnt, hlt, ↓reduceIte, d]
+  refine ⟨fun dec => ?_, ?_, fun dec => ?_, ?_, ?_⟩
+  · exact hbase ▸ decoder_card_le G (fun S => lineMask S) dec
+  · exact hbase ▸ exists_decoder_card_eq G (fun S => lineMask S)
+  · exact hout ▸ decoder_card_le G (fun S => lineMask (S.erase p)) dec
+  · exact hout ▸ exists_decoder_card_eq G (fun S => lineMask (S.erase p))
+  · have hGne : (G.card : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hpos.ne'
     field_simp [hGne]
     ring
 
