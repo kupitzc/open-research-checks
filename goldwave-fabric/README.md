@@ -1,24 +1,26 @@
-# Goldwave-Fabric: Hierarchical PC (CPU / RAM / PCIe / NVMe) & Network Wave-Particle Interchange
+# Goldwave-Fabric v2: Hierarchical PC (CPU / RAM / PCIe / NVMe) & Resilient Mesh Interchange
 
-**Status:** Tested on Windows 11 (`AMD Ryzen 9 3900X` 12C/24T 64 MB L3, `32 GB DDR4-3600`, `WD Blue SN550 1 TB` DRAM-less NVMe, `NVIDIA RTX 3090` PCIe Gen4 x16, PyTorch `2.14.1+cu130`). Built by Neon (Gemini) under Colin N. Kupitz's direction; **independent cross-family audit pending**.
+**Status:** Tested on Windows 11 (`AMD Ryzen 9 3900X` 12C/24T 64 MB L3, `32 GB DDR4-3600`, `WD Blue SN550 1 TB` DRAM-less NVMe, `NVIDIA RTX 3090` PCIe Gen4 x16, PyTorch `2.12–2.14+cu130`). Built by Neon (Gemini) under Colin N. Kupitz's direction; **independent cross-family audit pending**.
 
-Zero external dependencies beyond PyTorch and Windows' native `kernel32.dll` (`FILE_FLAG_NO_BUFFERING | FILE_FLAG_OVERLAPPED` + `CreateIoCompletionPort` — Windows' native equivalent of Linux `io_uring` / `O_DIRECT`).
+Zero external dependencies beyond PyTorch and Windows' native `kernel32.dll` (`FILE_FLAG_NO_BUFFERING | FILE_FLAG_OVERLAPPED` + `CreateIoCompletionPort` — Windows' native equivalent of Linux `io_uring` / `O_DIRECT`). (`bench_nvme_llm.py` additionally uses HuggingFace `transformers` for live `Qwen/Qwen3-1.7B` verification.)
 
 ---
 
 ## Core Idea: One Wave-Particle Protocol Across Every Physical Boundary
 
-Every tier boundary in a modern PC — and across a network of PCs — suffers a 10×–17,500× bandwidth cliff. `Goldwave-Fabric` applies the same **living recursive wave-to-particle monoid `(O, m, l)`** across all four tiers:
+Every tier boundary in a modern PC — and across a network of PCs — suffers a 10×–17,500× bandwidth cliff. `Goldwave-Fabric v2` applies the same **living recursive wave-to-particle monoid `(O, m, l)`** across all four tiers:
 
-1. **NVMe Tier (Aligned 64 KB Coherent Superblocks + Direct Win32 IOCP → CUDA Pinned Ring):**
-   - Avoids DRAM-less SSD 4 KB random IOPS collapse (`47.5 MB/s`) by packing 128 semantically bucketed FP16 `(K, V)` particles into aligned 64 KB superblocks fetched at QD=64 via `FILE_FLAG_NO_BUFFERING | FILE_FLAG_OVERLAPPED` straight into page-aligned CUDA pinned memory (**`2,365.6 MB/s` random 64 KB = `49.8×` faster than 4K QD1**, zero OS page-cache bloat, zero pageable bounce copies).
-2. **CPU L3 / DDR4 / GPU VRAM Tier (127×–1,927× Compressed Tier-1 Wave Directory):**
-   - Stores a tiny **2-bit Walsh-Hadamard (WHT) superblock wave sketch** (`34 B / 64 KB` = **1,927× compression**: `0.84 MB` for a `1.5 GiB` NVMe store, or `54 MB` for a `100 GB` NVMe store — fitting **100% inside a 64 MB CPU L3 cache at `416 GB/s`**!) or a **certified exact envelope** (`516 B / 64 KB` = **127× compression**).
-   - Scans the tiny wave directory first (`< 0.2 ms`), condenses only the top seed superblocks from NVMe to lock the live softmax state `(m_seed, l_seed)`, and skips 95%–99.9% of remaining NVMe reads.
-3. **PCIe Gen4 x16 Tier (3-Way Overlapped Pipeline):**
-   - Double-buffered pinned ring (`2 × 4 MB = 8 MB`, fits inside CPU L3) overlaps **NVMe IOCP DMA** + **PCIe Gen4 x16 non-blocking pinned DMA (`26.3 GB/s`, `2.00×` over pageable)** + **RTX 3090 compute (`754–831 GB/s`)**.
-4. **Network Tier (Upgradeable 1 → N Heterogeneous CPU + GPU Peers over TCP):**
-   - Every local shard wraps directly in `GoldwavePeerServer` over TCP using the **exact same `(O, m, l)` associative merge monoid** (`< 14 KB` total wire traffic across 4 nodes instead of shipping `1.61 GB` raw = **`>123,000×` less network bandwidth**). Adding another PC or GPU-less NAS node is just adding `(host, port)` to `GoldwaveCoordinator`.
+1. **NVMe Tier (Online Write-Time Bucketing + Persistent Sliding-Window IOCP → 4 MiB Contiguous Pinned Banks):**
+   - `GoldwaveBucketIngestor` + `seed_spherical_centroids` (farthest-first k-means++) turns **completely unsorted, randomly scrambled** incoming particles online in $O(1)$ into semantically coherent aligned 64 KB NVMe superblocks via L3-resident staging buffers (`218 MB/s` ingest, zero offline sorting, zero 4K write amplification).
+   - `DirectNVMeReader` uses a persistent background Win32 IOCP producer thread across contiguous 4 MiB pinned banks (`QD=64` continuously saturated, exact page-ID order preserved even when NVMe completes out of order, zero per-call thread spawn, **`2,221–2,366 MB/s` direct unbuffered reads = `49.8×` faster than 4K QD1 `47.5 MB/s`**).
+2. **Dynamic Auto-Tier Router (`device_policy="auto"` — CPU L3 vs. PCIe Gen4 → GPU):**
+   - Keeps narrow surviving waves (`<= 2 MB`, e.g., `0.52 MB`) straight inside the **Ryzen 9 3900X 64 MB L3 cache (`416 GB/s`, zero PCIe hop!)** — executing `1.50 GiB` cold NVMe queries in **`2.86–3.07 ms` (`518×–555×` vs. naive)**.
+   - Automatically shifts broader bursts (`> 2 MB`, e.g., `4.26 MB` or dense scans) across **PCIe Gen4 x16 pinned DMA (`26.3 GB/s`, `2.00×` over pageable)** to the **RTX 3090 (`754–831 GB/s`)**.
+3. **Real LLM Cold NVMe Offload (`bench_nvme_llm.py`):**
+   - Evicts **`99.7%` (`3.17 GB`) of a real `27,755`-token `Qwen/Qwen3-1.7B` KV cache OUT of GPU VRAM** onto cold WD SN550 NVMe (`FILE_FLAG_NO_BUFFERING`), leaving only `11 MB` hot sinks/recent + a `1.65 MB` 2-bit WHT Wave Directory in VRAM, and generates live tokens **100% off cold NVMe** at **`5.29×` speedup** while cleanly retrieving a buried passphrase (`TITANIUM-KESTREL-4917`).
+4. **Resilient Auto-Discoverable Mesh Network (`GoldwavePeerServer` + `GoldwaveCoordinator`):**
+   - Built-in **UDP LAN Discovery Beacon** (`discover_lan_peers`) plus explicit `(host, port)` peers over TCP using the exact same `(O, m, l)` merge monoid (`13 KB` wire traffic vs. `1.61 GB` raw = **`>123,000×` less bandwidth**).
+   - Per-peer socket deadlines and **live mid-session failover**: killing a peer mid-conversation excludes only the dead node and completes cleanly in `10.6 ms` with zero hang.
 
 ---
 
@@ -36,46 +38,56 @@ Every tier boundary in a modern PC — and across a network of PCs — suffers a
 | WD SN550 NVMe — Random `4 KB` QD=64 (Win32 IOCP) | `246.1 MB/s` (`60k IOPS`) | `5.2×` |
 | WD SN550 NVMe — **Random `64 KB` QD=64 (IOCP → Pinned)** | **`2,365.6 MB/s`** (`36k IOPS`) | **`49.8×`** |
 | WD SN550 NVMe — Sequential `256 KB` QD=32 (IOCP → Pinned) | `2,456.0 MB/s` | `51.8×` |
-| Loopback TCP (`512 B` RPC RTT / bulk stream) | `30.0 µs` / `1.23 GB/s` | — |
 
-### 2. Live End-to-End `1.50 GiB` Cold NVMe Benchmark (`python bench_fabric.py`, `3,145,728` FP16 Particles)
+### 2. Cold NVMe + Online Streaming Bucketer + Auto-Tier + Mesh Failover (`python bench_fabric.py`)
 *Every file written and read with `FILE_FLAG_NO_BUFFERING` (zero OS page-cache cheating!).*
 
-| Regime & Method | Wall Time | Speedup vs. Naive | NVMe Read | Pruned | Max FP16 Err |
+| Test & Method | Wall Time | Speedup | NVMe / Wire | Pruned | Max FP16 Err |
 |---|---:|---:|---:|---:|---:|
-| **Baseline 1:** Naive Buffered Read → Pageable RAM → GPU | `1,583.5 ms` | `1.0×` | `1,610.6 MB` | `0.0%` | baseline |
-| **Baseline 2:** Exact 3-Way IOCP → Pinned → PCIe → GPU (`0%` skipped) | `1,401.0 ms` | `1.13×` | `1,610.6 MB` | `0.0%` | `0.00e+00` |
-| **GW-Fabric Certified Exact (`eps=1e-3`, RTX 3090)** | **`9.83 ms`** | **`161×`** | **`0.52 MB`** | `99.97%` | **`0.00e+00`** (`cert=2.5e-5`) |
-| **GW-Fabric 2-Bit WHT Sketch (RTX 3090, `0.84 MB` L2 dir)** | **`4.09 ms`** | **`387×`** | **`0.52 MB`** | `99.97%` | **`0.00e+00`** |
-| **GW-Fabric CPU-Only (Ryzen 3900X L3 + IOCP NVMe, ZERO GPU!)** | **`3.04 ms`** | **`522×`** | **`0.52 MB`** | `99.97%` | **`1.53e-05`** |
-| **Adversarial Negative Control (`512 MiB` pure i.i.d. noise, Certified)** | `344.1 ms` vs `354.3 ms` | `1.03×` | `536.9 MB` | **`0.0%`** | **`0.00e+00`** *(safe fallback!)* |
+| **Test 1 (`1.50 GiB` Cold NVMe):** Naive Buffered → Pageable → GPU | `1,589.8 ms` | `1.0×` | `1,610.6 MB` (`1,013 MB/s`) | `0.0%` | baseline |
+| **Test 1:** Persistent Sliding-Window IOCP → GPU (`0%` pruned, `tier=GPU`) | `979.1 ms` | **`1.62×`** | `1,610.6 MB` (`1,645 MB/s`) | `0.0%` | `0.00e+00` |
+| **Test 1:** Auto-Tier 2-Bit WHT (`0.52 MB` → auto-chose **`CPU L3`**) | **`2.86 ms`** | **`555.0×`** | `0.52 MB` | `99.97%` | `1.53e-05` |
+| **Test 1:** Auto-Tier Certified Exact (`eps=1e-3`, auto-chose **`CPU L3`**) | **`3.07 ms`** | **`517.5×`** | `0.52 MB` | `99.97%` | `1.53e-05` (`cert=2.5e-5`) |
+| **Test 2 (`512 MiB` Completely Scrambled Unsorted Stream):** Unbucketed Chronological Dense | `241.7 ms` | `1.0×` | `536.9 MB` (`2,221 MB/s`) | `0.0%` | baseline |
+| **Test 2:** Unbucketed Chronological Certified (scrambled!) | `233.2 ms` | `1.04×` | `536.9 MB` | `0.0%` | `0.00e+00` |
+| **Test 2:** **`GoldwaveBucketIngestor` 64 KB Certified** (`tier=GPU` auto!) | **`9.11 ms`** | **`26.5×`** | **`4.26 MB`** | **`99.21%`** | **`3.81e-06`** |
+| **Test 2:** **`GoldwaveBucketIngestor` 64 KB 2-Bit WHT** (`tier=GPU` auto!) | **`12.29 ms`** | **`19.7×`** | **`4.26 MB`** | **`99.21%`** | **`3.81e-06`** |
+| **Test 3 (`4-Node` TCP Mesh + UDP Discovery):** 4/4 Healthy Peers | `23.99 ms` | — | `13,068 B` wire | `99.77%` | `3.05e-05` |
+| **Test 3 (`4-Node` TCP Mesh):** **Live Peer-2 Kill Mid-Session (3/4 Failover)** | **`10.60 ms`** | — | `9,801 B` wire | `99.77%` | **`3.05e-05`** *(zero hang!)* |
 
-### 3. Live 4-Node Heterogeneous TCP Network Fabric (`2 GPU + 2 CPU-Only Peers`, `1.50 GiB` Total NVMe)
+### 3. Real LLM Cold NVMe Offload (`python bench_nvme_llm.py` — `Qwen/Qwen3-1.7B`, `27,755` Real Tokens)
+*`3.17 GB` (`48,384` k-means++ bucketed 64 KB superblocks) evicted out of VRAM onto cold WD SN550 NVMe (`VRAM: 6.67 GB -> 3.53 GB`, freeing `3.14 GB`; `2-Bit WHT Wave Dir = 1.65 MB`). Every single generated token (starting from token #1) runs strictly off cold unbuffered NVMe + `11 MB` hot VRAM sinks/recent.*
 
-| Mode (4 Live TCP Peers) | Loopback Time | Wire Traffic vs. Raw `1.61 GB` | NVMe Read | Max FP16 Err vs. Exact | Projected `1.2 Gbps` Wi-Fi (`100 MB/s`) |
+| Cold NVMe Decode Mode (`0 GB` Cold KV in VRAM!) | Latency / Speed | Speedup vs. Full NVMe | NVMe Read / Token | Pruned | Buried Needle (`TITANIUM-KESTREL-4917`) |
 |---|---:|---:|---:|---:|---|
-| **4-Node TCP Certified (`eps=1e-3`)** | `22.30 ms` | **`13,068 B` (`123,249×` less!)** | `1.18 MB` (`99.93%` pruned) | `1.53e-05` | `26.4 ms` vs `16.1 s` raw (**`609×`**) |
-| **4-Node TCP 2-Bit WHT Sketch** | `12.02 ms` | **`12,924 B` (`124,622×` less!)** | `1.25 MB` (`99.92%` pruned) | `1.53e-05` | `16.2 ms` vs `16.1 s` raw (**`997×`**) |
+| **Full NVMe Offload (`100%` of 3.17 GB SSD)** | `1,975.2 ms/tok` (`0.51 tok/s`) | `1.00×` | `3,170.9 MB/tok` | `0.0%` | `TITANIUM-KESTREL-491` *(12-tok cap)* |
+| **Goldwave-NVMe (`keep 20%`)** | `623.7 ms/tok` (`1.60 tok/s`) | **`3.17×`** | `631.2 MB/tok` | `80.1%` | **PASS (`TITANIUM-KESTREL-4917`)** |
+| **Goldwave-NVMe (`keep 10%`)** | `452.5 ms/tok` (`2.21 tok/s`) | **`4.37×`** | `323.0 MB/tok` | `89.8%` | **PASS (`TITANIUM-KESTREL-4917`)** |
+| **Goldwave-NVMe (`keep  5%`)** | **`373.5 ms/tok` (`2.68 tok/s`)** | **`5.29×`** | **`161.5 MB/tok`** | **`94.9%`** | **PASS (`TITANIUM-KESTREL-4917`)** |
+| **Goldwave-NVMe (`keep  3%` — Failure Boundary!)** | `341.9 ms/tok` (`2.92 tok/s`) | `5.78×` | `88.1 MB/tok` | `97.2%` | **FAIL** *(hallucinated — honest cliff!)* |
 
 ---
 
 ## Honest Scope & Caveats
-1. **Write-time bucketing matters:** The `161×–522×` NVMe pruning speedups require particles to be routed into semantically coherent `64 KB` superblocks on ingest/flush (which also reduces SSD write amplification). On completely unstructured i.i.d. noise (Regime 2), certified mode safely falls back to `0.0%` pruning with `0.00e+00` error.
-2. **Selectivity scales latency:** The `3–10 ms` timings reflect sharp needle selectivity (`0.03%` active superblocks); broader queries touching `2%–5%` of a `1.5 GiB` store will take `~15–40 ms` (still `40×–100×` faster than full scan).
-3. **Dense IOCP ring batch drain:** In `nvme_iocp.py`, `_read_batch_into_bank` drains each 64-page batch before refilling the IOCP queue (~`1.15–1.52 GB/s` on 0%-pruned scans vs `2.37 GB/s` continuous sliding-window peak measured in `probe_pc_hierarchy.py`). Upgrading to a continuous sliding-window IOCP submission loop removes that drain gap.
-4. **Platform:** Uses Windows `kernel32.dll` IOCP + `FILE_FLAG_NO_BUFFERING`; Linux equivalents (`io_uring` + `O_DIRECT`) map 1-to-1 to `DirectNVMeReader`. Network test ran on real loopback TCP sockets (`127.0.0.1`); Wi-Fi numbers are wire-time projections from exact measured bytes.
+1. **Exact real-LLM pruning cliff (`5%` works, `3%` breaks):** On real `27.8k` `Qwen/Qwen3-1.7B` off cold NVMe, keeping `5%` of bucketed superblocks (`94.9%` of the SSD skipped) recovers the buried passphrase cleanly at `5.29×` speedup; pushing further to `3%` (`97.2%` skipped) drops a needle superblock on a key induction head and hallucinates.
+2. **Per-layer Python overhead on small models:** At `keep 5%` (`161.5 MB/tok` across 28 layers = `5.77 MB/layer`), raw NVMe transfer is only `~80 ms/tok`, while Python per-layer dispatch, GPU→CPU top-k sync, and un-graphed PyTorch forward add `~290 ms/tok` fixed overhead (capping `27.8k` speedup at `5.29×` vs. `19.6×` NVMe byte reduction). On longer contexts (`100k+` tokens) or a C++ runtime, NVMe transfer dominates and wall-clock speedup tracks closer to the byte reduction.
+3. **Pure i.i.d. noise:** On completely unstructured noise with zero semantic correlation, certified mode safely falls back to `0.0%` pruning with `0.00e+00` error (verified in `test_fabric.py`).
+4. **Platform:** Uses Windows `kernel32.dll` IOCP + `FILE_FLAG_NO_BUFFERING`; Linux equivalents (`io_uring` + `O_DIRECT`) map 1-to-1 to `DirectNVMeReader`.
 
 ---
 
 ## Reproducing Locally (Windows + CUDA GPU)
 
 ```sh
-# 1. Fast unit & 2-node TCP smoke test (~3s, creates & deletes tiny 16 MB temp files)
+# 1. Fast v2 parity, online bucketer, UDP discovery & live failover test (~5s, auto-cleans 16 MB temp files)
 python goldwave-fabric/test_fabric.py
 
 # 2. Measure your own PC's CPU L3, DDR4, PCIe, and direct NVMe rooflines (1 GiB temp file, auto-deleted)
 python goldwave-fabric/probe_pc_hierarchy.py
 
-# 3. Full 1.50 GiB cold NVMe + adversarial negative control + 4-node heterogeneous TCP benchmark
+# 3. Full 1.50 GiB cold NVMe + 512 MiB scrambled online bucketer + 4-node failover benchmark
 python goldwave-fabric/bench_fabric.py
+
+# 4. Real 28k-token Qwen/Qwen3-1.7B 3.2 GiB cold NVMe offload & needle retrieval proof (requires transformers)
+python goldwave-fabric/bench_nvme_llm.py
 ```

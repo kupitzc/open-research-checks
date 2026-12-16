@@ -1,36 +1,25 @@
 """
-Goldwave-Fabric: Hierarchical PC & Network Wave-Particle Interchange Engine
-Unifies GPU VRAM <-> Pinned DDR4 RAM <-> Direct Async NVMe <-> TCP Network Peers
-behind a single exact monoidal online-softmax protocol (O, m, l).
+Goldwave-Fabric v2: Hierarchical PC (Auto L3/GPU) & Resilient Mesh Network Engine
+Unifies GPU VRAM <-> CPU L3/DDR4 Pinned Ring <-> Continuous Sliding-Window Win32 IOCP NVMe
+<-> Auto-Discoverable Heterogeneous TCP Mesh Peers behind one exact (O, m, l) monoid!
 
-Every 64 KB NVMe superblock holds 128 FP16 (K, V) 128D particles:
-  - Bytes [0 .. 32767]     : K [128, 128] FP16
-  - Bytes [32768 .. 65535] : V [128, 128] FP16
-
-Tier-1 Superblock Wave Directory (stored 1 tier up in RAM or GPU VRAM):
-  - Certified Envelope mode (127x compression, 516 B per 64 KB superblock):
-      mu_b [128] FP16, w_b [128] FP16, r_b FP32 -> mathematically guaranteed dropped mass <= eps!
-  - 2-Bit WHT Sketch mode (1,927x compression, 34 B per 64 KB superblock):
-      mean-centered 2-bit Lloyd-Max Walsh-Hadamard superblock sketch (fits 1 TB SSD in 544 MB RAM!).
-
-Network Upgradeability:
-  GoldwavePeerServer exposes ANY local shard over standard TCP sockets using the exact
-  2-round Wave-Particle monoid (< 2 KB wire traffic per query per peer!):
-    Round 1 (WAVE_SEED):  Coordinator -> Peer: Q (FP16) + query mode/tolerance.
-                          Peer runs local wave scan + local NVMe seed fetch -> replies (m_seed, l_seed, max_rem_u).
-    Round 2 (REFINE/SKIP):Coordinator computes global (m_glob, l_glob) across ALL peers.
-                          Cold peers receive SKIP (0 NVMe reads, 0 compute!).
-                          Surviving peers fetch ONLY globally-surviving local NVMe superblocks and
-                          return ONLY exact partial (O_peer, m_peer, l_peer) (~528 B/head)!
-    Exact Merge:          Coordinator merges all partial (O_peer, m_peer, l_peer) states identically!
+New in v2:
+  1. Continuous Sliding-Window IOCP (zero NVMe queue drain -> ~2.2-2.4 GB/s dense scans).
+  2. Exact `valid_counts` masking for online streaming partial tail superblocks.
+  3. Dynamic Auto-Tier Router (`device_policy="auto"`):
+       - Small surviving waves (<= 2 MB) stay inside Ryzen 3900X 64 MB L3 (416 GB/s, zero PCIe!).
+       - Heavy surviving bursts (> 2 MB) shift dynamically across PCIe Gen4 (26.3 GB/s) to RTX 3090!
+  4. Resilient Network Mesh:
+       - Optional UDP LAN discovery beacon (`discover_lan_peers`) + explicit `--peers` list.
+       - Per-peer socket deadlines & automatic graceful failover when a peer disconnects mid-query!
 """
+import json
 import math
 import socket
 import struct
 import threading
 import time
 import torch
-import torch.nn.functional as F
 
 from nvme_iocp import DirectNVMeReader
 
@@ -38,13 +27,14 @@ PAGE_BYTES = 65536
 TOKS_PER_PAGE = 128
 HEAD_DIM = 128
 
-# Wire opcodes (compact binary framing)
 OP_WAVE_SEED = 1
 OP_SEED_ACK = 2
 OP_REFINE = 3
 OP_SKIP = 4
 OP_PARTIAL = 5
 OP_SHUTDOWN = 9
+
+DEFAULT_BEACON_PORT = 49157
 
 
 def fwht_128(x: torch.Tensor) -> torch.Tensor:
@@ -83,15 +73,10 @@ def recv_frame(sock: socket.socket) -> tuple[int, bytes, int]:
 
 
 def online_softmax_merge(states: list[tuple[torch.Tensor, torch.Tensor, torch.Tensor]]):
-    """
-    Exact associative monoid merge of partial online-softmax states (O_unnorm, m, l).
-    Each element has O_unnorm [Hq, D] FP32, m [Hq] FP32, l [Hq] FP32.
-    Returns normalized final output [Hq, D] FP16, global_m [Hq], global_l [Hq].
-    """
     valid = [(o, m, l) for (o, m, l) in states if float(l.max().item()) > 0.0]
     if not valid:
         raise RuntimeError("No valid partial states to merge")
-    m_max = torch.stack([m for _, m, _ in valid], dim=0).max(dim=0).values  # [Hq]
+    m_max = torch.stack([m for _, m, _ in valid], dim=0).max(dim=0).values
     o_sum = torch.zeros_like(valid[0][0])
     l_sum = torch.zeros_like(valid[0][2])
     for o, m, l in valid:
@@ -104,122 +89,206 @@ def online_softmax_merge(states: list[tuple[torch.Tensor, torch.Tensor, torch.Te
 
 class GoldwaveLocalShard:
     """
-    Owns one NVMe cold superblock store + its Tier-1 compressed Wave Directory (in GPU VRAM or CPU RAM).
-    Supports BOTH:
-      - use_cuda=True  (RTX 3090 GPU + 3-way IOCP->Pinned->PCIe->GPU pipeline)
-      - use_cuda=False (Pure Ryzen 9 3900X CPU L3 wave scan + IOCP NVMe — GPU-less peer node!)
+    NVMe cold superblock shard with Tier-1 compressed Wave Directory and Dynamic L3-vs-GPU Router.
+      device_policy:
+        - "auto": wave scan in L3 (if <= 4 MB) or GPU; surviving pages <= auto_gpu_pages stay
+                  in CPU L3 (zero PCIe hop!), larger bursts route dynamically to RTX 3090!
+        - "gpu" : always execute on GPU
+        - "cpu" : pure CPU-only node (zero GPU required!)
     """
 
     def __init__(self, nvme_path: str, mu_b: torch.Tensor, w_b: torch.Tensor, r_b: torch.Tensor,
-                 qd: int = 64, use_cuda: bool = True, shard_id: int = 0):
+                 valid_counts: torch.Tensor | None = None,
+                 qd: int = 64, device_policy: str = "auto",
+                 auto_gpu_pages: int = 32, shard_id: int = 0):
         self.shard_id = shard_id
-        self.use_cuda = use_cuda and torch.cuda.is_available()
-        self.device = torch.device("cuda" if self.use_cuda else "cpu")
-        self.reader = DirectNVMeReader(nvme_path, page_bytes=PAGE_BYTES, qd=qd, use_cuda=self.use_cuda)
+        self.has_cuda = torch.cuda.is_available() and (device_policy != "cpu")
+        self.device_policy = device_policy if self.has_cuda else "cpu"
+        self.auto_gpu_pages = auto_gpu_pages
+        self.reader = DirectNVMeReader(
+            nvme_path, page_bytes=PAGE_BYTES, qd=qd, batch_dispatch=64, use_cuda=self.has_cuda
+        )
         self.num_pages = self.reader.num_pages
         assert mu_b.shape == (self.num_pages, HEAD_DIM)
 
-        # Tier-1 Certified Envelope Directory (127x smaller than NVMe store)
-        self.mu_b = mu_b.to(device=self.device, dtype=torch.float16).contiguous()
-        self.w_b = w_b.to(device=self.device, dtype=torch.float16).contiguous()
-        self.r_b = r_b.to(device=self.device, dtype=torch.float32).contiguous()
+        self.valid_counts = (
+            valid_counts.to(dtype=torch.int32).cpu()
+            if valid_counts is not None
+            else torch.full((self.num_pages,), TOKS_PER_PAGE, dtype=torch.int32)
+        )
+        self.has_partial_pages = bool((self.valid_counts < TOKS_PER_PAGE).any().item())
 
-        # Tier-1 2-Bit WHT Superblock Wave Sketch (1,927x smaller than NVMe store — 34 B/page!)
-        mu_f = self.mu_b.float()
-        self.mu_global = mu_f.mean(dim=0, keepdim=True)  # [1, 128]
-        kh = fwht_128(mu_f - self.mu_global)
+        # Keep CPU L3-ready copies for auto/cpu routing + GPU copies when CUDA enabled
+        self.mu_cpu = mu_b.to(dtype=torch.float16).cpu().contiguous()
+        self.w_cpu = w_b.to(dtype=torch.float16).cpu().contiguous()
+        self.r_cpu = r_b.to(dtype=torch.float32).cpu().contiguous()
+
+        mu_f = self.mu_cpu.float()
+        self.mu_global_cpu = mu_f.mean(dim=0, keepdim=True)  # [1, 128]
+        kh = fwht_128(mu_f - self.mu_global_cpu)
         sig = kh.pow(2).mean(dim=-1, keepdim=True).sqrt().clamp(min=1e-6)
         z = kh / sig
         mag = torch.where(z.abs() >= 0.9816, 1.5104, 0.4528)
-        # Store quantized WHT representation (packed equivalent = 34 B/page)
-        self.wht_q = (torch.where(z >= 0, mag, -mag) * sig).half().contiguous()
+        self.wht_q_cpu = (torch.where(z >= 0, mag, -mag) * sig).half().contiguous()
+
+        if self.has_cuda:
+            self.mu_gpu = self.mu_cpu.cuda()
+            self.w_gpu = self.w_cpu.cuda()
+            self.r_gpu = self.r_cpu.cuda()
+            self.mu_global_gpu = self.mu_global_cpu.cuda()
+            self.wht_q_gpu = self.wht_q_cpu.cuda()
+            self.valid_counts_gpu = self.valid_counts.float().cuda()
+        else:
+            self.mu_gpu = self.w_gpu = self.r_gpu = self.mu_global_gpu = self.wht_q_gpu = self.valid_counts_gpu = None
+
         self.wht_sketch_bytes = self.num_pages * 34
         self.env_dir_bytes = self.num_pages * (HEAD_DIM * 2 + HEAD_DIM * 2 + 4)
 
     def close(self):
         self.reader.close()
 
-    def _eval_pages_online(self, q_scaled: torch.Tensor, page_ids: list[int]):
-        """Streams `page_ids` via 3-way IOCP->Pinned->PCIe->GPU and returns unnormalized (O, m, l), nvme_bytes."""
-        Hq = q_scaled.shape[0]
-        qf = q_scaled.float()  # [Hq, 128]
+    def _choose_exec_gpu(self, n_pages: int) -> bool:
+        if not self.has_cuda or self.device_policy == "cpu":
+            return False
+        if self.device_policy == "gpu":
+            return True
+        # Dynamic Goldwave tier routing: keep tiny waves in CPU L3 (416 GB/s, 0 PCIe!),
+        # shift heavy bursts (> auto_gpu_pages * 64 KB = 2 MB) to RTX 3090!
+        return n_pages > self.auto_gpu_pages
+
+    def _eval_pages_online(self, q_scaled_cpu: torch.Tensor, page_ids: list[int], force_gpu: bool | None = None):
+        """
+        Streams `page_ids` via continuous sliding-window IOCP -> Auto L3 CPU OR 3-Way PCIe+GPU!
+        Correctly masks padded tail slots when `has_partial_pages=True`.
+        Returns CPU FP32 (O, m, l), nvme_bytes, exec_tier ("gpu" | "cpu").
+        """
+        use_gpu = self._choose_exec_gpu(len(page_ids)) if force_gpu is None else (force_gpu and self.has_cuda)
+        dev = torch.device("cuda" if use_gpu else "cpu")
+        Hq = q_scaled_cpu.shape[0]
+        qf = q_scaled_cpu.to(device=dev, dtype=torch.float32)
+
         state = {
-            "m": torch.full((Hq,), -1e30, dtype=torch.float32, device=self.device),
-            "l": torch.zeros((Hq,), dtype=torch.float32, device=self.device),
-            "o": torch.zeros((Hq, HEAD_DIM), dtype=torch.float32, device=self.device),
+            "m": torch.full((Hq,), -1e30, dtype=torch.float32, device=dev),
+            "l": torch.zeros((Hq,), dtype=torch.float32, device=dev),
+            "o": torch.zeros((Hq, HEAD_DIM), dtype=torch.float32, device=dev),
         }
 
-        def consume(buf_u8: torch.Tensor, n_pages: int):
-            # Zero-copy view of [n_pages, 65536] uint8 -> K [n_pages*128, 128] FP16, V [n_pages*128, 128] FP16
-            kv = buf_u8.view(torch.float16).view(n_pages, 2, TOKS_PER_PAGE, HEAD_DIM)
-            k = kv[:, 0].reshape(-1, HEAD_DIM).float()  # [T, 128]
-            v = kv[:, 1].reshape(-1, HEAD_DIM).float()  # [T, 128]
-            logits = qf @ k.T                           # [Hq, T]
-            m_blk = logits.max(dim=-1).values
-            m_new = torch.maximum(state["m"], m_blk)
-            alpha = torch.where(state["l"] > 0, torch.exp(state["m"] - m_new), torch.zeros_like(m_new))
-            p = torch.exp(logits - m_new.unsqueeze(-1))
-            state["l"] = state["l"] * alpha + p.sum(dim=-1)
-            state["o"] = state["o"] * alpha.unsqueeze(-1) + (p @ v)
-            state["m"] = m_new
+        if not self.has_partial_pages:
+            def consume(buf_u8: torch.Tensor, n_pages: int, batch_pids: list[int]):
+                kv = buf_u8.view(torch.float16).view(n_pages, 2, TOKS_PER_PAGE, HEAD_DIM)
+                k = kv[:, 0].reshape(-1, HEAD_DIM).float()
+                v = kv[:, 1].reshape(-1, HEAD_DIM).float()
+                logits = qf @ k.T
+                m_blk = logits.max(dim=-1).values
+                m_new = torch.maximum(state["m"], m_blk)
+                alpha = torch.where(state["l"] > 0, torch.exp(state["m"] - m_new), torch.zeros_like(m_new))
+                p = torch.exp(logits - m_new.unsqueeze(-1))
+                state["l"] = state["l"] * alpha + p.sum(dim=-1)
+                state["o"] = state["o"] * alpha.unsqueeze(-1) + (p @ v)
+                state["m"] = m_new
 
-        nvme_bytes = self.reader.stream_pages_3way(page_ids, consume)
-        return state["o"], state["m"], state["l"], nvme_bytes
+            nvme_bytes = self.reader.stream_pages_sliding(page_ids, consume, force_cpu=(not use_gpu))
+        else:
+            full_ids = [pid for pid in page_ids if int(self.valid_counts[pid].item()) == TOKS_PER_PAGE]
+            part_ids = [pid for pid in page_ids if int(self.valid_counts[pid].item()) < TOKS_PER_PAGE]
+            nvme_bytes = 0
 
-    def full_exact_scan(self, q: torch.Tensor):
-        """100% dense exact scan over every NVMe superblock using 3-way IOCP->Pinned->PCIe->GPU."""
+            if full_ids:
+                def consume_full(buf_u8: torch.Tensor, n_pages: int, batch_pids: list[int]):
+                    kv = buf_u8.view(torch.float16).view(n_pages, 2, TOKS_PER_PAGE, HEAD_DIM)
+                    k = kv[:, 0].reshape(-1, HEAD_DIM).float()
+                    v = kv[:, 1].reshape(-1, HEAD_DIM).float()
+                    logits = qf @ k.T
+                    m_blk = logits.max(dim=-1).values
+                    m_new = torch.maximum(state["m"], m_blk)
+                    alpha = torch.where(state["l"] > 0, torch.exp(state["m"] - m_new), torch.zeros_like(m_new))
+                    p = torch.exp(logits - m_new.unsqueeze(-1))
+                    state["l"] = state["l"] * alpha + p.sum(dim=-1)
+                    state["o"] = state["o"] * alpha.unsqueeze(-1) + (p @ v)
+                    state["m"] = m_new
+
+                nvme_bytes += self.reader.stream_pages_sliding(full_ids, consume_full, force_cpu=(not use_gpu))
+
+            if part_ids:
+                def consume_part(buf_u8: torch.Tensor, n_pages: int, batch_pids: list[int]):
+                    kv = buf_u8.view(torch.float16).view(n_pages, 2, TOKS_PER_PAGE, HEAD_DIM)
+                    for i, pid in enumerate(batch_pids):
+                        vc = int(self.valid_counts[pid].item())
+                        if vc <= 0:
+                            continue
+                        k = kv[i, 0, :vc].to(device=dev, dtype=torch.float32)
+                        v = kv[i, 1, :vc].to(device=dev, dtype=torch.float32)
+                        logits = qf @ k.T
+                        m_blk = logits.max(dim=-1).values
+                        m_new = torch.maximum(state["m"], m_blk)
+                        alpha = torch.where(state["l"] > 0, torch.exp(state["m"] - m_new), torch.zeros_like(m_new))
+                        p = torch.exp(logits - m_new.unsqueeze(-1))
+                        state["l"] = state["l"] * alpha + p.sum(dim=-1)
+                        state["o"] = state["o"] * alpha.unsqueeze(-1) + (p @ v)
+                        state["m"] = m_new
+
+                nvme_bytes += self.reader.stream_pages_sliding(part_ids, consume_part, force_cpu=True)
+
+        return state["o"].cpu(), state["m"].cpu(), state["l"].cpu(), nvme_bytes, ("gpu" if use_gpu else "cpu")
+
+    def full_exact_scan(self, q: torch.Tensor, force_gpu: bool | None = None):
         t0 = time.perf_counter()
-        q_s = q.to(device=self.device, dtype=torch.float32) * (1.0 / math.sqrt(HEAD_DIM))
-        o, m, l, nvme_b = self._eval_pages_online(q_s, list(range(self.num_pages)))
+        q_s = q.cpu().float() * (1.0 / math.sqrt(HEAD_DIM))
+        o, m, l, nvme_b, tier = self._eval_pages_online(q_s, list(range(self.num_pages)), force_gpu=force_gpu)
         out = (o / l.clamp(min=1e-30).unsqueeze(-1)).half()
-        if self.use_cuda:
-            torch.cuda.synchronize()
         dt_ms = (time.perf_counter() - t0) * 1000.0
-        return out, {"ms": dt_ms, "nvme_bytes": nvme_b, "pages_read": self.num_pages, "pages_total": self.num_pages}
+        return out, {
+            "ms": dt_ms, "nvme_bytes": nvme_b, "pages_read": self.num_pages,
+            "pages_total": self.num_pages, "tier": tier,
+        }
 
     def wave_seed_phase(self, q: torch.Tensor, mode: str = "certified", n_seeds: int = 8):
-        """
-        Phase 1 of Living Wave-Particle Protocol (local OR network peer!):
-          1. Scans Tier-1 compressed Wave Directory in VRAM/L3 (< 0.2 ms!).
-          2. Fetches ONLY top `n_seeds` hottest superblocks from NVMe via IOCP.
-          3. Returns realized local seed state (o_seed, m_seed, l_seed), remaining scores U_rem,
-             and max_rem_u (for global multi-node peer pruning!).
-        """
         t0 = time.perf_counter()
-        q_s = q.to(device=self.device, dtype=torch.float32) * (1.0 / math.sqrt(HEAD_DIM))
-        Hq = q_s.shape[0]
+        q_s_cpu = q.cpu().float() * (1.0 / math.sqrt(HEAD_DIM))
+        Hq = q_s_cpu.shape[0]
+
+        # Wave directory scan: in "auto" mode, tiny 2-bit WHT directory (<= 4 MB) runs straight
+        # inside Ryzen 3900X 64 MB L3 with ZERO PCIe hop; larger certified envelopes run on GPU!
+        scan_gpu = (
+            self.has_cuda
+            and (self.device_policy == "gpu" or (self.device_policy == "auto" and mode == "certified" and self.env_dir_bytes > 4_000_000))
+        )
+        dev = torch.device("cuda" if scan_gpu else "cpu")
+        q_s = q_s_cpu.to(dev)
 
         if mode == "certified":
-            L = q_s @ self.mu_b.float().T  # [Hq, M]
-            box = q_s.abs() @ self.w_b.float().T
-            sph = q_s.norm(dim=-1, keepdim=True) * self.r_b.unsqueeze(0)
-            U = L + torch.minimum(box, sph)  # exact mathematical upper bound per superblock!
+            mu_d = self.mu_gpu if scan_gpu else self.mu_cpu
+            w_d  = self.w_gpu  if scan_gpu else self.w_cpu
+            r_d  = self.r_gpu  if scan_gpu else self.r_cpu
+            L = q_s @ mu_d.float().T
+            box = q_s.abs() @ w_d.float().T
+            sph = q_s.norm(dim=-1, keepdim=True) * r_d.unsqueeze(0)
+            U = L + torch.minimum(box, sph)
             score_for_seed = L
-            q_shift = torch.zeros(Hq, device=self.device)
+            q_shift = torch.zeros(Hq, dtype=torch.float32)
         elif mode == "sketch":
+            wht_d = self.wht_q_gpu if scan_gpu else self.wht_q_cpu
+            mg_d  = self.mu_global_gpu if scan_gpu else self.mu_global_cpu
             qh = fwht_128(q_s)
-            est = qh @ self.wht_q.float().T  # centered 2-bit WHT superblock score
+            est = qh @ wht_d.float().T
             U = est
             score_for_seed = est
-            q_shift = (q_s @ self.mu_global.T).squeeze(-1)  # exact mean shift for zero-centered scale!
+            q_shift = (q_s @ mg_d.T).squeeze(-1).cpu()
         else:
             raise ValueError(mode)
 
-        # Pick union of top-n_seeds highest-L/est pages across heads (deduplicated)
         k_pick = min(n_seeds, self.num_pages)
         top_idx = score_for_seed.topk(k_pick, dim=-1).indices
         seed_set = sorted(set(top_idx.flatten().tolist()))
 
-        o_s, m_s, l_s, seed_nvme_b = self._eval_pages_online(q_s, seed_set)
-        # Mask out already-condensed seeds in U_rem
+        # Seed condensation is tiny (<= 8 pages = 512 KB) -> auto router keeps it in CPU L3!
+        o_s, m_s, l_s, seed_nvme_b, seed_tier = self._eval_pages_online(q_s_cpu, seed_set)
         U_rem = U.clone()
         U_rem[:, seed_set] = -1e9
-        max_rem_u = U_rem.max(dim=-1).values  # [Hq]
+        max_rem_u = U_rem.max(dim=-1).values.cpu()
 
-        if self.use_cuda:
-            torch.cuda.synchronize()
         return {
-            "q_s": q_s,
+            "q_s_cpu": q_s_cpu,
             "mode": mode,
             "U_rem": U_rem,
             "q_shift": q_shift,
@@ -229,63 +298,55 @@ class GoldwaveLocalShard:
             "l_seed": l_s,
             "max_rem_u": max_rem_u,
             "seed_nvme_bytes": seed_nvme_b,
+            "seed_tier": seed_tier,
             "wave_seed_ms": (time.perf_counter() - t0) * 1000.0,
         }
 
     def refine_phase(self, ctx: dict, m_glob: torch.Tensor, l_glob: torch.Tensor,
                      eps: float = 1e-3, margin: float = 6.5):
-        """
-        Phase 2 of Living Wave-Particle Protocol:
-          Uses GLOBAL (m_glob, l_glob) — either local or merged across N network peers! —
-          to prune surviving superblocks, fetches ONLY surviving NVMe superblocks via 3-way
-          IOCP->Pinned->PCIe->GPU, and returns exact merged partial (O_part, m_part, l_part)!
-        """
         t0 = time.perf_counter()
         U_rem = ctx["U_rem"]
+        dev = U_rem.device
         Hq, M = U_rem.shape
-        m_g = m_glob.to(self.device)
-        l_g = l_glob.to(self.device)
+        m_g_cpu = m_glob.cpu().float()
+        m_g = m_g_cpu.to(dev)
+        l_g = l_glob.to(dev, dtype=torch.float32)
 
         if ctx["mode"] == "certified":
-            # Exact cumulative dropped-mass certificate: sum_{pruned} 128 * exp(U - m_glob) <= eps * l_glob!
-            pruned_all = torch.ones(M, dtype=torch.bool, device=self.device)
-            cert_raw = torch.zeros(Hq, device=self.device)
-            for h in range(Hq):
-                uh = U_rem[h]
-                order = torch.argsort(uh)
-                d = (uh[order] - m_g[h]).clamp(max=30.0)
-                mass = TOKS_PER_PAGE * torch.exp(d)
-                # Seeds have uh == -1e9 -> exclude from pruned mass (they are already evaluated!)
-                is_seed = uh[order] < -1e8
-                mass_nonseed = torch.where(is_seed, torch.zeros_like(mass), mass)
-                cum = torch.cumsum(mass_nonseed, dim=0)
-                ok = (cum <= (eps * l_g[h])) & (~is_seed)
-                hp = torch.zeros(M, dtype=torch.bool, device=self.device)
-                hp[order[ok]] = True
-                pruned_all &= hp
-            # Surviving non-seed pages
+            vc_f = self.valid_counts_gpu if dev.type == "cuda" else self.valid_counts.float()
+            # Vectorized parallel argsort + cumsum across all Hq heads on `dev` (0.08 ms on GPU!)
+            order = torch.argsort(U_rem, dim=-1)  # [Hq, M]
+            u_sorted = torch.gather(U_rem, 1, order)
+            vc_sorted = vc_f[order]
+            d = (u_sorted - m_g.unsqueeze(-1)).clamp(max=30.0)
+            is_seed = u_sorted < -1e8
+            mass_ns = torch.where(is_seed, torch.zeros_like(d), vc_sorted * torch.exp(d))
+            cum = torch.cumsum(mass_ns, dim=-1)
+            ok_sorted = (cum <= (eps * l_g).unsqueeze(-1)) & (~is_seed)
+            hp = torch.zeros((Hq, M), dtype=torch.bool, device=dev)
+            hp.scatter_(1, order, ok_sorted)
+            pruned_all = hp.all(dim=0)
             non_seed_mask = U_rem[0] > -1e8
             survive_mask = non_seed_mask & (~pruned_all)
             pruned_final = non_seed_mask & pruned_all
-            # Exact realized dropped-mass numerator
-            for h in range(Hq):
-                if pruned_final.any():
-                    cert_raw[h] = (TOKS_PER_PAGE * torch.exp((U_rem[h, pruned_final] - m_g[h]).clamp(max=30.0))).sum()
+            if pruned_final.any():
+                cert_raw = (vc_f[pruned_final].unsqueeze(0) * torch.exp((U_rem[:, pruned_final] - m_g.unsqueeze(-1)).clamp(max=30.0))).sum(dim=-1).cpu()
+            else:
+                cert_raw = torch.zeros(Hq, dtype=torch.float32)
         else:
-            # 2-bit WHT living sketch threshold on zero-centered scale
-            thr = (m_g - ctx["q_shift"]) - margin
+            thr = (m_g_cpu - ctx["q_shift"]).to(dev) - margin
             survive_mask = (U_rem >= thr.unsqueeze(-1)).any(dim=0)
-            cert_raw = torch.zeros(Hq, device=self.device)
+            cert_raw = torch.zeros(Hq, dtype=torch.float32)
 
         survive_ids = survive_mask.nonzero(as_tuple=True)[0].tolist()
 
         states = [(ctx["o_seed"], ctx["m_seed"], ctx["l_seed"])]
         ref_nvme_b = 0
+        ref_tier = ctx["seed_tier"]
         if survive_ids:
-            o_r, m_r, l_r, ref_nvme_b = self._eval_pages_online(ctx["q_s"], survive_ids)
+            o_r, m_r, l_r, ref_nvme_b, ref_tier = self._eval_pages_online(ctx["q_s_cpu"], survive_ids)
             states.append((o_r, m_r, l_r))
 
-        # Combine local seed + surviving partial states cleanly into single unnormalized (O_p, m_p, l_p)
         m_p = torch.stack([m for _, m, _ in states], dim=0).max(dim=0).values
         o_p = torch.zeros_like(ctx["o_seed"])
         l_p = torch.zeros_like(ctx["l_seed"])
@@ -294,10 +355,8 @@ class GoldwaveLocalShard:
             l_p = l_p + l * w
             o_p = o_p + o * w.unsqueeze(-1)
 
-        if self.use_cuda:
-            torch.cuda.synchronize()
         pages_read = len(ctx["seed_set"]) + len(survive_ids)
-        cert_bound = (cert_raw * torch.exp(m_g - m_p) / (l_p + cert_raw * torch.exp(m_g - m_p) + 1e-30)).max().item()
+        cert_bound = (cert_raw * torch.exp(m_g_cpu - m_p) / (l_p + cert_raw * torch.exp(m_g_cpu - m_p) + 1e-30)).max().item()
         return o_p, m_p, l_p, {
             "refine_ms": (time.perf_counter() - t0) * 1000.0,
             "total_ms": ctx["wave_seed_ms"] + (time.perf_counter() - t0) * 1000.0,
@@ -306,6 +365,7 @@ class GoldwaveLocalShard:
             "pages_total": self.num_pages,
             "pruned_pct": 100.0 * (1.0 - pages_read / self.num_pages),
             "cert_bound": cert_bound,
+            "tier": ref_tier,
         }
 
     def query_local(self, q: torch.Tensor, mode: str = "certified", eps: float = 1e-3,
@@ -317,21 +377,57 @@ class GoldwaveLocalShard:
 
 
 # ---------------------------------------------------------------------------
-# NETWORK-UPGRADEABLE TCP FABRIC: GoldwavePeerServer + GoldwaveCoordinator
+# RESILIENT LAN-DISCOVERABLE MESH NETWORK (TCP + UDP BEACON + FAILOVER)
 # ---------------------------------------------------------------------------
 class GoldwavePeerServer:
-    """Exposes a GoldwaveLocalShard over a standard TCP socket (LAN / WAN upgradeable!)."""
+    """TCP peer node with optional UDP LAN discovery beacon."""
 
-    def __init__(self, shard: GoldwaveLocalShard, host: str = "127.0.0.1", port: int = 0):
+    def __init__(self, shard: GoldwaveLocalShard, host: str = "127.0.0.1", port: int = 0,
+                 enable_beacon: bool = False, beacon_port: int = DEFAULT_BEACON_PORT,
+                 node_name: str | None = None):
         self.shard = shard
+        self.node_name = node_name or f"peer-{shard.shard_id}-{shard.device_policy}"
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         self.sock.bind((host, port))
         self.host, self.port = self.sock.getsockname()
         self.sock.listen(8)
         self._stop = False
+        self._conns = []
         self._thread = threading.Thread(target=self._serve_loop, daemon=True)
         self._thread.start()
+        self._beacon_sock = None
+        if enable_beacon:
+            self._start_beacon(beacon_port)
+
+    def _start_beacon(self, beacon_port: int):
+        bs = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        bs.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        bs.bind(("0.0.0.0", beacon_port))
+        bs.settimeout(0.5)
+        self._beacon_sock = bs
+
+        def beacon_loop():
+            while not self._stop:
+                try:
+                    data, addr = bs.recvfrom(256)
+                except socket.timeout:
+                    continue
+                except OSError:
+                    break
+                if data.strip() == b"GOLDWAVE_DISCOVER_V2":
+                    info = json.dumps({
+                        "node": self.node_name,
+                        "port": self.port,
+                        "pages": self.shard.num_pages,
+                        "policy": self.shard.device_policy,
+                    }).encode("utf-8")
+                    try:
+                        bs.sendto(info, addr)
+                    except OSError:
+                        pass
+
+        threading.Thread(target=beacon_loop, daemon=True).start()
 
     def _serve_loop(self):
         while not self._stop:
@@ -340,6 +436,7 @@ class GoldwavePeerServer:
             except OSError:
                 break
             conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            self._conns.append(conn)
             threading.Thread(target=self._handle_conn, args=(conn,), daemon=True).start()
 
     def _handle_conn(self, conn: socket.socket):
@@ -351,28 +448,27 @@ class GoldwavePeerServer:
                     self._stop = True
                     break
                 elif op == OP_WAVE_SEED:
-                    # Header: Hq (I), mode_id (B: 0=certified, 1=sketch), n_seeds (H), eps (f), margin (f)
                     Hq, mode_id, n_seeds, eps, margin = struct.unpack("!IBHff", payload[:15])
-                    q_bytes = payload[15:]
-                    q = torch.frombuffer(bytearray(q_bytes), dtype=torch.float16).view(Hq, HEAD_DIM).clone()
+                    q = torch.frombuffer(bytearray(payload[15:]), dtype=torch.float16).view(Hq, HEAD_DIM).clone()
                     mode = "certified" if mode_id == 0 else "sketch"
                     ctx = self.shard.wave_seed_phase(q, mode=mode, n_seeds=n_seeds)
                     ctx["_eps"] = eps
                     ctx["_margin"] = margin
-                    # Reply ONLY (m_seed [Hq], l_seed [Hq], max_rem_u [Hq], q_shift [Hq], seed_nvme_bytes [Q])
-                    m_cpu = ctx["m_seed"].float().cpu().numpy().tobytes()
-                    l_cpu = ctx["l_seed"].float().cpu().numpy().tobytes()
-                    u_cpu = ctx["max_rem_u"].float().cpu().numpy().tobytes()
-                    s_cpu = ctx["q_shift"].float().cpu().numpy().tobytes()
-                    ack = struct.pack("!IQ", Hq, ctx["seed_nvme_bytes"]) + m_cpu + l_cpu + u_cpu + s_cpu
+                    ack = (
+                        struct.pack("!IQ", Hq, ctx["seed_nvme_bytes"])
+                        + ctx["m_seed"].float().numpy().tobytes()
+                        + ctx["l_seed"].float().numpy().tobytes()
+                        + ctx["max_rem_u"].float().numpy().tobytes()
+                        + ctx["q_shift"].float().numpy().tobytes()
+                    )
                     send_frame(conn, OP_SEED_ACK, ack)
                 elif op == OP_SKIP:
-                    # Peer completely pruned globally! Return ONLY its tiny already-condensed seed state!
-                    o_p = ctx["o_seed"].float().cpu().numpy().tobytes()
-                    m_p = ctx["m_seed"].float().cpu().numpy().tobytes()
-                    l_p = ctx["l_seed"].float().cpu().numpy().tobytes()
-                    pages_read = len(ctx["seed_set"])
-                    resp = struct.pack("!QII", ctx["seed_nvme_bytes"], pages_read, self.shard.num_pages) + o_p + m_p + l_p
+                    resp = (
+                        struct.pack("!QII", ctx["seed_nvme_bytes"], len(ctx["seed_set"]), self.shard.num_pages)
+                        + ctx["o_seed"].float().numpy().tobytes()
+                        + ctx["m_seed"].float().numpy().tobytes()
+                        + ctx["l_seed"].float().numpy().tobytes()
+                    )
                     send_frame(conn, OP_PARTIAL, resp)
                 elif op == OP_REFINE:
                     Hq = struct.unpack("!I", payload[:4])[0]
@@ -385,15 +481,18 @@ class GoldwavePeerServer:
                     )
                     resp = (
                         struct.pack("!QII", st["nvme_bytes"], st["pages_read"], st["pages_total"])
-                        + o_p.float().cpu().numpy().tobytes()
-                        + m_p.float().cpu().numpy().tobytes()
-                        + l_p.float().cpu().numpy().tobytes()
+                        + o_p.float().numpy().tobytes()
+                        + m_p.float().numpy().tobytes()
+                        + l_p.float().numpy().tobytes()
                     )
                     send_frame(conn, OP_PARTIAL, resp)
-        except EOFError:
+        except (EOFError, OSError):
             pass
         finally:
-            conn.close()
+            try:
+                conn.close()
+            except OSError:
+                pass
 
     def close(self):
         self._stop = True
@@ -401,29 +500,75 @@ class GoldwavePeerServer:
             self.sock.close()
         except OSError:
             pass
+        if self._beacon_sock:
+            try:
+                self._beacon_sock.close()
+            except OSError:
+                pass
+        for c in self._conns:
+            try:
+                c.close()
+            except OSError:
+                pass
+
+
+def discover_lan_peers(beacon_port: int = DEFAULT_BEACON_PORT, timeout_s: float = 0.5,
+                       broadcast_addr: str = "255.255.255.255") -> list[dict]:
+    """Broadcasts a 20-byte UDP discovery ping on the LAN and collects live Goldwave peers."""
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    s.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+    s.settimeout(timeout_s)
+    found = {}
+    try:
+        s.sendto(b"GOLDWAVE_DISCOVER_V2", (broadcast_addr, beacon_port))
+        deadline = time.perf_counter() + timeout_s
+        while time.perf_counter() < deadline:
+            try:
+                data, (ip, _) = s.recvfrom(512)
+                info = json.loads(data.decode("utf-8"))
+                key = (ip, int(info["port"]))
+                info["host"] = ip
+                found[key] = info
+            except socket.timeout:
+                break
+            except Exception:
+                continue
+    finally:
+        s.close()
+    return list(found.values())
 
 
 class GoldwaveCoordinator:
     """
-    Network coordinator talking to N GoldwavePeerServer nodes over persistent TCP sockets.
-    Upgrading from 1 PC to 10 PCs is literally appending (host, port) endpoints!
+    Fault-tolerant TCP mesh coordinator over N GoldwavePeerServer nodes.
+    If any peer drops offline or exceeds `peer_timeout_s`, cleanly excludes the failed peer
+    and merges all healthy peers without hanging, reporting exact coverage!
     """
 
-    def __init__(self, endpoints: list[tuple[str, int]]):
-        self.endpoints = endpoints
-        self.conns = []
+    def __init__(self, endpoints: list[tuple[str, int]], peer_timeout_s: float = 2.0):
+        self.endpoints = list(endpoints)
+        self.peer_timeout_s = peer_timeout_s
+        self.conns: list[socket.socket | None] = []
         for host, port in endpoints:
+            self.conns.append(self._connect_one(host, port))
+
+    def _connect_one(self, host: str, port: int) -> socket.socket | None:
+        try:
             s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            s.settimeout(self.peer_timeout_s)
             s.connect((host, port))
-            self.conns.append(s)
+            return s
+        except OSError:
+            return None
 
     def close(self):
         for s in self.conns:
-            try:
-                s.close()
-            except OSError:
-                pass
+            if s is not None:
+                try:
+                    s.close()
+                except OSError:
+                    pass
 
     def query_network(self, q: torch.Tensor, mode: str = "certified", eps: float = 1e-3,
                       margin: float = 6.5, n_seeds: int = 4):
@@ -431,76 +576,98 @@ class GoldwaveCoordinator:
         Hq = q.shape[0]
         mode_id = 0 if mode == "certified" else 1
         n_peers = len(self.conns)
-        eps_peer = eps / max(1, n_peers)  # union-bound across P peers so global dropped mass <= eps!
+        eps_peer = eps / max(1, n_peers)
         q_payload = struct.pack("!IBHff", Hq, mode_id, n_seeds, eps_peer, margin) + q.half().cpu().contiguous().numpy().tobytes()
 
-        wire_tx = 0
-        wire_rx = 0
-
-        # Round 1: Parallel broadcast of 560B query wave to ALL network peers!
         acks = [None] * n_peers
         tx_counts = [0] * n_peers
         rx_counts = [0] * n_peers
 
         def r1_worker(i: int):
-            tx_counts[i] = send_frame(self.conns[i], OP_WAVE_SEED, q_payload)
-            op, pay, rxb = recv_frame(self.conns[i])
-            assert op == OP_SEED_ACK
-            rx_counts[i] = rxb
-            hq_r, seed_b = struct.unpack("!IQ", pay[:12])
-            off = 12
-            m_s = torch.frombuffer(bytearray(pay[off:off + hq_r * 4]), dtype=torch.float32).clone()
-            off += hq_r * 4
-            l_s = torch.frombuffer(bytearray(pay[off:off + hq_r * 4]), dtype=torch.float32).clone()
-            off += hq_r * 4
-            u_m = torch.frombuffer(bytearray(pay[off:off + hq_r * 4]), dtype=torch.float32).clone()
-            off += hq_r * 4
-            q_sh = torch.frombuffer(bytearray(pay[off:off + hq_r * 4]), dtype=torch.float32).clone()
-            acks[i] = (m_s, l_s, u_m, q_sh, seed_b)
+            s = self.conns[i]
+            if s is None:
+                return
+            try:
+                tx_counts[i] = send_frame(s, OP_WAVE_SEED, q_payload)
+                op, pay, rxb = recv_frame(s)
+                if op != OP_SEED_ACK:
+                    raise OSError("Unexpected opcode")
+                rx_counts[i] = rxb
+                hq_r, seed_b = struct.unpack("!IQ", pay[:12])
+                off = 12
+                m_s = torch.frombuffer(bytearray(pay[off:off + hq_r * 4]), dtype=torch.float32).clone()
+                off += hq_r * 4
+                l_s = torch.frombuffer(bytearray(pay[off:off + hq_r * 4]), dtype=torch.float32).clone()
+                off += hq_r * 4
+                u_m = torch.frombuffer(bytearray(pay[off:off + hq_r * 4]), dtype=torch.float32).clone()
+                off += hq_r * 4
+                q_sh = torch.frombuffer(bytearray(pay[off:off + hq_r * 4]), dtype=torch.float32).clone()
+                acks[i] = (m_s, l_s, u_m, q_sh, seed_b)
+            except (OSError, EOFError):
+                try:
+                    s.close()
+                except OSError:
+                    pass
+                self.conns[i] = None
 
         ths = [threading.Thread(target=r1_worker, args=(i,)) for i in range(n_peers)]
         for th in ths:
             th.start()
         for th in ths:
             th.join()
-        wire_tx += sum(tx_counts)
-        wire_rx += sum(rx_counts)
 
-        # Combine ALL peers' seed states into GLOBAL (m_glob, l_glob)!
-        m_glob = torch.stack([a[0] for a in acks], dim=0).max(dim=0).values
+        wire_tx = sum(tx_counts)
+        wire_rx = sum(rx_counts)
+
+        live_idx = [i for i in range(n_peers) if acks[i] is not None]
+        if not live_idx:
+            raise RuntimeError("All mesh peers failed or timed out!")
+
+        m_glob = torch.stack([acks[i][0] for i in live_idx], dim=0).max(dim=0).values
         l_glob = torch.zeros(Hq, dtype=torch.float32)
-        for m_s, l_s, _, _, _ in acks:
+        for i in live_idx:
+            m_s, l_s = acks[i][0], acks[i][1]
             l_glob = l_glob + l_s * torch.exp(m_s - m_glob)
 
-        # Round 2: Prune ENTIRE cold network peers before sending REFINE!
         refine_pay = struct.pack("!I", Hq) + m_glob.numpy().tobytes() + l_glob.numpy().tobytes()
         partials = [None] * n_peers
+        tx_counts = [0] * n_peers
+        rx_counts = [0] * n_peers
         peers_skipped = 0
 
         def r2_worker(i: int, skip_peer: bool):
-            if skip_peer:
-                tx_counts[i] = send_frame(self.conns[i], OP_SKIP, b"")
-            else:
-                tx_counts[i] = send_frame(self.conns[i], OP_REFINE, refine_pay)
-            op, pay, rxb = recv_frame(self.conns[i])
-            assert op == OP_PARTIAL
-            rx_counts[i] = rxb
-            nvme_b, p_rd, p_tot = struct.unpack("!QII", pay[:16])
-            off = 16
-            o_sz = Hq * HEAD_DIM * 4
-            o_p = torch.frombuffer(bytearray(pay[off:off + o_sz]), dtype=torch.float32).view(Hq, HEAD_DIM).clone()
-            off += o_sz
-            m_p = torch.frombuffer(bytearray(pay[off:off + Hq * 4]), dtype=torch.float32).clone()
-            off += Hq * 4
-            l_p = torch.frombuffer(bytearray(pay[off:off + Hq * 4]), dtype=torch.float32).clone()
-            partials[i] = (o_p, m_p, l_p, nvme_b, p_rd, p_tot)
+            s = self.conns[i]
+            if s is None:
+                return
+            try:
+                if skip_peer:
+                    tx_counts[i] = send_frame(s, OP_SKIP, b"")
+                else:
+                    tx_counts[i] = send_frame(s, OP_REFINE, refine_pay)
+                op, pay, rxb = recv_frame(s)
+                if op != OP_PARTIAL:
+                    raise OSError("Unexpected opcode")
+                rx_counts[i] = rxb
+                nvme_b, p_rd, p_tot = struct.unpack("!QII", pay[:16])
+                off = 16
+                o_sz = Hq * HEAD_DIM * 4
+                o_p = torch.frombuffer(bytearray(pay[off:off + o_sz]), dtype=torch.float32).view(Hq, HEAD_DIM).clone()
+                off += o_sz
+                m_p = torch.frombuffer(bytearray(pay[off:off + Hq * 4]), dtype=torch.float32).clone()
+                off += Hq * 4
+                l_p = torch.frombuffer(bytearray(pay[off:off + Hq * 4]), dtype=torch.float32).clone()
+                partials[i] = (o_p, m_p, l_p, nvme_b, p_rd, p_tot)
+            except (OSError, EOFError):
+                try:
+                    s.close()
+                except OSError:
+                    pass
+                self.conns[i] = None
 
         ths = []
-        for i in range(n_peers):
+        for i in live_idx:
             _, _, u_max, q_sh, _ = acks[i]
             if mode == "certified":
-                # Conservative whole-peer prune check: even if ALL peer tokens sat at u_max!
-                # Let shard refine_phase handle exact cumulative sum unless clearly dead (< m_glob - 25)
                 skip = bool(((u_max - m_glob) < -24.0).all().item())
             else:
                 skip = bool((u_max < ((m_glob - q_sh) - margin)).all().item())
@@ -515,20 +682,24 @@ class GoldwaveCoordinator:
         wire_tx += sum(tx_counts)
         wire_rx += sum(rx_counts)
 
-        out, _, _ = online_softmax_merge([(p[0], p[1], p[2]) for p in partials])
+        good_partials = [p for p in partials if p is not None]
+        if not good_partials:
+            raise RuntimeError("All mesh peers failed during refine phase!")
+
+        out, _, _ = online_softmax_merge([(p[0], p[1], p[2]) for p in good_partials])
         dt_ms = (time.perf_counter() - t0) * 1000.0
-        total_nvme = sum(p[3] for p in partials)
-        total_pages_read = sum(p[4] for p in partials)
-        total_pages = sum(p[5] for p in partials)
+        total_nvme = sum(p[3] for p in good_partials)
+        total_pages_read = sum(p[4] for p in good_partials)
+        total_pages = sum(p[5] for p in good_partials)
         return out, {
             "ms": dt_ms,
             "wire_bytes": wire_tx + wire_rx,
-            "wire_tx": wire_tx,
-            "wire_rx": wire_rx,
             "nvme_bytes": total_nvme,
             "pages_read": total_pages_read,
             "pages_total": total_pages,
-            "pruned_pct": 100.0 * (1.0 - total_pages_read / total_pages),
+            "pruned_pct": 100.0 * (1.0 - total_pages_read / max(1, total_pages)),
             "peers_total": n_peers,
+            "peers_healthy": len(good_partials),
+            "peers_failed": n_peers - len(good_partials),
             "peers_skipped": peers_skipped,
         }
