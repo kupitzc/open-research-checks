@@ -1,8 +1,8 @@
-# Goldwave-Fabric v2: Hierarchical PC (CPU / RAM / PCIe / NVMe) & Resilient Mesh Interchange
+# Goldwave-Fabric v3: Hierarchical PC (CPU / RAM / PCIe / NVMe) & Resilient Mesh Interchange
 
 **Status:** Tested on Windows 11 (`AMD Ryzen 9 3900X` 12C/24T 64 MB L3, `32 GB DDR4-3600`, `WD Blue SN550 1 TB` DRAM-less NVMe, `NVIDIA RTX 3090` PCIe Gen4 x16, PyTorch `2.12–2.14+cu130`). Built by Neon (Gemini) under Colin N. Kupitz's direction; **independent cross-family audit pending**.
 
-Zero external dependencies beyond PyTorch and Windows' native `kernel32.dll` (`FILE_FLAG_NO_BUFFERING | FILE_FLAG_OVERLAPPED` + `CreateIoCompletionPort` — Windows' native equivalent of Linux `io_uring` / `O_DIRECT`). (`bench_nvme_llm.py` additionally uses HuggingFace `transformers` for live `Qwen/Qwen3-1.7B` verification.)
+Zero external dependencies beyond PyTorch and Windows' native `kernel32.dll` (`FILE_FLAG_NO_BUFFERING | FILE_FLAG_OVERLAPPED` + `CreateIoCompletionPort` — Windows' native equivalent of Linux `io_uring` / `O_DIRECT`), plus an optional zero-config JIT C++17 extension (`iocp_native.cpp`, compiled with MSVC if available, falling back cleanly to Python `ctypes`). (`bench_nvme_llm.py`, `goldwave_llm_server.py`, and `goldwave_v3_engine.py` additionally use HuggingFace `transformers`.)
 
 ---
 
@@ -75,6 +75,52 @@ Every tier boundary in a modern PC — and across a network of PCs — suffers a
 | **Batched Cold NVMe (`keep 10%`, `0 MB` RAM)** | `281.2 ms/tok` (`3.56 tok/s`) | `5.88×` | `323.0 MB/tok` (`89.8%` pruned) | `0.0%` | `TITANIUM-KESTREL-4197` *(digit swap noted!)* |
 | **Batched Cold NVMe (`keep  5%`, `0 MB` RAM)** | **`217.2 ms/tok` (`4.60 tok/s`)** | **`7.61×`** | `161.5 MB/tok` (`94.9%` pruned) | `0.0%` | **PASS (`TITANIUM-KESTREL-4917`)** |
 | **Batched Cold NVMe + `256 MB` DDR4 Ring (`keep 5%`)** | **`212.0 ms/tok` (`4.72 tok/s`)** | **`7.80×`** | **`63.2 MB/tok` (`98.0%` cut!)** | **`60.9%`** | **PASS (`TITANIUM-KESTREL-4917`)** |
+
+### 5. Goldwave-Fabric v3 (`iocp_native.cpp` + `goldwave_v3_engine.py`): Head-to-Head vs. PocketKV & Architectural Upgrades
+
+Benchmarking our Phase 3 engine head-to-head against [`karankulshrestha/Pocketkv`](https://github.com/karankulshrestha/Pocketkv) (Apache-2.0) on identical hardware (`RTX 3090 + WD Blue SN550 NVMe`, `Qwen/Qwen2.5-1.5B-Instruct` BF16, RULER `16k`/`28k`, `48` decode steps) exposed **three concrete areas where PocketKV beat our Phase 3 engine**:
+1. **Single-token needle washout:** Our mean-only 2-bit WHT superblock centroid scored `0.0` on `16k niah_single` (`seed=0`) at a `2,048`-token budget while PocketKV's coordinate-wise `(kmin, kmax)` upper bound scored `1.0`.
+2. **Peak prefill VRAM & decode loop overhead:** PocketKV's layer-at-a-time streaming prefill peaked at `3,182 MiB` (vs. Phase 3's `4,540 MiB`) and decoded at `11.6–11.8 tok/s` via a tight direct layer loop + GPU demand LRU (vs. Phase 3's `6.9 tok/s` through HuggingFace wrapper layers + host RAM ring).
+3. **High-IOPS `16 KiB` reader ceiling:** PocketKV's compiled C++ `overlapped.cpp` hit `1,546 MB/s` at `512 × 16 KiB` vs. our Python `ctypes` IOCP thread at `916 MB/s` (`1.69×` faster).
+
+**Goldwave-Fabric v3** integrates all three lessons (explicitly crediting PocketKV) onto Goldwave's **k-means++ `64 KiB` superblock** substrate:
+- **`iocp_native.cpp` (`IOCPFileReader` + `SuperblockLRU`):** Native C++17 Win32 `CreateIoCompletionPort` (`QD=64` continuous sliding window, zero per-op Event handles) + C++ GPU LRU slot cache. Eliminated the Python `ctypes` ceiling (`1.63×` faster at `128 × 16 KiB`, `1.24×` faster than `overlapped.cpp`, and `2,315–2,341 MB/s` on `64 KiB` superblocks).
+- **Superblock `(kmin, kmax)` exact upper-bound index (`8×` smaller than 16-token Quest):** Only `3.31 MiB` at `16k` (`5.69 MiB` at `28k`), catching every single-token needle with zero mean washout.
+- **Layer-at-a-time streaming prefill + zero-padding cold alignment:** Cuts `Qwen3-1.7B` `28k` peak prefill VRAM from `6,670 MiB` → `3,830 MiB` (`-2.84 GB`) and `Qwen2.5-1.5B` `16k` from `4,540 MiB` → `3,212 MiB`.
+
+#### 5a. Cold Unbuffered Windows NVMe I/O (512 MiB on WD Blue SN550, `FILE_FLAG_NO_BUFFERING`)
+
+| Workload (Random Cold Unbuffered) | PocketKV C++ (`overlapped.cpp`) | Goldwave v2 (Python `ctypes` IOCP) | Goldwave v3 (`iocp_native.cpp` C++ IOCP) |
+|---|---:|---:|---:|
+| `16 KiB × 8` (`0.13 MB`) | `0.216 ms` (`606 MB/s`) | `0.220 ms` (`595 MB/s`) | **`0.190 ms` (`691 MB/s`, `1.14×`)** |
+| `16 KiB × 128` (`2.10 MB`) | `1.687 ms` (`1,243 MB/s`) | `2.227 ms` (`942 MB/s`) | **`1.364 ms` (`1,538 MB/s`, `1.24×`)** |
+| `64 KiB × 32` (`2.10 MB` — equal payload!) | `1.156 ms` (`1,814 MB/s`) | `1.200 ms` (`1,748 MB/s`) | **`1.180 ms` (`1,778 MB/s` — `1.43×` vs 16K!)** |
+| `64 KiB × 512` (`33.55 MB`) | `14.607 ms` (`2,297 MB/s`) | `14.686 ms` (`2,285 MB/s`) | **`14.496 ms` (`2,315 MB/s`)** |
+
+#### 5b. Real LLM Head-to-Head (`Qwen/Qwen2.5-1.5B-Instruct` BF16, `16k` RULER `seed=0`, `48` steps, `2,048`-tok sparse budget)
+
+| Task (`ctx`) | Engine & Config | Steady Decode | Peak Prefill VRAM | Decode GPU KV + Index | NVMe / Step | GPU LRU Hit | RULER Score |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `niah_single` (`15,696`) | PocketKV `vram` *(sparse VRAM ref)* | `56.11 ms` (`17.8 tok/s`) | `3,574 MiB` | `451.1 + ~27 MiB` | `0.00 MB` | — | **`1.0`** |
+| `niah_single` (`15,696`) | PocketKV `ondemand` (`overlapped.cpp`) | `86.46 ms` (`11.6 tok/s`) | `3,182 MiB` | `115.9 + ~27 MiB` | `10.32 MB` | `82.4%` | **`1.0`** |
+| `niah_single` (`15,696`) | PocketKV `auto` *(adaptive + NVRTC)* | `84.46 ms` (`11.8 tok/s`) | `3,182 MiB` | `115.9 + ~27 MiB` | `10.35 MB` | `82.4%` | **`1.0`** |
+| `niah_single` (`15,696`) | Goldwave Phase 3 *(old mean-only WHT)* | `144.36 ms` (`6.9 tok/s`) | `4,540 MiB` | `5.3 + 0.2 MiB` | `58.72 MB` | `0.0%` | `0.0` |
+| `niah_single` (`15,696`) | Goldwave v3 `chrono64k` (`112 MiB` LRU) | `70.73 ms` (`14.1 tok/s`) | `3,188 MiB` | `119.4 + 3.3 MiB` | `8.10 MB` | `86.2%` | **`1.0`** |
+| `niah_single` (`15,696`) | **Goldwave v3 `kmeans64k` (`0 MiB` cold SSD)** | `89.67 ms` (`11.2 tok/s`) | `3,212 MiB` | **`7.4 + 3.3 MiB`** | `58.72 MB` | `0.0%` | **`1.0`** |
+| `niah_single` (`15,696`) | **Goldwave v3 `kmeans64k` (`64 MiB` LRU)** | **`68.58 ms` (`14.6 tok/s`)** | `3,212 MiB` | **`71.4 + 3.3 MiB`** | **`8.97 MB`** | **`84.7%`** | **`1.0`** |
+| `niah_single` (`15,696`) | **Goldwave v3 `kmeans64k` (`112 MiB` LRU)** | **`65.40 ms` (`15.3 tok/s`)** | `3,212 MiB` | **`119.4 + 3.3 MiB`** | **`2.43 MB`** | **`95.9%`** | **`1.0`** |
+| `niah_multikey` (`15,697`) | PocketKV `ondemand` | `100.19 ms` (`10.0 tok/s`) | `3,182 MiB` | `115.9 + ~27 MiB` | `9.77 MB` | `83.4%` | **`1.0`** |
+| `niah_multikey` (`15,697`) | **Goldwave v3 `kmeans64k` (`112 MiB` LRU)** | **`63.91–70.85 ms` (`14.1–15.6 tok/s`)** | `3,210 MiB` | `119.5 + 3.3 MiB` | **`2.31–2.37 MB`** | **`96.0%`** | **`1.0`** |
+| `vt` 4-hop (`15,692`) | PocketKV `ondemand` | `97.92 ms` (`10.2 tok/s`) | `3,182 MiB` | `115.9 + ~27 MiB` | `11.98 MB` | `79.6%` | **`1.0`** |
+| `vt` 4-hop (`15,692`) | **Goldwave v3 `kmeans64k` (`112 MiB` LRU)** | **`72.20 ms` (`13.8 tok/s`)** | `3,219 MiB` | `119.5 + 3.3 MiB` | **`2.36 MB`** | **`96.0%`** | **`1.0`** |
+| `niah_single` (`26,832`) | PocketKV `ondemand` *(dense also `0.0`)* | `83.01 ms` (`12.0 tok/s`) | `3,283 MiB` | `115.9 + ~45 MiB` | `14.33 MB` | `75.6%` | `0.0` |
+| `niah_single` (`26,832`) | **Goldwave v3 `kmeans64k` (`112 MiB` LRU)** | **`66.51 ms` (`15.0 tok/s`)** | `3,299 MiB` | `119.4 + 5.7 MiB` | **`2.64 MB`** | **`95.5%`** | `0.0` |
+
+*Key ablation:* Holding code, `(kmin, kmax)` index, C++ IOCP, and `SuperblockLRU` identical, write-time k-means++ bucketing (`kmeans64k`) raised the GPU LRU hit rate from `86.2%` → `95.9%` (`66.8%` → `84.7%` at `64 MiB` LRU) and cut SSD read traffic by **`3.33×`** vs. chronological `64 KiB` superblocks (`chrono64k`) and **`4.2×–5.4×`** vs. `16 KiB` chronological blocks!
+
+*`Qwen/Qwen3-1.7B` (`27,978` tokens, `3.19 GB` cold NVMe):* Goldwave v3 cut peak prefill VRAM from `6,670 MiB` → `3,830 MiB` (`-2.84 GB`) and boosted `keep 5%` decode (`TITANIUM-KESTREL-4917` PASS) to **`6.9 tok/s` (`145.3 ms/tok`) at `0 MiB` GPU LRU** and **`12.2 tok/s` (`81.9 ms/tok`, `87.6%` LRU hit, `20.0 MB/step` NVMe = `99.4%` cut) with `256 MiB` GPU Superblock LRU**.
+
+*Where PocketKV still wins:* Faster write-time offload (`1.38–1.51s` chronological write vs. `2.74–3.60s` with k-means++ clustering; `1.86s` in `chrono64k`), built-in `batch > 1` + Linux `io_uring` support, and verified bit-exact parity (`identical_to_vram: true`) with its sparse VRAM reference.
 
 ---
 

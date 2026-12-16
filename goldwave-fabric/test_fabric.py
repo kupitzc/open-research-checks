@@ -158,7 +158,40 @@ def main():
         finally:
             coord_ok.close()
             coord_bad.close()
-        print("ALL GOLDWAVE-FABRIC V2 TESTS PASSED.")
+
+        # 6. Native C++ Win32 Sliding-Window IOCP + SuperblockLRU parity (if MSVC available)
+        try:
+            from iocp_native import load_native_iocp
+            nat = load_native_iocp()
+        except Exception:
+            nat = None
+        if nat is not None:
+            rdr = nat.IOCPFileReader(os.path.abspath(f1), 65536, 32)
+            try:
+                raw_p = torch.empty(16 * 65536 + 4096, dtype=torch.uint8, pin_memory=has_cuda)
+                off_p = (-raw_p.data_ptr()) % 4096
+                aligned_p = raw_p[off_p: off_p + 16 * 65536]
+                test_pids = [0, 42, 43, 180, 181, 255]
+                rdr.read_pages(aligned_p.data_ptr(), 16, [(pid, i) for i, pid in enumerate(test_pids)])
+                # Verify byte-for-byte match against Python IOCP DirectNVMeReader!
+                py_pages = []
+                sh_auto.reader.stream_pages_sliding(
+                    test_pids,
+                    lambda buf, n, pids: py_pages.append(buf.clone()),
+                    force_cpu=True,
+                )
+                py_cat = torch.cat(py_pages, dim=0).view(-1)
+                assert torch.equal(aligned_p[:len(test_pids) * 65536], py_cat)
+            finally:
+                rdr.close()
+            lru = nat.SuperblockLRU(4)
+            s1, r1, u1, h1 = lru.acquire([10, 20, 30])
+            assert h1 == 0 and len(r1) == 3 and s1 == [0, 1, 2]
+            s2, r2, u2, h2 = lru.acquire([20, 30, 40, 50])
+            assert h2 == 2 and len(r2) == 2 and s2[0] == 1 and s2[1] == 2 and 0 in s2  # 10 evicted, hits protected!
+            print("PASS v3 native C++ IOCPFileReader byte-exact parity + SuperblockLRU hit protection")
+
+        print("ALL GOLDWAVE-FABRIC V3 TESTS PASSED.")
     finally:
         for s in servers:
             s.close()

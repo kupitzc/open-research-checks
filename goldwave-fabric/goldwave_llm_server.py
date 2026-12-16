@@ -311,7 +311,7 @@ class FastNVMeOffloadedCache(Cache):
         return self.num_layers
 
     def update(self, key_states: torch.Tensor, value_states: torch.Tensor,
-               layer_idx: int, cache_kwargs=None):
+               layer_idx: int, cache_kwargs=None, **kw):
         seq_added = key_states.shape[2]
         if not self.offloaded:
             self.prefill_k[layer_idx].append(key_states.detach())
