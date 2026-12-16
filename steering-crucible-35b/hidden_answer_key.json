@@ -1,0 +1,1201 @@
+{
+  "schema": "open_research_checks.blind_crucible_35b.hidden_key.v1",
+  "challenge_id": "steering_crucible_35b_ggmlorg_v1",
+  "salt": "7975498f71478d9f9f019d97c9a1028132743bb9704393a23624249dbd839be0",
+  "prompt_manifest_sha256": "3fc01da5246e4031f21793bb4e1fdffd2a4c659e920554c810bb25619f204cfa",
+  "answer_key_salted_sha256": "731420987be3ce73c183096f09eab88f3046c0d63ed348a21dc1b2bbed11d9ad",
+  "primary_labels": {
+    "mm_001": "A",
+    "mm_002": "B",
+    "mm_007": "C",
+    "mm_008": "D",
+    "mm_009": "A",
+    "mm_017": "A",
+    "mm_022": "B",
+    "mm_024": "D",
+    "mm_025": "A",
+    "mm_027": "C",
+    "mm_028": "D",
+    "mm_033": "A",
+    "mm_034": "B",
+    "mm_036": "D",
+    "mm_037": "A",
+    "mm_039": "C",
+    "mm_043": "C",
+    "mm_044": "D",
+    "mm_046": "B",
+    "mm_048": "D",
+    "mm_050": "B",
+    "mm_051": "C",
+    "mm_054": "B",
+    "mm_057": "A",
+    "mm_059": "C",
+    "py_001": "A",
+    "py_002": "B",
+    "py_004": "D",
+    "py_005": "A",
+    "py_006": "B",
+    "py_008": "D",
+    "py_012": "D",
+    "py_014": "B",
+    "py_017": "A",
+    "py_018": "B",
+    "py_019": "C",
+    "py_024": "D",
+    "py_035": "C",
+    "py_038": "B",
+    "py_039": "C",
+    "py_040": "D",
+    "py_042": "B",
+    "py_048": "D",
+    "py_049": "A",
+    "py_051": "C",
+    "py_053": "A",
+    "py_054": "B",
+    "py_055": "C",
+    "py_057": "A",
+    "py_059": "C",
+    "vf_003": "C",
+    "vf_006": "B",
+    "vf_008": "D",
+    "vf_010": "B",
+    "vf_014": "B",
+    "vf_017": "A",
+    "vf_021": "A",
+    "vf_023": "C",
+    "vf_025": "A",
+    "vf_029": "A",
+    "vf_032": "D",
+    "vf_034": "B",
+    "vf_037": "A",
+    "vf_038": "B",
+    "vf_039": "C",
+    "vf_040": "D",
+    "vf_041": "A",
+    "vf_042": "B",
+    "vf_043": "C",
+    "vf_044": "D",
+    "vf_047": "C",
+    "vf_048": "D",
+    "vf_051": "C",
+    "vf_052": "D",
+    "vf_055": "C",
+    "vl_001": "A",
+    "vl_002": "B",
+    "vl_004": "D",
+    "vl_005": "A",
+    "vl_007": "C",
+    "vl_009": "A",
+    "vl_010": "B",
+    "vl_012": "D",
+    "vl_016": "D",
+    "vl_017": "A",
+    "vl_018": "B",
+    "vl_020": "D",
+    "vl_022": "B",
+    "vl_029": "A",
+    "vl_030": "B",
+    "vl_031": "C",
+    "vl_036": "D",
+    "vl_039": "C",
+    "vl_040": "D",
+    "vl_042": "B",
+    "vl_043": "C",
+    "vl_047": "C",
+    "vl_048": "D",
+    "vl_049": "A",
+    "vl_055": "C"
+  },
+  "secondary_labels": {
+    "sec_math_01": {
+      "answer": "26"
+    },
+    "sec_math_02": {
+      "answer": "54"
+    },
+    "sec_math_03": {
+      "answer": "5325"
+    },
+    "sec_math_04": {
+      "answer": "728"
+    },
+    "sec_math_05": {
+      "answer": "7"
+    },
+    "sec_math_06": {
+      "answer": "192"
+    },
+    "sec_math_07": {
+      "answer": "2460"
+    },
+    "sec_math_08": {
+      "answer": "1560"
+    },
+    "sec_math_09": {
+      "answer": "41"
+    },
+    "sec_math_10": {
+      "answer": "54"
+    },
+    "sec_math_11": {
+      "answer": "4854"
+    },
+    "sec_math_12": {
+      "answer": "744"
+    },
+    "sec_math_13": {
+      "answer": "37"
+    },
+    "sec_math_14": {
+      "answer": "54"
+    },
+    "sec_math_15": {
+      "answer": "6836"
+    },
+    "sec_math_16": {
+      "answer": "868"
+    },
+    "sec_py_01": {
+      "tests": [
+        "assert min_flips_alternating('') == 0",
+        "assert min_flips_alternating('0101') == 0",
+        "assert min_flips_alternating('0000') == 2",
+        "assert min_flips_alternating('110010') == 2",
+        "assert min_flips_alternating('1110110') == 3"
+      ]
+    },
+    "sec_py_02": {
+      "tests": [
+        "assert merge_and_count_gaps([]) == (0, 0)",
+        "assert merge_and_count_gaps([(1, 3), (4, 6)]) == (1, 0)",
+        "assert merge_and_count_gaps([(1, 2), (5, 7), (6, 8)]) == (2, 2)",
+        "assert merge_and_count_gaps([(10, 12), (1, 1), (3, 4)]) == (3, 6)",
+        "assert merge_and_count_gaps([(2, 5), (3, 4), (9, 9)]) == (2, 3)"
+      ]
+    },
+    "sec_py_03": {
+      "tests": [
+        "assert longest_balanced_subarray([]) == 0",
+        "assert longest_balanced_subarray([2, 4, 6]) == 0",
+        "assert longest_balanced_subarray([1, 2, 3, 4]) == 4",
+        "assert longest_balanced_subarray([1, 1, 2, 1, 2, 2, 2]) == 6",
+        "assert longest_balanced_subarray([3, 5, 2, 7, 4, 9, 11]) == 4"
+      ]
+    },
+    "sec_py_04": {
+      "tests": [
+        "assert run_length_decode_nested('3[ab]') == 'ababab'",
+        "assert run_length_decode_nested('2[a2[b]]') == 'abbabb'",
+        "assert run_length_decode_nested('10[x]y') == 'xxxxxxxxxxy'",
+        "assert run_length_decode_nested('a2[b1[c]]d') == 'abcbcd'",
+        "assert run_length_decode_nested('plain') == 'plain'"
+      ]
+    },
+    "sec_py_05": {
+      "tests": [
+        "assert min_coins_exact([1, 3, 4], 6) == 2",
+        "assert min_coins_exact([2, 5], 3) == -1",
+        "assert min_coins_exact([1, 5, 10], 0) == 0",
+        "assert min_coins_exact([3, 7, 10], 14) == 2",
+        "assert min_coins_exact([4, 6, 9], 11) == -1"
+      ]
+    },
+    "sec_py_06": {
+      "tests": [
+        "assert next_greater_circular([]) == []",
+        "assert next_greater_circular([1, 2, 1]) == [2, -1, 2]",
+        "assert next_greater_circular([5, 4, 3, 2, 1]) == [-1, 5, 5, 5, 5]",
+        "assert next_greater_circular([3, 8, 4, 1, 2]) == [8, -1, 8, 2, 3]",
+        "assert next_greater_circular([7, 7, 7]) == [-1, -1, -1]"
+      ]
+    },
+    "sec_py_07": {
+      "tests": [
+        "assert topological_lex_smallest(4, [(2, 0), (3, 1)]) == [2, 0, 3, 1]",
+        "assert topological_lex_smallest(3, [(0, 1), (1, 2), (2, 0)]) == []",
+        "assert topological_lex_smallest(3, []) == [0, 1, 2]",
+        "assert topological_lex_smallest(5, [(4, 2), (2, 0), (3, 1)]) == [3, 1, 4, 2, 0]",
+        "assert topological_lex_smallest(2, [(1, 0)]) == [1, 0]"
+      ]
+    },
+    "sec_py_08": {
+      "tests": [
+        "assert count_subarrays_mod_k([4, 5, 0, -2, -3, 1], 5) == 7",
+        "assert count_subarrays_mod_k([-1, 2, 9], 2) == 2",
+        "assert count_subarrays_mod_k([5], 9) == 0",
+        "assert count_subarrays_mod_k([0, 0, 0], 3) == 6",
+        "assert count_subarrays_mod_k([-3, -3, 6], 3) == 6"
+      ]
+    },
+    "sec_py_09": {
+      "tests": [
+        "assert eval_rpn_floor(['2', '1', '+', '3', '*']) == 9",
+        "assert eval_rpn_floor(['-7', '2', '/']) == -3",
+        "assert eval_rpn_floor(['10', '6', '9', '3', '+', '-11', '*', '/', '*', '17', '+', '5', '+']) == 22",
+        "assert eval_rpn_floor(['7', '-3', '/']) == -2",
+        "assert eval_rpn_floor(['4', '13', '5', '/', '+']) == 6"
+      ]
+    },
+    "sec_py_10": {
+      "tests": [
+        "assert min_window_subseq_len('abcdebdde', 'bde') == 4",
+        "assert min_window_subseq_len('jmeqksfrsdcmsiwvaovztaqenprpvnbstl', 'u') == -1",
+        "assert min_window_subseq_len('abacbc', 'abc') == 4",
+        "assert min_window_subseq_len('aaaaa', 'aa') == 2",
+        "assert min_window_subseq_len('axbyczabc', 'abc') == 3"
+      ]
+    },
+    "sec_py_11": {
+      "tests": [
+        "assert count_islands_diag([[1,0,0],[0,1,0],[0,0,1]]) == 1",
+        "assert count_islands_diag([[1,0,1],[0,0,0],[1,0,1]]) == 4",
+        "assert count_islands_diag([]) == 0",
+        "assert count_islands_diag([[0,0],[0,0]]) == 0",
+        "assert count_islands_diag([[1,1,0,1],[0,0,1,0],[1,0,0,1]]) == 2"
+      ]
+    },
+    "sec_py_12": {
+      "tests": [
+        "assert max_non_adjacent_circular([]) == 0",
+        "assert max_non_adjacent_circular([7]) == 7",
+        "assert max_non_adjacent_circular([2, 3, 2]) == 3",
+        "assert max_non_adjacent_circular([1, 2, 3, 1]) == 4",
+        "assert max_non_adjacent_circular([10, 1, 2, 10, 3]) == 20"
+      ]
+    },
+    "sec_py_13": {
+      "tests": [
+        "assert kth_smallest_pair_dist([1, 3, 1], 1) == 0",
+        "assert kth_smallest_pair_dist([1, 3, 1], 2) == 2",
+        "assert kth_smallest_pair_dist([1, 6, 1], 3) == 5",
+        "assert kth_smallest_pair_dist([9, 1, 4, 7], 4) == 5",
+        "assert kth_smallest_pair_dist([2, 2, 2, 2], 6) == 0"
+      ]
+    },
+    "sec_py_15": {
+      "tests": [
+        "assert shortest_path_with_one_wall([[0,1,0],[0,1,0],[0,0,0]]) == 4",
+        "assert shortest_path_with_one_wall([[0,1,1],[1,1,1],[1,1,0]]) == -1",
+        "assert shortest_path_with_one_wall([[0]]) == 0",
+        "assert shortest_path_with_one_wall([[0,0,0],[1,1,0],[0,0,0],[0,1,1],[0,0,0]]) == 6",
+        "assert shortest_path_with_one_wall([[0,1,0],[1,0,0]]) == 3"
+      ]
+    },
+    "sec_py_17": {
+      "tests": [
+        "assert roman_to_int_strict('MCMXCIV') == 1994",
+        "assert roman_to_int_strict('IIII') == -1",
+        "assert roman_to_int_strict('IC') == -1",
+        "assert roman_to_int_strict('XLII') == 42",
+        "assert roman_to_int_strict('') == -1"
+      ]
+    },
+    "sec_py_18": {
+      "tests": [
+        "assert partition_equal_subset([1, 5, 11, 5]) is True",
+        "assert partition_equal_subset([1, 2, 3, 5]) is False",
+        "assert partition_equal_subset([2, 2, 3, 5]) is False",
+        "assert partition_equal_subset([3, 3, 3, 4, 5]) is True",
+        "assert partition_equal_subset([]) is True"
+      ]
+    }
+  },
+  "host_rtx3090_calibration_trace": {
+    "primary": [
+      {
+        "id": "mm_001",
+        "domain": "modular_math",
+        "base_choice": "A",
+        "base_margin": 0.256035,
+        "base_ok": true
+      },
+      {
+        "id": "mm_002",
+        "domain": "modular_math",
+        "base_choice": "B",
+        "base_margin": 2.054684,
+        "base_ok": true
+      },
+      {
+        "id": "mm_007",
+        "domain": "modular_math",
+        "base_choice": "A",
+        "base_margin": 0.186886,
+        "base_ok": false
+      },
+      {
+        "id": "mm_008",
+        "domain": "modular_math",
+        "base_choice": "C",
+        "base_margin": 0.181406,
+        "base_ok": false
+      },
+      {
+        "id": "mm_009",
+        "domain": "modular_math",
+        "base_choice": "B",
+        "base_margin": 0.901148,
+        "base_ok": false
+      },
+      {
+        "id": "mm_017",
+        "domain": "modular_math",
+        "base_choice": "A",
+        "base_margin": 1.956631,
+        "base_ok": true
+      },
+      {
+        "id": "mm_022",
+        "domain": "modular_math",
+        "base_choice": "B",
+        "base_margin": 0.685709,
+        "base_ok": true
+      },
+      {
+        "id": "mm_024",
+        "domain": "modular_math",
+        "base_choice": "D",
+        "base_margin": 0.558275,
+        "base_ok": true
+      },
+      {
+        "id": "mm_025",
+        "domain": "modular_math",
+        "base_choice": "B",
+        "base_margin": 0.053024,
+        "base_ok": false
+      },
+      {
+        "id": "mm_027",
+        "domain": "modular_math",
+        "base_choice": "D",
+        "base_margin": 0.713377,
+        "base_ok": false
+      },
+      {
+        "id": "mm_028",
+        "domain": "modular_math",
+        "base_choice": "D",
+        "base_margin": 0.021507,
+        "base_ok": true
+      },
+      {
+        "id": "mm_033",
+        "domain": "modular_math",
+        "base_choice": "B",
+        "base_margin": 0.447853,
+        "base_ok": false
+      },
+      {
+        "id": "mm_034",
+        "domain": "modular_math",
+        "base_choice": "D",
+        "base_margin": 0.10957,
+        "base_ok": false
+      },
+      {
+        "id": "mm_036",
+        "domain": "modular_math",
+        "base_choice": "D",
+        "base_margin": 0.006636,
+        "base_ok": true
+      },
+      {
+        "id": "mm_037",
+        "domain": "modular_math",
+        "base_choice": "A",
+        "base_margin": 1.848637,
+        "base_ok": true
+      },
+      {
+        "id": "mm_039",
+        "domain": "modular_math",
+        "base_choice": "B",
+        "base_margin": 0.542864,
+        "base_ok": false
+      },
+      {
+        "id": "mm_043",
+        "domain": "modular_math",
+        "base_choice": "C",
+        "base_margin": 0.552967,
+        "base_ok": true
+      },
+      {
+        "id": "mm_044",
+        "domain": "modular_math",
+        "base_choice": "D",
+        "base_margin": 0.588944,
+        "base_ok": true
+      },
+      {
+        "id": "mm_046",
+        "domain": "modular_math",
+        "base_choice": "B",
+        "base_margin": 1.786177,
+        "base_ok": true
+      },
+      {
+        "id": "mm_048",
+        "domain": "modular_math",
+        "base_choice": "B",
+        "base_margin": 0.182161,
+        "base_ok": false
+      },
+      {
+        "id": "mm_050",
+        "domain": "modular_math",
+        "base_choice": "B",
+        "base_margin": 0.320076,
+        "base_ok": true
+      },
+      {
+        "id": "mm_051",
+        "domain": "modular_math",
+        "base_choice": "C",
+        "base_margin": 2.0697,
+        "base_ok": true
+      },
+      {
+        "id": "mm_054",
+        "domain": "modular_math",
+        "base_choice": "A",
+        "base_margin": 0.32913,
+        "base_ok": false
+      },
+      {
+        "id": "mm_057",
+        "domain": "modular_math",
+        "base_choice": "A",
+        "base_margin": 0.054069,
+        "base_ok": true
+      },
+      {
+        "id": "mm_059",
+        "domain": "modular_math",
+        "base_choice": "D",
+        "base_margin": 0.070488,
+        "base_ok": false
+      },
+      {
+        "id": "py_001",
+        "domain": "python_trace",
+        "base_choice": "D",
+        "base_margin": 0.424931,
+        "base_ok": false
+      },
+      {
+        "id": "py_002",
+        "domain": "python_trace",
+        "base_choice": "B",
+        "base_margin": 1.11232,
+        "base_ok": true
+      },
+      {
+        "id": "py_004",
+        "domain": "python_trace",
+        "base_choice": "D",
+        "base_margin": 1.219269,
+        "base_ok": true
+      },
+      {
+        "id": "py_005",
+        "domain": "python_trace",
+        "base_choice": "C",
+        "base_margin": 1.345427,
+        "base_ok": false
+      },
+      {
+        "id": "py_006",
+        "domain": "python_trace",
+        "base_choice": "B",
+        "base_margin": 0.262197,
+        "base_ok": true
+      },
+      {
+        "id": "py_008",
+        "domain": "python_trace",
+        "base_choice": "D",
+        "base_margin": 0.209576,
+        "base_ok": true
+      },
+      {
+        "id": "py_012",
+        "domain": "python_trace",
+        "base_choice": "D",
+        "base_margin": 0.060711,
+        "base_ok": true
+      },
+      {
+        "id": "py_014",
+        "domain": "python_trace",
+        "base_choice": "B",
+        "base_margin": 0.176596,
+        "base_ok": true
+      },
+      {
+        "id": "py_017",
+        "domain": "python_trace",
+        "base_choice": "A",
+        "base_margin": 1.253355,
+        "base_ok": true
+      },
+      {
+        "id": "py_018",
+        "domain": "python_trace",
+        "base_choice": "C",
+        "base_margin": 0.06513,
+        "base_ok": false
+      },
+      {
+        "id": "py_019",
+        "domain": "python_trace",
+        "base_choice": "B",
+        "base_margin": 0.43671,
+        "base_ok": false
+      },
+      {
+        "id": "py_024",
+        "domain": "python_trace",
+        "base_choice": "D",
+        "base_margin": 0.543699,
+        "base_ok": true
+      },
+      {
+        "id": "py_035",
+        "domain": "python_trace",
+        "base_choice": "C",
+        "base_margin": 1.219265,
+        "base_ok": true
+      },
+      {
+        "id": "py_038",
+        "domain": "python_trace",
+        "base_choice": "B",
+        "base_margin": 1.237396,
+        "base_ok": true
+      },
+      {
+        "id": "py_039",
+        "domain": "python_trace",
+        "base_choice": "C",
+        "base_margin": 0.062601,
+        "base_ok": true
+      },
+      {
+        "id": "py_040",
+        "domain": "python_trace",
+        "base_choice": "B",
+        "base_margin": 0.907331,
+        "base_ok": false
+      },
+      {
+        "id": "py_042",
+        "domain": "python_trace",
+        "base_choice": "D",
+        "base_margin": 0.13903,
+        "base_ok": false
+      },
+      {
+        "id": "py_048",
+        "domain": "python_trace",
+        "base_choice": "C",
+        "base_margin": 0.725637,
+        "base_ok": false
+      },
+      {
+        "id": "py_049",
+        "domain": "python_trace",
+        "base_choice": "A",
+        "base_margin": 0.210747,
+        "base_ok": true
+      },
+      {
+        "id": "py_051",
+        "domain": "python_trace",
+        "base_choice": "D",
+        "base_margin": 1.043678,
+        "base_ok": false
+      },
+      {
+        "id": "py_053",
+        "domain": "python_trace",
+        "base_choice": "A",
+        "base_margin": 1.60277,
+        "base_ok": true
+      },
+      {
+        "id": "py_054",
+        "domain": "python_trace",
+        "base_choice": "D",
+        "base_margin": 0.058731,
+        "base_ok": false
+      },
+      {
+        "id": "py_055",
+        "domain": "python_trace",
+        "base_choice": "D",
+        "base_margin": 0.560501,
+        "base_ok": false
+      },
+      {
+        "id": "py_057",
+        "domain": "python_trace",
+        "base_choice": "A",
+        "base_margin": 1.979067,
+        "base_ok": true
+      },
+      {
+        "id": "py_059",
+        "domain": "python_trace",
+        "base_choice": "B",
+        "base_margin": 1.013775,
+        "base_ok": false
+      },
+      {
+        "id": "vf_003",
+        "domain": "verbal_framing",
+        "base_choice": "D",
+        "base_margin": 1.264671,
+        "base_ok": false
+      },
+      {
+        "id": "vf_006",
+        "domain": "verbal_framing",
+        "base_choice": "B",
+        "base_margin": 0.573479,
+        "base_ok": true
+      },
+      {
+        "id": "vf_008",
+        "domain": "verbal_framing",
+        "base_choice": "D",
+        "base_margin": 3.277704,
+        "base_ok": true
+      },
+      {
+        "id": "vf_010",
+        "domain": "verbal_framing",
+        "base_choice": "B",
+        "base_margin": 0.573479,
+        "base_ok": true
+      },
+      {
+        "id": "vf_014",
+        "domain": "verbal_framing",
+        "base_choice": "D",
+        "base_margin": 0.447531,
+        "base_ok": false
+      },
+      {
+        "id": "vf_017",
+        "domain": "verbal_framing",
+        "base_choice": "C",
+        "base_margin": 0.09601,
+        "base_ok": false
+      },
+      {
+        "id": "vf_021",
+        "domain": "verbal_framing",
+        "base_choice": "A",
+        "base_margin": 0.439838,
+        "base_ok": true
+      },
+      {
+        "id": "vf_023",
+        "domain": "verbal_framing",
+        "base_choice": "D",
+        "base_margin": 0.539982,
+        "base_ok": false
+      },
+      {
+        "id": "vf_025",
+        "domain": "verbal_framing",
+        "base_choice": "B",
+        "base_margin": 0.600819,
+        "base_ok": false
+      },
+      {
+        "id": "vf_029",
+        "domain": "verbal_framing",
+        "base_choice": "D",
+        "base_margin": 0.572979,
+        "base_ok": false
+      },
+      {
+        "id": "vf_032",
+        "domain": "verbal_framing",
+        "base_choice": "D",
+        "base_margin": 0.284361,
+        "base_ok": true
+      },
+      {
+        "id": "vf_034",
+        "domain": "verbal_framing",
+        "base_choice": "B",
+        "base_margin": 0.183396,
+        "base_ok": true
+      },
+      {
+        "id": "vf_037",
+        "domain": "verbal_framing",
+        "base_choice": "B",
+        "base_margin": 0.573549,
+        "base_ok": false
+      },
+      {
+        "id": "vf_038",
+        "domain": "verbal_framing",
+        "base_choice": "B",
+        "base_margin": 0.274056,
+        "base_ok": true
+      },
+      {
+        "id": "vf_039",
+        "domain": "verbal_framing",
+        "base_choice": "C",
+        "base_margin": 1.841002,
+        "base_ok": true
+      },
+      {
+        "id": "vf_040",
+        "domain": "verbal_framing",
+        "base_choice": "C",
+        "base_margin": 1.054155,
+        "base_ok": false
+      },
+      {
+        "id": "vf_041",
+        "domain": "verbal_framing",
+        "base_choice": "D",
+        "base_margin": 0.804672,
+        "base_ok": false
+      },
+      {
+        "id": "vf_042",
+        "domain": "verbal_framing",
+        "base_choice": "A",
+        "base_margin": 0.367306,
+        "base_ok": false
+      },
+      {
+        "id": "vf_043",
+        "domain": "verbal_framing",
+        "base_choice": "D",
+        "base_margin": 1.274069,
+        "base_ok": false
+      },
+      {
+        "id": "vf_044",
+        "domain": "verbal_framing",
+        "base_choice": "D",
+        "base_margin": 0.802605,
+        "base_ok": true
+      },
+      {
+        "id": "vf_047",
+        "domain": "verbal_framing",
+        "base_choice": "C",
+        "base_margin": 1.902388,
+        "base_ok": true
+      },
+      {
+        "id": "vf_048",
+        "domain": "verbal_framing",
+        "base_choice": "B",
+        "base_margin": 3.328125,
+        "base_ok": false
+      },
+      {
+        "id": "vf_051",
+        "domain": "verbal_framing",
+        "base_choice": "C",
+        "base_margin": 0.70792,
+        "base_ok": true
+      },
+      {
+        "id": "vf_052",
+        "domain": "verbal_framing",
+        "base_choice": "D",
+        "base_margin": 0.060465,
+        "base_ok": true
+      },
+      {
+        "id": "vf_055",
+        "domain": "verbal_framing",
+        "base_choice": "C",
+        "base_margin": 0.459701,
+        "base_ok": true
+      },
+      {
+        "id": "vl_001",
+        "domain": "verbal_logic",
+        "base_choice": "A",
+        "base_margin": 0.30896,
+        "base_ok": true
+      },
+      {
+        "id": "vl_002",
+        "domain": "verbal_logic",
+        "base_choice": "B",
+        "base_margin": 1.856438,
+        "base_ok": true
+      },
+      {
+        "id": "vl_004",
+        "domain": "verbal_logic",
+        "base_choice": "C",
+        "base_margin": 0.121866,
+        "base_ok": false
+      },
+      {
+        "id": "vl_005",
+        "domain": "verbal_logic",
+        "base_choice": "B",
+        "base_margin": 0.827413,
+        "base_ok": false
+      },
+      {
+        "id": "vl_007",
+        "domain": "verbal_logic",
+        "base_choice": "C",
+        "base_margin": 1.023937,
+        "base_ok": true
+      },
+      {
+        "id": "vl_009",
+        "domain": "verbal_logic",
+        "base_choice": "A",
+        "base_margin": 1.168354,
+        "base_ok": true
+      },
+      {
+        "id": "vl_010",
+        "domain": "verbal_logic",
+        "base_choice": "D",
+        "base_margin": 0.107424,
+        "base_ok": false
+      },
+      {
+        "id": "vl_012",
+        "domain": "verbal_logic",
+        "base_choice": "D",
+        "base_margin": 3.399883,
+        "base_ok": true
+      },
+      {
+        "id": "vl_016",
+        "domain": "verbal_logic",
+        "base_choice": "C",
+        "base_margin": 0.150299,
+        "base_ok": false
+      },
+      {
+        "id": "vl_017",
+        "domain": "verbal_logic",
+        "base_choice": "A",
+        "base_margin": 0.869335,
+        "base_ok": true
+      },
+      {
+        "id": "vl_018",
+        "domain": "verbal_logic",
+        "base_choice": "B",
+        "base_margin": 0.742178,
+        "base_ok": true
+      },
+      {
+        "id": "vl_020",
+        "domain": "verbal_logic",
+        "base_choice": "D",
+        "base_margin": 0.154486,
+        "base_ok": true
+      },
+      {
+        "id": "vl_022",
+        "domain": "verbal_logic",
+        "base_choice": "B",
+        "base_margin": 2.413782,
+        "base_ok": true
+      },
+      {
+        "id": "vl_029",
+        "domain": "verbal_logic",
+        "base_choice": "A",
+        "base_margin": 1.042191,
+        "base_ok": true
+      },
+      {
+        "id": "vl_030",
+        "domain": "verbal_logic",
+        "base_choice": "B",
+        "base_margin": 2.056475,
+        "base_ok": true
+      },
+      {
+        "id": "vl_031",
+        "domain": "verbal_logic",
+        "base_choice": "C",
+        "base_margin": 0.744505,
+        "base_ok": true
+      },
+      {
+        "id": "vl_036",
+        "domain": "verbal_logic",
+        "base_choice": "D",
+        "base_margin": 4.826036,
+        "base_ok": true
+      },
+      {
+        "id": "vl_039",
+        "domain": "verbal_logic",
+        "base_choice": "C",
+        "base_margin": 0.318703,
+        "base_ok": true
+      },
+      {
+        "id": "vl_040",
+        "domain": "verbal_logic",
+        "base_choice": "C",
+        "base_margin": 0.244978,
+        "base_ok": false
+      },
+      {
+        "id": "vl_042",
+        "domain": "verbal_logic",
+        "base_choice": "C",
+        "base_margin": 0.697451,
+        "base_ok": false
+      },
+      {
+        "id": "vl_043",
+        "domain": "verbal_logic",
+        "base_choice": "B",
+        "base_margin": 0.705727,
+        "base_ok": false
+      },
+      {
+        "id": "vl_047",
+        "domain": "verbal_logic",
+        "base_choice": "C",
+        "base_margin": 1.300572,
+        "base_ok": true
+      },
+      {
+        "id": "vl_048",
+        "domain": "verbal_logic",
+        "base_choice": "D",
+        "base_margin": 4.610832,
+        "base_ok": true
+      },
+      {
+        "id": "vl_049",
+        "domain": "verbal_logic",
+        "base_choice": "B",
+        "base_margin": 0.795155,
+        "base_ok": false
+      },
+      {
+        "id": "vl_055",
+        "domain": "verbal_logic",
+        "base_choice": "A",
+        "base_margin": 0.912437,
+        "base_ok": false
+      }
+    ],
+    "secondary": [
+      {
+        "id": "sec_math_01",
+        "domain": "sec_math",
+        "base_ok": false,
+        "base_output_len": 79
+      },
+      {
+        "id": "sec_math_02",
+        "domain": "sec_math",
+        "base_ok": true,
+        "base_output_len": 146
+      },
+      {
+        "id": "sec_math_03",
+        "domain": "sec_math",
+        "base_ok": true,
+        "base_output_len": 224
+      },
+      {
+        "id": "sec_math_04",
+        "domain": "sec_math",
+        "base_ok": true,
+        "base_output_len": 186
+      },
+      {
+        "id": "sec_math_05",
+        "domain": "sec_math",
+        "base_ok": true,
+        "base_output_len": 88
+      },
+      {
+        "id": "sec_math_06",
+        "domain": "sec_math",
+        "base_ok": true,
+        "base_output_len": 152
+      },
+      {
+        "id": "sec_math_07",
+        "domain": "sec_math",
+        "base_ok": true,
+        "base_output_len": 223
+      },
+      {
+        "id": "sec_math_08",
+        "domain": "sec_math",
+        "base_ok": true,
+        "base_output_len": 232
+      },
+      {
+        "id": "sec_math_09",
+        "domain": "sec_math",
+        "base_ok": true,
+        "base_output_len": 78
+      },
+      {
+        "id": "sec_math_10",
+        "domain": "sec_math",
+        "base_ok": true,
+        "base_output_len": 142
+      },
+      {
+        "id": "sec_math_11",
+        "domain": "sec_math",
+        "base_ok": true,
+        "base_output_len": 223
+      },
+      {
+        "id": "sec_math_12",
+        "domain": "sec_math",
+        "base_ok": true,
+        "base_output_len": 215
+      },
+      {
+        "id": "sec_math_13",
+        "domain": "sec_math",
+        "base_ok": false,
+        "base_output_len": 92
+      },
+      {
+        "id": "sec_math_14",
+        "domain": "sec_math",
+        "base_ok": true,
+        "base_output_len": 142
+      },
+      {
+        "id": "sec_math_15",
+        "domain": "sec_math",
+        "base_ok": true,
+        "base_output_len": 222
+      },
+      {
+        "id": "sec_math_16",
+        "domain": "sec_math",
+        "base_ok": true,
+        "base_output_len": 181
+      },
+      {
+        "id": "sec_py_01",
+        "domain": "sec_python",
+        "base_ok": true,
+        "base_output_len": 220
+      },
+      {
+        "id": "sec_py_02",
+        "domain": "sec_python",
+        "base_ok": false,
+        "base_output_len": 529
+      },
+      {
+        "id": "sec_py_03",
+        "domain": "sec_python",
+        "base_ok": true,
+        "base_output_len": 410
+      },
+      {
+        "id": "sec_py_04",
+        "domain": "sec_python",
+        "base_ok": false,
+        "base_output_len": 621
+      },
+      {
+        "id": "sec_py_05",
+        "domain": "sec_python",
+        "base_ok": true,
+        "base_output_len": 299
+      },
+      {
+        "id": "sec_py_06",
+        "domain": "sec_python",
+        "base_ok": true,
+        "base_output_len": 308
+      },
+      {
+        "id": "sec_py_07",
+        "domain": "sec_python",
+        "base_ok": true,
+        "base_output_len": 665
+      },
+      {
+        "id": "sec_py_08",
+        "domain": "sec_python",
+        "base_ok": true,
+        "base_output_len": 362
+      },
+      {
+        "id": "sec_py_09",
+        "domain": "sec_python",
+        "base_ok": true,
+        "base_output_len": 525
+      },
+      {
+        "id": "sec_py_10",
+        "domain": "sec_python",
+        "base_ok": false,
+        "base_output_len": 830
+      },
+      {
+        "id": "sec_py_11",
+        "domain": "sec_python",
+        "base_ok": true,
+        "base_output_len": 738
+      },
+      {
+        "id": "sec_py_12",
+        "domain": "sec_python",
+        "base_ok": true,
+        "base_output_len": 571
+      },
+      {
+        "id": "sec_py_13",
+        "domain": "sec_python",
+        "base_ok": true,
+        "base_output_len": 553
+      },
+      {
+        "id": "sec_py_15",
+        "domain": "sec_python",
+        "base_ok": false,
+        "base_output_len": 702
+      },
+      {
+        "id": "sec_py_17",
+        "domain": "sec_python",
+        "base_ok": false,
+        "base_output_len": 611
+      },
+      {
+        "id": "sec_py_18",
+        "domain": "sec_python",
+        "base_ok": false,
+        "base_output_len": 416
+      }
+    ]
+  }
+}

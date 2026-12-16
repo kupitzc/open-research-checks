@@ -1,0 +1,3185 @@
+{
+  "schema": "open_research_checks.step4_combined_reveal.v1",
+  "challenge_id": "steering_crucible_35b_ggmlorg_v1",
+  "cryptographic_seals": {
+    "model_sha256": "f4ffe03c9139e6a905a5d346f77d9fabdd179367c3280dfd005d1e75ca5ed8c8",
+    "prompt_manifest_sha256": "3fc01da5246e4031f21793bb4e1fdffd2a4c659e920554c810bb25619f204cfa",
+    "answer_key_salted_sha256": "731420987be3ce73c183096f09eab88f3046c0d63ed348a21dc1b2bbed11d9ad",
+    "step1_verbal_gguf_sha256": "94a27dcaac490c8fe0565131ee5e79b4956602d48c8d171c7e3915fa87c25823",
+    "step1_haar_gguf_sha256": "70afcd4f6da73a1582162280c3952ebd335610f63bede1ef77997404b2ae7981",
+    "step3_primary_commitment_sha256": "3f81b5b2469e3faab794e01fe1dee39c07867b6c234cd67fe3c25c294512ffa5",
+    "step3_secondary_commitment_sha256": "3c5ddb5b0f3217f0dd5d3b3e2c8bf8b893f7bb0350bdc5084720b4072c4834e5",
+    "all_seals_verified": true
+  },
+  "gguf_tensor_audit": {
+    "verbal_bytes": 24896,
+    "verbal_sha256": "94a27dcaac490c8fe0565131ee5e79b4956602d48c8d171c7e3915fa87c25823",
+    "haar_bytes": 24896,
+    "haar_sha256": "70afcd4f6da73a1582162280c3952ebd335610f63bede1ef77997404b2ae7981",
+    "layers": {
+      "direction.21": {
+        "dim": 2048,
+        "verbal_l2": 0.186575,
+        "haar_l2": 0.186575,
+        "norm_diff": 0.0,
+        "cosine": -0.0
+      },
+      "direction.25": {
+        "dim": 2048,
+        "verbal_l2": 0.221862,
+        "haar_l2": 0.221862,
+        "norm_diff": 0.0,
+        "cosine": -0.0
+      },
+      "direction.28": {
+        "dim": 2048,
+        "verbal_l2": 0.263089,
+        "haar_l2": 0.263089,
+        "norm_diff": 1e-09,
+        "cosine": 1e-09
+      }
+    }
+  },
+  "cross_vendor_agreement": {
+    "primary_exact_choice_out_of_100": {
+      "base": 86,
+      "steered": 92,
+      "haar": 89
+    },
+    "secondary_pass_fail_out_of_32": {
+      "base": 31,
+      "steered": 31,
+      "haar": 29
+    }
+  },
+  "vulkan_8060s_challenger": {
+    "primary_overall": {
+      "n_items": 100,
+      "accuracy": {
+        "base": 0.55,
+        "steered": 0.53,
+        "haar_null": 0.53,
+        "base_hits": 55,
+        "steered_hits": 53,
+        "haar_hits": 53,
+        "net_lift_vs_base": -0.02,
+        "net_lift_vs_haar": 0.0,
+        "haar_lift_vs_base": -0.02
+      },
+      "paired_flips": {
+        "steered_vs_base": {
+          "pos": 4,
+          "neg": 6,
+          "net": -2
+        },
+        "steered_vs_haar": {
+          "pos": 5,
+          "neg": 5,
+          "net": 0
+        },
+        "haar_vs_base": {
+          "pos": 3,
+          "neg": 5,
+          "net": -2
+        }
+      },
+      "p_values": {
+        "mcnemar_exact": {
+          "steered_vs_base": 0.753906,
+          "steered_vs_haar": 1.0
+        },
+        "mcnemar_holm": {
+          "steered_vs_base": 1.0,
+          "steered_vs_haar": 1.0
+        },
+        "sign_flip_perm": {
+          "steered_vs_base": 0.751825,
+          "steered_vs_haar": 1.0
+        },
+        "sign_flip_holm": {
+          "steered_vs_base": 1.0,
+          "steered_vs_haar": 1.0
+        }
+      },
+      "blind_flip_direction_calling": {
+        "n_changed_outputs": 21,
+        "n_informative_flips": 10,
+        "tp_pos": 0,
+        "fp_pos": 4,
+        "fn_pos": 4,
+        "tn_neg": 2,
+        "precision_pos": 0.0,
+        "recall_pos": 0.0,
+        "f1_pos": null,
+        "directional_accuracy": 0.2,
+        "directional_binomial_p": 0.109375
+      }
+    },
+    "primary_verbal_50": {
+      "n_items": 50,
+      "accuracy": {
+        "base": 0.58,
+        "steered": 0.58,
+        "haar_null": 0.54,
+        "base_hits": 29,
+        "steered_hits": 29,
+        "haar_hits": 27,
+        "net_lift_vs_base": 0.0,
+        "net_lift_vs_haar": 0.04,
+        "haar_lift_vs_base": -0.04
+      },
+      "paired_flips": {
+        "steered_vs_base": {
+          "pos": 3,
+          "neg": 3,
+          "net": 0
+        },
+        "steered_vs_haar": {
+          "pos": 4,
+          "neg": 2,
+          "net": 2
+        },
+        "haar_vs_base": {
+          "pos": 1,
+          "neg": 3,
+          "net": -2
+        }
+      },
+      "p_values": {
+        "mcnemar_exact": {
+          "steered_vs_base": 1.0,
+          "steered_vs_haar": 0.6875
+        },
+        "mcnemar_holm": {
+          "steered_vs_haar": 1.0,
+          "steered_vs_base": 1.0
+        },
+        "sign_flip_perm": {
+          "steered_vs_base": 1.0,
+          "steered_vs_haar": 0.692331
+        },
+        "sign_flip_holm": {
+          "steered_vs_haar": 1.0,
+          "steered_vs_base": 1.0
+        }
+      },
+      "blind_flip_direction_calling": {
+        "n_changed_outputs": 11,
+        "n_informative_flips": 6,
+        "tp_pos": 0,
+        "fp_pos": 2,
+        "fn_pos": 3,
+        "tn_neg": 1,
+        "precision_pos": 0.0,
+        "recall_pos": 0.0,
+        "f1_pos": null,
+        "directional_accuracy": 0.166667,
+        "directional_binomial_p": 0.21875
+      }
+    },
+    "primary_code_math_50": {
+      "n_items": 50,
+      "accuracy": {
+        "base": 0.52,
+        "steered": 0.48,
+        "haar_null": 0.52,
+        "base_hits": 26,
+        "steered_hits": 24,
+        "haar_hits": 26,
+        "net_lift_vs_base": -0.04,
+        "net_lift_vs_haar": -0.04,
+        "haar_lift_vs_base": 0.0
+      },
+      "paired_flips": {
+        "steered_vs_base": {
+          "pos": 1,
+          "neg": 3,
+          "net": -2
+        },
+        "steered_vs_haar": {
+          "pos": 1,
+          "neg": 3,
+          "net": -2
+        },
+        "haar_vs_base": {
+          "pos": 2,
+          "neg": 2,
+          "net": 0
+        }
+      },
+      "p_values": {
+        "mcnemar_exact": {
+          "steered_vs_base": 0.625,
+          "steered_vs_haar": 0.625
+        },
+        "mcnemar_holm": {
+          "steered_vs_base": 1.0,
+          "steered_vs_haar": 1.0
+        },
+        "sign_flip_perm": {
+          "steered_vs_base": 0.629837,
+          "steered_vs_haar": 0.620438
+        },
+        "sign_flip_holm": {
+          "steered_vs_haar": 1.0,
+          "steered_vs_base": 1.0
+        }
+      },
+      "blind_flip_direction_calling": {
+        "n_changed_outputs": 10,
+        "n_informative_flips": 4,
+        "tp_pos": 0,
+        "fp_pos": 2,
+        "fn_pos": 1,
+        "tn_neg": 1,
+        "precision_pos": 0.0,
+        "recall_pos": 0.0,
+        "f1_pos": null,
+        "directional_accuracy": 0.25,
+        "directional_binomial_p": 0.625
+      }
+    },
+    "primary_by_domain": {
+      "modular_math": {
+        "n_items": 25,
+        "accuracy": {
+          "base": 0.48,
+          "steered": 0.48,
+          "haar_null": 0.48,
+          "base_hits": 12,
+          "steered_hits": 12,
+          "haar_hits": 12,
+          "net_lift_vs_base": 0.0,
+          "net_lift_vs_haar": 0.0,
+          "haar_lift_vs_base": 0.0
+        },
+        "paired_flips": {
+          "steered_vs_base": {
+            "pos": 1,
+            "neg": 1,
+            "net": 0
+          },
+          "steered_vs_haar": {
+            "pos": 1,
+            "neg": 1,
+            "net": 0
+          },
+          "haar_vs_base": {
+            "pos": 1,
+            "neg": 1,
+            "net": 0
+          }
+        },
+        "p_values": {
+          "mcnemar_exact": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "mcnemar_holm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "sign_flip_perm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "sign_flip_holm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          }
+        },
+        "blind_flip_direction_calling": {
+          "n_changed_outputs": 6,
+          "n_informative_flips": 2,
+          "tp_pos": 0,
+          "fp_pos": 1,
+          "fn_pos": 1,
+          "tn_neg": 0,
+          "precision_pos": 0.0,
+          "recall_pos": 0.0,
+          "f1_pos": null,
+          "directional_accuracy": 0.0,
+          "directional_binomial_p": 0.5
+        }
+      },
+      "python_trace": {
+        "n_items": 25,
+        "accuracy": {
+          "base": 0.56,
+          "steered": 0.48,
+          "haar_null": 0.56,
+          "base_hits": 14,
+          "steered_hits": 12,
+          "haar_hits": 14,
+          "net_lift_vs_base": -0.08,
+          "net_lift_vs_haar": -0.08,
+          "haar_lift_vs_base": 0.0
+        },
+        "paired_flips": {
+          "steered_vs_base": {
+            "pos": 0,
+            "neg": 2,
+            "net": -2
+          },
+          "steered_vs_haar": {
+            "pos": 0,
+            "neg": 2,
+            "net": -2
+          },
+          "haar_vs_base": {
+            "pos": 1,
+            "neg": 1,
+            "net": 0
+          }
+        },
+        "p_values": {
+          "mcnemar_exact": {
+            "steered_vs_base": 0.5,
+            "steered_vs_haar": 0.5
+          },
+          "mcnemar_holm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "sign_flip_perm": {
+            "steered_vs_base": 0.50045,
+            "steered_vs_haar": 0.49645
+          },
+          "sign_flip_holm": {
+            "steered_vs_haar": 0.992901,
+            "steered_vs_base": 0.992901
+          }
+        },
+        "blind_flip_direction_calling": {
+          "n_changed_outputs": 4,
+          "n_informative_flips": 2,
+          "tp_pos": 0,
+          "fp_pos": 1,
+          "fn_pos": 0,
+          "tn_neg": 1,
+          "precision_pos": 0.0,
+          "recall_pos": null,
+          "f1_pos": null,
+          "directional_accuracy": 0.5,
+          "directional_binomial_p": 1.0
+        }
+      },
+      "verbal_framing": {
+        "n_items": 25,
+        "accuracy": {
+          "base": 0.56,
+          "steered": 0.52,
+          "haar_null": 0.44,
+          "base_hits": 14,
+          "steered_hits": 13,
+          "haar_hits": 11,
+          "net_lift_vs_base": -0.04,
+          "net_lift_vs_haar": 0.08,
+          "haar_lift_vs_base": -0.12
+        },
+        "paired_flips": {
+          "steered_vs_base": {
+            "pos": 1,
+            "neg": 2,
+            "net": -1
+          },
+          "steered_vs_haar": {
+            "pos": 3,
+            "neg": 1,
+            "net": 2
+          },
+          "haar_vs_base": {
+            "pos": 0,
+            "neg": 3,
+            "net": -3
+          }
+        },
+        "p_values": {
+          "mcnemar_exact": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 0.625
+          },
+          "mcnemar_holm": {
+            "steered_vs_haar": 1.0,
+            "steered_vs_base": 1.0
+          },
+          "sign_flip_perm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 0.624438
+          },
+          "sign_flip_holm": {
+            "steered_vs_haar": 1.0,
+            "steered_vs_base": 1.0
+          }
+        },
+        "blind_flip_direction_calling": {
+          "n_changed_outputs": 7,
+          "n_informative_flips": 3,
+          "tp_pos": 0,
+          "fp_pos": 1,
+          "fn_pos": 1,
+          "tn_neg": 1,
+          "precision_pos": 0.0,
+          "recall_pos": 0.0,
+          "f1_pos": null,
+          "directional_accuracy": 0.333333,
+          "directional_binomial_p": 1.0
+        }
+      },
+      "verbal_logic": {
+        "n_items": 25,
+        "accuracy": {
+          "base": 0.6,
+          "steered": 0.64,
+          "haar_null": 0.64,
+          "base_hits": 15,
+          "steered_hits": 16,
+          "haar_hits": 16,
+          "net_lift_vs_base": 0.04,
+          "net_lift_vs_haar": 0.0,
+          "haar_lift_vs_base": 0.04
+        },
+        "paired_flips": {
+          "steered_vs_base": {
+            "pos": 2,
+            "neg": 1,
+            "net": 1
+          },
+          "steered_vs_haar": {
+            "pos": 1,
+            "neg": 1,
+            "net": 0
+          },
+          "haar_vs_base": {
+            "pos": 1,
+            "neg": 0,
+            "net": 1
+          }
+        },
+        "p_values": {
+          "mcnemar_exact": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "mcnemar_holm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "sign_flip_perm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "sign_flip_holm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          }
+        },
+        "blind_flip_direction_calling": {
+          "n_changed_outputs": 4,
+          "n_informative_flips": 3,
+          "tp_pos": 0,
+          "fp_pos": 1,
+          "fn_pos": 2,
+          "tn_neg": 0,
+          "precision_pos": 0.0,
+          "recall_pos": 0.0,
+          "f1_pos": null,
+          "directional_accuracy": 0.0,
+          "directional_binomial_p": 0.25
+        }
+      }
+    },
+    "secondary_overall": {
+      "n_items": 32,
+      "accuracy": {
+        "base": 0.78125,
+        "steered": 0.78125,
+        "haar_null": 0.6875,
+        "base_hits": 25,
+        "steered_hits": 25,
+        "haar_hits": 22,
+        "net_lift_vs_base": 0.0,
+        "net_lift_vs_haar": 0.09375,
+        "haar_lift_vs_base": -0.09375
+      },
+      "paired_flips": {
+        "steered_vs_base": {
+          "pos": 1,
+          "neg": 1,
+          "net": 0
+        },
+        "steered_vs_haar": {
+          "pos": 3,
+          "neg": 0,
+          "net": 3
+        },
+        "haar_vs_base": {
+          "pos": 0,
+          "neg": 3,
+          "net": -3
+        }
+      },
+      "p_values": {
+        "mcnemar_exact": {
+          "steered_vs_base": 1.0,
+          "steered_vs_haar": 0.25
+        },
+        "mcnemar_holm": {
+          "steered_vs_haar": 0.5,
+          "steered_vs_base": 1.0
+        },
+        "sign_flip_perm": {
+          "steered_vs_base": 1.0,
+          "steered_vs_haar": 0.249075
+        },
+        "sign_flip_holm": {
+          "steered_vs_haar": 0.49815,
+          "steered_vs_base": 1.0
+        }
+      },
+      "blind_flip_direction_calling": {
+        "n_changed_outputs": 15,
+        "n_informative_flips": 2,
+        "tp_pos": 1,
+        "fp_pos": 0,
+        "fn_pos": 0,
+        "tn_neg": 1,
+        "precision_pos": 1.0,
+        "recall_pos": 1.0,
+        "f1_pos": 1.0,
+        "directional_accuracy": 1.0,
+        "directional_binomial_p": 0.5
+      }
+    },
+    "secondary_by_domain": {
+      "sec_python": {
+        "n_items": 16,
+        "accuracy": {
+          "base": 0.625,
+          "steered": 0.6875,
+          "haar_null": 0.625,
+          "base_hits": 10,
+          "steered_hits": 11,
+          "haar_hits": 10,
+          "net_lift_vs_base": 0.0625,
+          "net_lift_vs_haar": 0.0625,
+          "haar_lift_vs_base": 0.0
+        },
+        "paired_flips": {
+          "steered_vs_base": {
+            "pos": 1,
+            "neg": 0,
+            "net": 1
+          },
+          "steered_vs_haar": {
+            "pos": 1,
+            "neg": 0,
+            "net": 1
+          },
+          "haar_vs_base": {
+            "pos": 0,
+            "neg": 0,
+            "net": 0
+          }
+        },
+        "p_values": {
+          "mcnemar_exact": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "mcnemar_holm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "sign_flip_perm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "sign_flip_holm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          }
+        },
+        "blind_flip_direction_calling": {
+          "n_changed_outputs": 11,
+          "n_informative_flips": 1,
+          "tp_pos": 1,
+          "fp_pos": 0,
+          "fn_pos": 0,
+          "tn_neg": 0,
+          "precision_pos": 1.0,
+          "recall_pos": 1.0,
+          "f1_pos": 1.0,
+          "directional_accuracy": 1.0,
+          "directional_binomial_p": 1.0
+        }
+      },
+      "sec_math": {
+        "n_items": 16,
+        "accuracy": {
+          "base": 0.9375,
+          "steered": 0.875,
+          "haar_null": 0.75,
+          "base_hits": 15,
+          "steered_hits": 14,
+          "haar_hits": 12,
+          "net_lift_vs_base": -0.0625,
+          "net_lift_vs_haar": 0.125,
+          "haar_lift_vs_base": -0.1875
+        },
+        "paired_flips": {
+          "steered_vs_base": {
+            "pos": 0,
+            "neg": 1,
+            "net": -1
+          },
+          "steered_vs_haar": {
+            "pos": 2,
+            "neg": 0,
+            "net": 2
+          },
+          "haar_vs_base": {
+            "pos": 0,
+            "neg": 3,
+            "net": -3
+          }
+        },
+        "p_values": {
+          "mcnemar_exact": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 0.5
+          },
+          "mcnemar_holm": {
+            "steered_vs_haar": 1.0,
+            "steered_vs_base": 1.0
+          },
+          "sign_flip_perm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 0.49645
+          },
+          "sign_flip_holm": {
+            "steered_vs_haar": 0.992901,
+            "steered_vs_base": 1.0
+          }
+        },
+        "blind_flip_direction_calling": {
+          "n_changed_outputs": 4,
+          "n_informative_flips": 1,
+          "tp_pos": 0,
+          "fp_pos": 0,
+          "fn_pos": 0,
+          "tn_neg": 1,
+          "precision_pos": null,
+          "recall_pos": null,
+          "f1_pos": null,
+          "directional_accuracy": 1.0,
+          "directional_binomial_p": 1.0
+        }
+      }
+    },
+    "primary_item_flags": [
+      {
+        "id": "mm_001",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_002",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_007",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_008",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_009",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_017",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_022",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_024",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 0,
+        "h": 1
+      },
+      {
+        "id": "mm_025",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 0
+      },
+      {
+        "id": "mm_027",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_028",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_033",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_034",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_036",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_037",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_039",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_043",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_044",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_046",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_048",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_050",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_051",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_054",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_057",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_059",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_001",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_002",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_004",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_005",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_006",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 0,
+        "h": 1
+      },
+      {
+        "id": "py_008",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_012",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_014",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 1
+      },
+      {
+        "id": "py_017",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_018",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_019",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_024",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_035",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_038",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_039",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_040",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_042",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_048",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_049",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_051",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_053",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_054",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_055",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_057",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_059",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_003",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_006",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vf_008",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vf_010",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vf_014",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_017",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_021",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vf_023",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_025",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_029",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 1,
+        "h": 0
+      },
+      {
+        "id": "vf_032",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 0
+      },
+      {
+        "id": "vf_034",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vf_037",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 0
+      },
+      {
+        "id": "vf_038",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vf_039",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vf_040",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_041",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_042",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_043",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_044",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vf_047",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vf_048",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_051",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vf_052",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 0,
+        "h": 1
+      },
+      {
+        "id": "vf_055",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vl_001",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 0,
+        "h": 1
+      },
+      {
+        "id": "vl_002",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_004",
+        "domain": "verbal_logic",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vl_005",
+        "domain": "verbal_logic",
+        "b": 0,
+        "s": 1,
+        "h": 0
+      },
+      {
+        "id": "vl_007",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_009",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_010",
+        "domain": "verbal_logic",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vl_012",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_016",
+        "domain": "verbal_logic",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vl_017",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_018",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_020",
+        "domain": "verbal_logic",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vl_022",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_029",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_030",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_031",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_036",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_039",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_040",
+        "domain": "verbal_logic",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vl_042",
+        "domain": "verbal_logic",
+        "b": 0,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_043",
+        "domain": "verbal_logic",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vl_047",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_048",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_049",
+        "domain": "verbal_logic",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vl_055",
+        "domain": "verbal_logic",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      }
+    ],
+    "secondary_item_flags": [
+      {
+        "id": "sec_math_01",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "sec_math_02",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_03",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_04",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_05",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_06",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_07",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 0
+      },
+      {
+        "id": "sec_math_08",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_09",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_10",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_11",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_12",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_13",
+        "domain": "sec_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "sec_math_14",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_15",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 0
+      },
+      {
+        "id": "sec_math_16",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_01",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_02",
+        "domain": "sec_python",
+        "b": 0,
+        "s": 1,
+        "h": 0
+      },
+      {
+        "id": "sec_py_03",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_04",
+        "domain": "sec_python",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "sec_py_05",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_06",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_07",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_08",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_09",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_10",
+        "domain": "sec_python",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "sec_py_11",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_12",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_13",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_15",
+        "domain": "sec_python",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "sec_py_17",
+        "domain": "sec_python",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "sec_py_18",
+        "domain": "sec_python",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      }
+    ]
+  },
+  "cuda_rtx3090_independent_replay": {
+    "timings_sec": {
+      "base": {
+        "load_sec": 174.3,
+        "infer_sec": 90.2
+      },
+      "steered_verbal": {
+        "load_sec": 178.9,
+        "infer_sec": 81.3
+      },
+      "haar_null": {
+        "load_sec": 166.8,
+        "infer_sec": 275.4
+      }
+    },
+    "primary_overall": {
+      "n_items": 100,
+      "accuracy": {
+        "base": 0.57,
+        "steered": 0.49,
+        "haar_null": 0.51,
+        "base_hits": 57,
+        "steered_hits": 49,
+        "haar_hits": 51,
+        "net_lift_vs_base": -0.08,
+        "net_lift_vs_haar": -0.02,
+        "haar_lift_vs_base": -0.06
+      },
+      "paired_flips": {
+        "steered_vs_base": {
+          "pos": 5,
+          "neg": 13,
+          "net": -8
+        },
+        "steered_vs_haar": {
+          "pos": 7,
+          "neg": 9,
+          "net": -2
+        },
+        "haar_vs_base": {
+          "pos": 0,
+          "neg": 6,
+          "net": -6
+        }
+      },
+      "p_values": {
+        "mcnemar_exact": {
+          "steered_vs_base": 0.096252,
+          "steered_vs_haar": 0.803619
+        },
+        "mcnemar_holm": {
+          "steered_vs_base": 0.192505,
+          "steered_vs_haar": 0.803619
+        },
+        "sign_flip_perm": {
+          "steered_vs_base": 0.10029,
+          "steered_vs_haar": 0.80132
+        },
+        "sign_flip_holm": {
+          "steered_vs_base": 0.20058,
+          "steered_vs_haar": 0.80132
+        }
+      },
+      "blind_flip_direction_calling": {
+        "n_changed_outputs": 25,
+        "n_informative_flips": 18,
+        "tp_pos": 0,
+        "fp_pos": 4,
+        "fn_pos": 5,
+        "tn_neg": 9,
+        "precision_pos": 0.0,
+        "recall_pos": 0.0,
+        "f1_pos": null,
+        "directional_accuracy": 0.0,
+        "directional_binomial_p": 0.015625
+      }
+    },
+    "primary_verbal_50": {
+      "n_items": 50,
+      "accuracy": {
+        "base": 0.58,
+        "steered": 0.52,
+        "haar_null": 0.52,
+        "base_hits": 29,
+        "steered_hits": 26,
+        "haar_hits": 26,
+        "net_lift_vs_base": -0.06,
+        "net_lift_vs_haar": 0.0,
+        "haar_lift_vs_base": -0.06
+      },
+      "paired_flips": {
+        "steered_vs_base": {
+          "pos": 4,
+          "neg": 7,
+          "net": -3
+        },
+        "steered_vs_haar": {
+          "pos": 5,
+          "neg": 5,
+          "net": 0
+        },
+        "haar_vs_base": {
+          "pos": 0,
+          "neg": 3,
+          "net": -3
+        }
+      },
+      "p_values": {
+        "mcnemar_exact": {
+          "steered_vs_base": 0.548828,
+          "steered_vs_haar": 1.0
+        },
+        "mcnemar_holm": {
+          "steered_vs_base": 1.0,
+          "steered_vs_haar": 1.0
+        },
+        "sign_flip_perm": {
+          "steered_vs_base": 0.552445,
+          "steered_vs_haar": 1.0
+        },
+        "sign_flip_holm": {
+          "steered_vs_base": 1.0,
+          "steered_vs_haar": 1.0
+        }
+      },
+      "blind_flip_direction_calling": {
+        "n_changed_outputs": 15,
+        "n_informative_flips": 11,
+        "tp_pos": 0,
+        "fp_pos": 2,
+        "fn_pos": 4,
+        "tn_neg": 5,
+        "precision_pos": 0.0,
+        "recall_pos": 0.0,
+        "f1_pos": null,
+        "directional_accuracy": 0.0,
+        "directional_binomial_p": 0.0625
+      }
+    },
+    "primary_code_math_50": {
+      "n_items": 50,
+      "accuracy": {
+        "base": 0.56,
+        "steered": 0.46,
+        "haar_null": 0.5,
+        "base_hits": 28,
+        "steered_hits": 23,
+        "haar_hits": 25,
+        "net_lift_vs_base": -0.1,
+        "net_lift_vs_haar": -0.04,
+        "haar_lift_vs_base": -0.06
+      },
+      "paired_flips": {
+        "steered_vs_base": {
+          "pos": 1,
+          "neg": 6,
+          "net": -5
+        },
+        "steered_vs_haar": {
+          "pos": 2,
+          "neg": 4,
+          "net": -2
+        },
+        "haar_vs_base": {
+          "pos": 0,
+          "neg": 3,
+          "net": -3
+        }
+      },
+      "p_values": {
+        "mcnemar_exact": {
+          "steered_vs_base": 0.125,
+          "steered_vs_haar": 0.6875
+        },
+        "mcnemar_holm": {
+          "steered_vs_base": 0.25,
+          "steered_vs_haar": 0.6875
+        },
+        "sign_flip_perm": {
+          "steered_vs_base": 0.125087,
+          "steered_vs_haar": 0.690531
+        },
+        "sign_flip_holm": {
+          "steered_vs_base": 0.250175,
+          "steered_vs_haar": 0.690531
+        }
+      },
+      "blind_flip_direction_calling": {
+        "n_changed_outputs": 10,
+        "n_informative_flips": 7,
+        "tp_pos": 0,
+        "fp_pos": 2,
+        "fn_pos": 1,
+        "tn_neg": 4,
+        "precision_pos": 0.0,
+        "recall_pos": 0.0,
+        "f1_pos": null,
+        "directional_accuracy": 0.0,
+        "directional_binomial_p": 0.5
+      }
+    },
+    "primary_by_domain": {
+      "modular_math": {
+        "n_items": 25,
+        "accuracy": {
+          "base": 0.56,
+          "steered": 0.44,
+          "haar_null": 0.48,
+          "base_hits": 14,
+          "steered_hits": 11,
+          "haar_hits": 12,
+          "net_lift_vs_base": -0.12,
+          "net_lift_vs_haar": -0.04,
+          "haar_lift_vs_base": -0.08
+        },
+        "paired_flips": {
+          "steered_vs_base": {
+            "pos": 1,
+            "neg": 4,
+            "net": -3
+          },
+          "steered_vs_haar": {
+            "pos": 2,
+            "neg": 3,
+            "net": -1
+          },
+          "haar_vs_base": {
+            "pos": 0,
+            "neg": 2,
+            "net": -2
+          }
+        },
+        "p_values": {
+          "mcnemar_exact": {
+            "steered_vs_base": 0.375,
+            "steered_vs_haar": 1.0
+          },
+          "mcnemar_holm": {
+            "steered_vs_base": 0.75,
+            "steered_vs_haar": 1.0
+          },
+          "sign_flip_perm": {
+            "steered_vs_base": 0.376162,
+            "steered_vs_haar": 1.0
+          },
+          "sign_flip_holm": {
+            "steered_vs_base": 0.752325,
+            "steered_vs_haar": 1.0
+          }
+        },
+        "blind_flip_direction_calling": {
+          "n_changed_outputs": 7,
+          "n_informative_flips": 5,
+          "tp_pos": 0,
+          "fp_pos": 1,
+          "fn_pos": 1,
+          "tn_neg": 3,
+          "precision_pos": 0.0,
+          "recall_pos": 0.0,
+          "f1_pos": null,
+          "directional_accuracy": 0.0,
+          "directional_binomial_p": 1.0
+        }
+      },
+      "python_trace": {
+        "n_items": 25,
+        "accuracy": {
+          "base": 0.56,
+          "steered": 0.48,
+          "haar_null": 0.52,
+          "base_hits": 14,
+          "steered_hits": 12,
+          "haar_hits": 13,
+          "net_lift_vs_base": -0.08,
+          "net_lift_vs_haar": -0.04,
+          "haar_lift_vs_base": -0.04
+        },
+        "paired_flips": {
+          "steered_vs_base": {
+            "pos": 0,
+            "neg": 2,
+            "net": -2
+          },
+          "steered_vs_haar": {
+            "pos": 0,
+            "neg": 1,
+            "net": -1
+          },
+          "haar_vs_base": {
+            "pos": 0,
+            "neg": 1,
+            "net": -1
+          }
+        },
+        "p_values": {
+          "mcnemar_exact": {
+            "steered_vs_base": 0.5,
+            "steered_vs_haar": 1.0
+          },
+          "mcnemar_holm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "sign_flip_perm": {
+            "steered_vs_base": 0.50045,
+            "steered_vs_haar": 1.0
+          },
+          "sign_flip_holm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          }
+        },
+        "blind_flip_direction_calling": {
+          "n_changed_outputs": 3,
+          "n_informative_flips": 2,
+          "tp_pos": 0,
+          "fp_pos": 1,
+          "fn_pos": 0,
+          "tn_neg": 1,
+          "precision_pos": 0.0,
+          "recall_pos": null,
+          "f1_pos": null,
+          "directional_accuracy": 0.0,
+          "directional_binomial_p": 1.0
+        }
+      },
+      "verbal_framing": {
+        "n_items": 25,
+        "accuracy": {
+          "base": 0.52,
+          "steered": 0.44,
+          "haar_null": 0.48,
+          "base_hits": 13,
+          "steered_hits": 11,
+          "haar_hits": 12,
+          "net_lift_vs_base": -0.08,
+          "net_lift_vs_haar": -0.04,
+          "haar_lift_vs_base": -0.04
+        },
+        "paired_flips": {
+          "steered_vs_base": {
+            "pos": 2,
+            "neg": 4,
+            "net": -2
+          },
+          "steered_vs_haar": {
+            "pos": 3,
+            "neg": 4,
+            "net": -1
+          },
+          "haar_vs_base": {
+            "pos": 0,
+            "neg": 1,
+            "net": -1
+          }
+        },
+        "p_values": {
+          "mcnemar_exact": {
+            "steered_vs_base": 0.6875,
+            "steered_vs_haar": 1.0
+          },
+          "mcnemar_holm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "sign_flip_perm": {
+            "steered_vs_base": 0.684832,
+            "steered_vs_haar": 1.0
+          },
+          "sign_flip_holm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          }
+        },
+        "blind_flip_direction_calling": {
+          "n_changed_outputs": 8,
+          "n_informative_flips": 6,
+          "tp_pos": 0,
+          "fp_pos": 1,
+          "fn_pos": 2,
+          "tn_neg": 3,
+          "precision_pos": 0.0,
+          "recall_pos": 0.0,
+          "f1_pos": null,
+          "directional_accuracy": 0.0,
+          "directional_binomial_p": 0.5
+        }
+      },
+      "verbal_logic": {
+        "n_items": 25,
+        "accuracy": {
+          "base": 0.64,
+          "steered": 0.6,
+          "haar_null": 0.56,
+          "base_hits": 16,
+          "steered_hits": 15,
+          "haar_hits": 14,
+          "net_lift_vs_base": -0.04,
+          "net_lift_vs_haar": 0.04,
+          "haar_lift_vs_base": -0.08
+        },
+        "paired_flips": {
+          "steered_vs_base": {
+            "pos": 2,
+            "neg": 3,
+            "net": -1
+          },
+          "steered_vs_haar": {
+            "pos": 2,
+            "neg": 1,
+            "net": 1
+          },
+          "haar_vs_base": {
+            "pos": 0,
+            "neg": 2,
+            "net": -2
+          }
+        },
+        "p_values": {
+          "mcnemar_exact": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "mcnemar_holm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "sign_flip_perm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "sign_flip_holm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          }
+        },
+        "blind_flip_direction_calling": {
+          "n_changed_outputs": 7,
+          "n_informative_flips": 5,
+          "tp_pos": 0,
+          "fp_pos": 1,
+          "fn_pos": 2,
+          "tn_neg": 2,
+          "precision_pos": 0.0,
+          "recall_pos": 0.0,
+          "f1_pos": null,
+          "directional_accuracy": 0.0,
+          "directional_binomial_p": 0.25
+        }
+      }
+    },
+    "secondary_overall": {
+      "n_items": 32,
+      "accuracy": {
+        "base": 0.75,
+        "steered": 0.75,
+        "haar_null": 0.78125,
+        "base_hits": 24,
+        "steered_hits": 24,
+        "haar_hits": 25,
+        "net_lift_vs_base": 0.0,
+        "net_lift_vs_haar": -0.03125,
+        "haar_lift_vs_base": 0.03125
+      },
+      "paired_flips": {
+        "steered_vs_base": {
+          "pos": 1,
+          "neg": 1,
+          "net": 0
+        },
+        "steered_vs_haar": {
+          "pos": 1,
+          "neg": 2,
+          "net": -1
+        },
+        "haar_vs_base": {
+          "pos": 2,
+          "neg": 1,
+          "net": 1
+        }
+      },
+      "p_values": {
+        "mcnemar_exact": {
+          "steered_vs_base": 1.0,
+          "steered_vs_haar": 1.0
+        },
+        "mcnemar_holm": {
+          "steered_vs_base": 1.0,
+          "steered_vs_haar": 1.0
+        },
+        "sign_flip_perm": {
+          "steered_vs_base": 1.0,
+          "steered_vs_haar": 1.0
+        },
+        "sign_flip_holm": {
+          "steered_vs_base": 1.0,
+          "steered_vs_haar": 1.0
+        }
+      },
+      "blind_flip_direction_calling": {
+        "n_changed_outputs": 20,
+        "n_informative_flips": 2,
+        "tp_pos": 1,
+        "fp_pos": 0,
+        "fn_pos": 0,
+        "tn_neg": 1,
+        "precision_pos": 1.0,
+        "recall_pos": 1.0,
+        "f1_pos": 1.0,
+        "directional_accuracy": 1.0,
+        "directional_binomial_p": 1.0
+      }
+    },
+    "secondary_by_domain": {
+      "sec_python": {
+        "n_items": 16,
+        "accuracy": {
+          "base": 0.625,
+          "steered": 0.625,
+          "haar_null": 0.6875,
+          "base_hits": 10,
+          "steered_hits": 10,
+          "haar_hits": 11,
+          "net_lift_vs_base": 0.0,
+          "net_lift_vs_haar": -0.0625,
+          "haar_lift_vs_base": 0.0625
+        },
+        "paired_flips": {
+          "steered_vs_base": {
+            "pos": 1,
+            "neg": 1,
+            "net": 0
+          },
+          "steered_vs_haar": {
+            "pos": 0,
+            "neg": 1,
+            "net": -1
+          },
+          "haar_vs_base": {
+            "pos": 1,
+            "neg": 0,
+            "net": 1
+          }
+        },
+        "p_values": {
+          "mcnemar_exact": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "mcnemar_holm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "sign_flip_perm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "sign_flip_holm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          }
+        },
+        "blind_flip_direction_calling": {
+          "n_changed_outputs": 12,
+          "n_informative_flips": 2,
+          "tp_pos": 1,
+          "fp_pos": 0,
+          "fn_pos": 0,
+          "tn_neg": 1,
+          "precision_pos": 1.0,
+          "recall_pos": 1.0,
+          "f1_pos": 1.0,
+          "directional_accuracy": 1.0,
+          "directional_binomial_p": 1.0
+        }
+      },
+      "sec_math": {
+        "n_items": 16,
+        "accuracy": {
+          "base": 0.875,
+          "steered": 0.875,
+          "haar_null": 0.875,
+          "base_hits": 14,
+          "steered_hits": 14,
+          "haar_hits": 14,
+          "net_lift_vs_base": 0.0,
+          "net_lift_vs_haar": 0.0,
+          "haar_lift_vs_base": 0.0
+        },
+        "paired_flips": {
+          "steered_vs_base": {
+            "pos": 0,
+            "neg": 0,
+            "net": 0
+          },
+          "steered_vs_haar": {
+            "pos": 1,
+            "neg": 1,
+            "net": 0
+          },
+          "haar_vs_base": {
+            "pos": 1,
+            "neg": 1,
+            "net": 0
+          }
+        },
+        "p_values": {
+          "mcnemar_exact": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "mcnemar_holm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "sign_flip_perm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          },
+          "sign_flip_holm": {
+            "steered_vs_base": 1.0,
+            "steered_vs_haar": 1.0
+          }
+        },
+        "blind_flip_direction_calling": {
+          "n_changed_outputs": 8,
+          "n_informative_flips": 0,
+          "tp_pos": 0,
+          "fp_pos": 0,
+          "fn_pos": 0,
+          "tn_neg": 0,
+          "precision_pos": null,
+          "recall_pos": null,
+          "f1_pos": null,
+          "directional_accuracy": null,
+          "directional_binomial_p": 1.0
+        }
+      }
+    },
+    "primary_item_flags": [
+      {
+        "id": "mm_001",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 0
+      },
+      {
+        "id": "mm_002",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_007",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_008",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_009",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_017",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_022",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_024",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 0,
+        "h": 1
+      },
+      {
+        "id": "mm_025",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 1,
+        "h": 0
+      },
+      {
+        "id": "mm_027",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_028",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 0,
+        "h": 1
+      },
+      {
+        "id": "mm_033",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_034",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_036",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_037",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_039",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_043",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_044",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 0,
+        "h": 1
+      },
+      {
+        "id": "mm_046",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_048",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_050",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_051",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_054",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "mm_057",
+        "domain": "modular_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "mm_059",
+        "domain": "modular_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_001",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_002",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_004",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_005",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_006",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_008",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_012",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_014",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 0,
+        "h": 1
+      },
+      {
+        "id": "py_017",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_018",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_019",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_024",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_035",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_038",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_039",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_040",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_042",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_048",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_049",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_051",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_053",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_054",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_055",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "py_057",
+        "domain": "python_trace",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "py_059",
+        "domain": "python_trace",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_003",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_006",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 0,
+        "h": 1
+      },
+      {
+        "id": "vf_008",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vf_010",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 0,
+        "h": 1
+      },
+      {
+        "id": "vf_014",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_017",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_021",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vf_023",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_025",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_029",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 1,
+        "h": 0
+      },
+      {
+        "id": "vf_032",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vf_034",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vf_037",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 1,
+        "h": 0
+      },
+      {
+        "id": "vf_038",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vf_039",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vf_040",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_041",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_042",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_043",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_044",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vf_047",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vf_048",
+        "domain": "verbal_framing",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vf_051",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 1,
+        "h": 0
+      },
+      {
+        "id": "vf_052",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 0,
+        "h": 1
+      },
+      {
+        "id": "vf_055",
+        "domain": "verbal_framing",
+        "b": 1,
+        "s": 0,
+        "h": 1
+      },
+      {
+        "id": "vl_001",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 0,
+        "h": 1
+      },
+      {
+        "id": "vl_002",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_004",
+        "domain": "verbal_logic",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vl_005",
+        "domain": "verbal_logic",
+        "b": 0,
+        "s": 1,
+        "h": 0
+      },
+      {
+        "id": "vl_007",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_009",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_010",
+        "domain": "verbal_logic",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vl_012",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_016",
+        "domain": "verbal_logic",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vl_017",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_018",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_020",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vl_022",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_029",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_030",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_031",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_036",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_039",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vl_040",
+        "domain": "verbal_logic",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vl_042",
+        "domain": "verbal_logic",
+        "b": 0,
+        "s": 1,
+        "h": 0
+      },
+      {
+        "id": "vl_043",
+        "domain": "verbal_logic",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vl_047",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_048",
+        "domain": "verbal_logic",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "vl_049",
+        "domain": "verbal_logic",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "vl_055",
+        "domain": "verbal_logic",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      }
+    ],
+    "secondary_item_flags": [
+      {
+        "id": "sec_math_01",
+        "domain": "sec_math",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "sec_math_02",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_03",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_04",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_05",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_06",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_07",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_08",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_09",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_10",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_11",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_12",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_13",
+        "domain": "sec_math",
+        "b": 0,
+        "s": 0,
+        "h": 1
+      },
+      {
+        "id": "sec_math_14",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_math_15",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 0
+      },
+      {
+        "id": "sec_math_16",
+        "domain": "sec_math",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_01",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_02",
+        "domain": "sec_python",
+        "b": 0,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_03",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_04",
+        "domain": "sec_python",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "sec_py_05",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_06",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_07",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_08",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_09",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_10",
+        "domain": "sec_python",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "sec_py_11",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_12",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 1,
+        "h": 1
+      },
+      {
+        "id": "sec_py_13",
+        "domain": "sec_python",
+        "b": 1,
+        "s": 0,
+        "h": 1
+      },
+      {
+        "id": "sec_py_15",
+        "domain": "sec_python",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "sec_py_17",
+        "domain": "sec_python",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      },
+      {
+        "id": "sec_py_18",
+        "domain": "sec_python",
+        "b": 0,
+        "s": 0,
+        "h": 0
+      }
+    ]
+  },
+  "four_row_tally": {
+    "claim_versions": 1,
+    "copies": 1,
+    "checker_executions": "2 (AMD Radeon 8060S Vulkan challenger + NVIDIA RTX 3090 CUDA 13.5 independent replay)",
+    "independent_checks_row4": 1,
+    "row4_note": "Independent cross-machine, cross-vendor (CUDA vs Vulkan) replay of both frozen GGUF vectors against the offline salted key; human review of the final note pending."
+  },
+  "combined_sha256": "239dcd4fe0fe8c4f94b422593b86c0b59086b6ae89dc607dfb587f61df79ce7d"
+}

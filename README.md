@@ -51,7 +51,7 @@ The [`closure-obstruction`](closure-obstruction/README.md) directory holds an au
 
 ## Blind 35B steering crucible
 
-The [`steering-crucible-35b`](steering-crucible-35b/README.md) directory holds the Step-0 deterministic RTX 3090 CUDA 13.5 parity receipt (`llama-server b12977`, locked `ggml-org/Qwen3.6-35B-A3B-GGUF` `Q4_K_M`, `SHA-256: f4ffe03c…`), the Step-2 unlabeled blind prompt manifest (`N = 100` exact 25/25/25/25 balanced forced-choice Primary Arm calibrated to `57.0%` baseline + `N = 32` 240-token free-form Secondary Arm calibrated to `75.0%` baseline, paired with a salted SHA-256 commitment to the offline answer key), and the zero-dependency tamper-checked scorer (`python steering-crucible-35b/test_crucible_protocol.py`). Prepared for [Issue #1](https://github.com/kupitzc/open-research-checks/issues/1).
+The [`steering-crucible-35b`](steering-crucible-35b/README.md) directory holds the complete pre-registered, label-blind steering audit on locked `ggml-org/Qwen3.6-35B-A3B-GGUF` (`Q4_K_M`, `SHA-256: f4ffe03c…`, `llama-server b12977`) co-run with James Jackson ([Issue #1](https://github.com/kupitzc/open-research-checks/issues/1)): Step-0 parity receipt, Step-2 unlabeled manifest (`N = 100` exact 25/25/25/25 balanced forced-choice + `N = 32` 240-token free-form), Step-4 revealed salted answer key (`answer_key_salted_sha256: 73142098…`), independent RTX 3090 CUDA 13.5 replay across all three arms (`base`, frozen `verbal_a26`, orthogonal `haar_a26`), and standalone verifier (`python steering-crucible-35b/score_step4.py`). Both AMD Vulkan and NVIDIA CUDA independently returned clean `HOLD` on both arms (`Row 4 = 1`).
 
 ## Goldwave Living-Recursive FlashDecode & 2-Bit WHT Wave-Sketch (RTX 3090 / NVRTC CUDA)
 
