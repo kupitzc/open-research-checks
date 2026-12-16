@@ -53,6 +53,10 @@ The [`closure-obstruction`](closure-obstruction/README.md) directory holds an au
 
 The [`steering-crucible-35b`](steering-crucible-35b/README.md) directory holds the Step-0 deterministic RTX 3090 CUDA 13.5 parity receipt (`llama-server b12977`, locked `ggml-org/Qwen3.6-35B-A3B-GGUF` `Q4_K_M`, `SHA-256: f4ffe03c…`), the Step-2 unlabeled blind prompt manifest (`N = 100` exact 25/25/25/25 balanced forced-choice Primary Arm calibrated to `57.0%` baseline + `N = 32` 240-token free-form Secondary Arm calibrated to `75.0%` baseline, paired with a salted SHA-256 commitment to the offline answer key), and the zero-dependency tamper-checked scorer (`python steering-crucible-35b/test_crucible_protocol.py`). Prepared for [Issue #1](https://github.com/kupitzc/open-research-checks/issues/1).
 
+## Goldwave Living-Recursive FlashDecode (RTX 3090 / NVRTC CUDA)
+
+The [`goldwave-flashdecode`](goldwave-flashdecode/README.md) directory holds a zero-dependency NVRTC CUDA FlashDecode plugin (`goldwave_kernel.py`), fast soundness tests (`python goldwave-flashdecode/test_goldwave.py`), a 5-regime synthetic + adversarial benchmark (`bench_synthetic.py`), and a live 28k-token `Qwen/Qwen3-1.7B` evaluation (`bench_real_llm.py`). Tested on RTX 3090 (`sm_86`; built by Neon / Gemini under Colin N. Kupitz's direction; independent cross-family audit pending): exact dense split-K reaches `1.16x–1.28x` over cuDNN 9 at 4k–16k and `1.02x` (`831 GB/s`) at 64k (`1.95x` live decode on strided preallocated static caches); living-recursive certified wave-to-particle pruning hits `2.37x` (64k) to `4.46x` (128k) with `0 / 65,536` bound violations on coherent clustered memory, while honestly exposing the 128-dimensional worst-case ball wall (`0.0%–0.2%` pruning) on real trained `Qwen3-1.7B` weights.
+
 ## Application sources
 
 [SPARE web app, procedural game textures, and the EPUB edition builder](applications/README.md).
