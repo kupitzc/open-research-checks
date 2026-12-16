@@ -11,10 +11,13 @@ Usage:
 """
 import argparse
 import math
+import os
+import sys
 import torch
 import torch.nn.functional as F
 from torch.nn.attention import SDPBackend, sdpa_kernel
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from goldwave_kernel import GoldwaveEngine
 
 
@@ -203,6 +206,28 @@ def main():
         slack = (st["U"] - true_max).mean().item()
         print(f"  {reg:<25}: violations={n_viol}/{true_max.numel()}  mean_slack={slack:.2f} nats")
         assert n_viol == 0, f"Bound violation detected in {reg}!"
+
+    print("\n=== PART 4: GOLDWAVE-SKETCH 2-BIT WHT (UNCLUSTERED 128D, 4 DIVERGING GQA HEADS) ===")
+    from goldwave_sketch_kernel import GoldwaveSketchEngine
+    seng = GoldwaveSketchEngine(gqa_g=4)
+    print(f"{'N':>7} {'SDPA_us':>9} {'Sketch_us':>10} {'Speedup':>8} {'Pruned':>8} {'ErrMax':>10}")
+    for N in (32768, 65536, 131072):
+        torch.manual_seed(2026)
+        k = torch.randn(1, Hkv, N, D, dtype=torch.float16, device="cuda")
+        v = torch.randn(1, Hkv, N, D, dtype=torch.float16, device="cuda")
+        q = torch.randn(1, Hkv * 4, 1, D, dtype=torch.float16, device="cuda")
+        for h in range(Hkv):
+            for g_i in range(4):
+                pos = torch.randint(100, N - 100, (16,), device="cuda")
+                k[0, h, pos] = (q[0, h * 4 + g_i, 0].float() * 1.4).half()
+        mu_h, uv_s, sig_s = seng.build_sketch(k)
+        ref = run_sdpa(q, k, v)
+        out, st = seng.sketch_decode(q, k, v, mu_h, uv_s, sig_s, margin=8.0, return_stats=True)
+        pr = 100.0 * (1.0 - (st["active_count"].float().mean().item() + st["seed_count"].float().mean().item()) / N)
+        err = (out - ref).abs().max().item()
+        t_ref = bench(lambda: run_sdpa(q, k, v))
+        t_sk = bench(lambda: seng.sketch_decode(q, k, v, mu_h, uv_s, sig_s, margin=8.0))
+        print(f"{N:7d} {t_ref:9.1f} {t_sk:10.1f} {t_ref/t_sk:7.2f}x {pr:7.2f}% {err:10.2e}")
 
 
 if __name__ == "__main__":

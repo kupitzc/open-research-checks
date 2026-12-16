@@ -1042,6 +1042,7 @@ class GoldwaveEngine:
         if N is None:
             N = K_stride
         M = (N + Bk - 1) // Bk
+        assert M <= 8192, f"Number of blocks M={M} exceeds shared-memory bitmask limit 8192 (increase Bk)."
         if scale is None:
             scale = 1.0 / math.sqrt(D)
         q_gqa = q.contiguous().view(B, Hkv, self.gqa_g, D)

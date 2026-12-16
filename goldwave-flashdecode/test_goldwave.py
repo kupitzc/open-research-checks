@@ -8,9 +8,12 @@ Checks:
   5. Strided preallocated static-cache parity (N < K_stride).
 """
 import math
+import os
+import sys
 import torch
 import torch.nn.functional as F
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from goldwave_kernel import GoldwaveEngine
 
 
@@ -80,6 +83,31 @@ def main():
     assert pruned > 90.0, f"Expected >90% pruning on coherent KV, got {pruned:.1f}%"
     assert err < 2e-3, f"Coherent error too large: {err}"
     print(f"PASS coherent certified pruning (pruned={pruned:.1f}%, cert={cert:.2e}, err={err:.2e}, viol=0)")
+
+    # 5. Goldwave-Sketch 2-Bit WHT unit test (bit-exactness + unclustered 128D pruning!)
+    from goldwave_sketch_kernel import GoldwaveSketchEngine
+    seng = GoldwaveSketchEngine(4)
+    N_sk = 16384
+    k_sk = torch.randn(1, 8, N_sk, D, dtype=torch.float16, device="cuda")
+    v_sk = torch.randn(1, 8, N_sk, D, dtype=torch.float16, device="cuda")
+    q_sk = torch.randn(1, 32, 1, D, dtype=torch.float16, device="cuda")
+    for h in range(8):
+        for g_i in range(4):
+            pos = torch.randint(100, N_sk - 100, (16,), device="cuda")
+            k_sk[0, h, pos] = (q_sk[0, h * 4 + g_i, 0].float() * 1.4).half()
+    mu_h, uv_s, sig_s = seng.build_sketch(k_sk)
+    ref_sk = F.scaled_dot_product_attention(q_sk, k_sk, v_sk, enable_gqa=True)
+    # Full-keep check (margin=100) must match exact FP16!
+    out_full = seng.sketch_decode(q_sk, k_sk, v_sk, mu_h, uv_s, sig_s, margin=100.0)
+    err_full = (out_full - ref_sk).abs().max().item()
+    assert err_full < 2e-3, f"WHT-Sketch full-keep mismatch: {err_full}"
+    # Adaptive pruning check on UNCLUSTERED 128D keys (4 diverging heads)
+    out_sk, st_sk = seng.sketch_decode(q_sk, k_sk, v_sk, mu_h, uv_s, sig_s, margin=8.0, return_stats=True)
+    pr_sk = 100.0 * (1.0 - (st_sk["active_count"].float().mean().item() + st_sk["seed_count"].float().mean().item()) / N_sk)
+    err_sk = (out_sk - ref_sk).abs().max().item()
+    assert pr_sk > 95.0, f"Expected >95% WHT-Sketch pruning on unclustered 128D needles, got {pr_sk:.1f}%"
+    assert err_sk < 5e-2, f"WHT-Sketch error too large: {err_sk}"
+    print(f"PASS 2-bit WHT-Sketch unclustered 128D (pruned={pr_sk:.1f}%, err={err_sk:.2e}, full_keep_err={err_full:.2e})")
     print("ALL GOLDWAVE KERNEL TESTS PASSED.")
 
 
