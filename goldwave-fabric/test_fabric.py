@@ -144,6 +144,20 @@ def main():
             print(f"PASS live mid-session peer-kill failover (healthy=2/3, failed=1, err={err2:.2e})")
         finally:
             coord.close()
+
+        # 5. Authenticated WAN-Ready Peer (HMAC-SHA256 challenge-response accept & reject!)
+        srv_auth = GoldwavePeerServer(sh_p2, auth_token="test-shared-secret")
+        servers.append(srv_auth)
+        coord_ok = GoldwaveCoordinator([(srv_auth.host, srv_auth.port)], peer_timeout_s=1.0, auth_token="test-shared-secret")
+        coord_bad = GoldwaveCoordinator([(srv_auth.host, srv_auth.port)], peer_timeout_s=0.5, auth_token="wrong-secret")
+        try:
+            _, st_auth = coord_ok.query_network(q, mode="certified", eps=1e-3, n_seeds=4)
+            assert st_auth["peers_healthy"] == 1
+            assert coord_bad.conns[0] is None
+            print("PASS HMAC-SHA256 peer auth (valid token accepted, wrong token rejected)")
+        finally:
+            coord_ok.close()
+            coord_bad.close()
         print("ALL GOLDWAVE-FABRIC V2 TESTS PASSED.")
     finally:
         for s in servers:

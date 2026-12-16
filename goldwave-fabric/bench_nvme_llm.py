@@ -63,6 +63,33 @@ def build_haystack(tokenizer, target_tokens: int = 28000):
                             chunks.append(f"\n--- {name} ---\n" + txt[:5000])
                     if sum(len(c) for c in chunks) > target_tokens * 5:
                         break
+        else:
+            for p in sorted(glob.glob(os.path.join(os.path.dirname(stdlib_path), "*.py"))):
+                try:
+                    txt = open(p, "r", encoding="utf-8", errors="ignore").read()
+                    if len(txt) > 800:
+                        chunks.append(f"\n--- {os.path.basename(p)} ---\n" + txt[:5000])
+                except OSError:
+                    continue
+                if sum(len(c) for c in chunks) > target_tokens * 5:
+                    break
+        if not chunks:
+            # Fallback for .pyc-only embedded Python distributions: collect .py from torch/transformers packages
+            for pkg_mod in (torch,):
+                pkg_dir = os.path.dirname(pkg_mod.__file__)
+                for root_d, _, fns in os.walk(pkg_dir):
+                    for fn in sorted(fns):
+                        if fn.endswith(".py"):
+                            try:
+                                txt = open(os.path.join(root_d, fn), "r", encoding="utf-8", errors="ignore").read()
+                                if len(txt) > 800:
+                                    chunks.append(f"\n--- {fn} ---\n" + txt[:5000])
+                            except OSError:
+                                continue
+                        if sum(len(c) for c in chunks) > target_tokens * 5:
+                            break
+                    if sum(len(c) for c in chunks) > target_tokens * 5:
+                        break
         needle = (
             "\n\n[ARCHIVED FIELD LOG — DECEMBER 16]\n"
             "The official verification passphrase recorded for the acoustic calibration run "

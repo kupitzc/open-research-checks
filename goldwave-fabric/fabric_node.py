@@ -13,9 +13,13 @@ New in v2:
        - Optional UDP LAN discovery beacon (`discover_lan_peers`) + explicit `--peers` list.
        - Per-peer socket deadlines & automatic graceful failover when a peer disconnects mid-query!
 """
+import hashlib
+import hmac
 import json
 import math
+import secrets
 import socket
+import ssl
 import struct
 import threading
 import time
@@ -32,6 +36,9 @@ OP_SEED_ACK = 2
 OP_REFINE = 3
 OP_SKIP = 4
 OP_PARTIAL = 5
+OP_AUTH_CHALLENGE = 6
+OP_AUTH_RESP = 7
+OP_AUTH_OK = 8
 OP_SHUTDOWN = 9
 
 DEFAULT_BEACON_PORT = 49157
@@ -380,13 +387,16 @@ class GoldwaveLocalShard:
 # RESILIENT LAN-DISCOVERABLE MESH NETWORK (TCP + UDP BEACON + FAILOVER)
 # ---------------------------------------------------------------------------
 class GoldwavePeerServer:
-    """TCP peer node with optional UDP LAN discovery beacon."""
+    """TCP peer node with optional UDP LAN discovery beacon, HMAC-SHA256 auth, and TLS."""
 
     def __init__(self, shard: GoldwaveLocalShard, host: str = "127.0.0.1", port: int = 0,
                  enable_beacon: bool = False, beacon_port: int = DEFAULT_BEACON_PORT,
-                 node_name: str | None = None):
+                 node_name: str | None = None, auth_token: str | None = None,
+                 ssl_context: ssl.SSLContext | None = None):
         self.shard = shard
         self.node_name = node_name or f"peer-{shard.shard_id}-{shard.device_policy}"
+        self._auth_key = auth_token.encode("utf-8") if auth_token else None
+        self._ssl_ctx = ssl_context
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         self.sock.bind((host, port))
@@ -436,12 +446,31 @@ class GoldwavePeerServer:
             except OSError:
                 break
             conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            if self._ssl_ctx is not None:
+                try:
+                    conn = self._ssl_ctx.wrap_socket(conn, server_side=True)
+                except OSError:
+                    try:
+                        conn.close()
+                    except OSError:
+                        pass
+                    continue
             self._conns.append(conn)
             threading.Thread(target=self._handle_conn, args=(conn,), daemon=True).start()
 
     def _handle_conn(self, conn: socket.socket):
         ctx = None
         try:
+            # Optional challenge-response HMAC-SHA256 authentication for WAN/LAN security
+            if self._auth_key is not None:
+                nonce = secrets.token_bytes(16)
+                send_frame(conn, OP_AUTH_CHALLENGE, nonce)
+                op_a, pay_a, _ = recv_frame(conn)
+                expected = hmac.new(self._auth_key, nonce, hashlib.sha256).digest()
+                if op_a != OP_AUTH_RESP or not hmac.compare_digest(pay_a, expected):
+                    return
+                send_frame(conn, OP_AUTH_OK, b"")
+
             while not self._stop:
                 op, payload, _ = recv_frame(conn)
                 if op == OP_SHUTDOWN:
@@ -545,21 +574,41 @@ class GoldwaveCoordinator:
     and merges all healthy peers without hanging, reporting exact coverage!
     """
 
-    def __init__(self, endpoints: list[tuple[str, int]], peer_timeout_s: float = 2.0):
+    def __init__(self, endpoints: list[tuple[str, int]], peer_timeout_s: float = 2.0,
+                 auth_token: str | None = None, ssl_context: ssl.SSLContext | None = None):
         self.endpoints = list(endpoints)
         self.peer_timeout_s = peer_timeout_s
+        self._auth_key = auth_token.encode("utf-8") if auth_token else None
+        self._ssl_ctx = ssl_context
         self.conns: list[socket.socket | None] = []
         for host, port in endpoints:
             self.conns.append(self._connect_one(host, port))
 
     def _connect_one(self, host: str, port: int) -> socket.socket | None:
+        s = None
         try:
             s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
             s.settimeout(self.peer_timeout_s)
+            if self._ssl_ctx is not None:
+                s = self._ssl_ctx.wrap_socket(s, server_hostname=host)
             s.connect((host, port))
+            if self._auth_key is not None:
+                op, nonce, _ = recv_frame(s)
+                if op != OP_AUTH_CHALLENGE or len(nonce) != 16:
+                    raise OSError("Missing auth challenge")
+                sig = hmac.new(self._auth_key, nonce, hashlib.sha256).digest()
+                send_frame(s, OP_AUTH_RESP, sig)
+                op_ok, _, _ = recv_frame(s)
+                if op_ok != OP_AUTH_OK:
+                    raise OSError("Auth rejected")
             return s
-        except OSError:
+        except (OSError, EOFError):
+            if s is not None:
+                try:
+                    s.close()
+                except OSError:
+                    pass
             return None
 
     def close(self):

@@ -66,20 +66,30 @@ Every tier boundary in a modern PC — and across a network of PCs — suffers a
 | **Goldwave-NVMe (`keep  5%`)** | **`373.5 ms/tok` (`2.68 tok/s`)** | **`5.29×`** | **`161.5 MB/tok`** | **`94.9%`** | **PASS (`TITANIUM-KESTREL-4917`)** |
 | **Goldwave-NVMe (`keep  3%` — Failure Boundary!)** | `341.9 ms/tok` (`2.92 tok/s`) | `5.78×` | `88.1 MB/tok` | `97.2%` | **FAIL** *(hallucinated — honest cliff!)* |
 
+### 4. Phase 3 Batched Zero-Sync Cold-NVMe LLM Engine & OpenAI Server (`python goldwave_llm_server.py --bench`)
+*Replaces per-head Python loops and per-layer CUDA syncs with 1-shot double-buffered `QD=64` IOCP into `[Hkv, k_pages]` batched `einsum` + optional bounded `256 MB` DDR4 temporal ring (still `0 GB` cold KV in VRAM!).*
+
+| Cold NVMe Decode Mode (`27,677` Real Tokens, `3.16 GB` Evicted) | Latency / Speed | Speedup vs. Full NVMe | SSD Read / Token | RAM Ring Hit | Buried Needle (`TITANIUM-KESTREL-4917`) |
+|---|---:|---:|---:|---:|---|
+| **Full NVMe Offload (`100%`, `0 MB` RAM)** | `1,653.2 ms/tok` (`0.60 tok/s`) | `1.00×` | `3,156.2 MB/tok` | `0.0%` | `TITANIUM-KE` *(6-tok cap)* |
+| **Batched Cold NVMe (`keep 10%`, `0 MB` RAM)** | `281.2 ms/tok` (`3.56 tok/s`) | `5.88×` | `323.0 MB/tok` (`89.8%` pruned) | `0.0%` | `TITANIUM-KESTREL-4197` *(digit swap noted!)* |
+| **Batched Cold NVMe (`keep  5%`, `0 MB` RAM)** | **`217.2 ms/tok` (`4.60 tok/s`)** | **`7.61×`** | `161.5 MB/tok` (`94.9%` pruned) | `0.0%` | **PASS (`TITANIUM-KESTREL-4917`)** |
+| **Batched Cold NVMe + `256 MB` DDR4 Ring (`keep 5%`)** | **`212.0 ms/tok` (`4.72 tok/s`)** | **`7.80×`** | **`63.2 MB/tok` (`98.0%` cut!)** | **`60.9%`** | **PASS (`TITANIUM-KESTREL-4917`)** |
+
 ---
 
 ## Honest Scope & Caveats
-1. **Exact real-LLM pruning cliff (`5%` works, `3%` breaks):** On real `27.8k` `Qwen/Qwen3-1.7B` off cold NVMe, keeping `5%` of bucketed superblocks (`94.9%` of the SSD skipped) recovers the buried passphrase cleanly at `5.29×` speedup; pushing further to `3%` (`97.2%` skipped) drops a needle superblock on a key induction head and hallucinates.
-2. **Per-layer Python overhead on small models:** At `keep 5%` (`161.5 MB/tok` across 28 layers = `5.77 MB/layer`), raw NVMe transfer is only `~80 ms/tok`, while Python per-layer dispatch, GPU→CPU top-k sync, and un-graphed PyTorch forward add `~290 ms/tok` fixed overhead (capping `27.8k` speedup at `5.29×` vs. `19.6×` NVMe byte reduction). On longer contexts (`100k+` tokens) or a C++ runtime, NVMe transfer dominates and wall-clock speedup tracks closer to the byte reduction.
+1. **Exact real-LLM pruning cliff & digit sensitivity:** On real `27.8k` `Qwen/Qwen3-1.7B` off cold NVMe, keeping `5%` of bucketed superblocks (`94.9%` of the SSD skipped) recovers `TITANIUM-KESTREL-4917` cleanly at `5.29×` (v2) / `7.61×–7.80×` (batched Phase 3); `keep 3%` breaks completely, and on the fallback package haystack `keep 10%` transposed two digits (`4197` vs `4917`), confirming that 2-bit approximate routing trades exactness for speed and should be paired with verification on exact-digit tasks.
+2. **Remaining floor:** Batching + double-buffered zero-sync cut per-token decode from `373.5 ms` down to `212.0 ms/tok` (`4.72 tok/s`); remaining overhead is Python/PyTorch eager layer dispatch (~150 ms across 28 layers).
 3. **Pure i.i.d. noise:** On completely unstructured noise with zero semantic correlation, certified mode safely falls back to `0.0%` pruning with `0.00e+00` error (verified in `test_fabric.py`).
-4. **Platform:** Uses Windows `kernel32.dll` IOCP + `FILE_FLAG_NO_BUFFERING`; Linux equivalents (`io_uring` + `O_DIRECT`) map 1-to-1 to `DirectNVMeReader`.
+4. **Platform & Security:** Uses Windows `kernel32.dll` IOCP + `FILE_FLAG_NO_BUFFERING`; Linux equivalents (`io_uring` + `O_DIRECT`) map 1-to-1 to `DirectNVMeReader`. `GoldwavePeerServer` / `goldwave_peer.py` support HMAC-SHA256 challenge-response auth + optional TLS for LAN/Tailscale/WAN peers.
 
 ---
 
 ## Reproducing Locally (Windows + CUDA GPU)
 
 ```sh
-# 1. Fast v2 parity, online bucketer, UDP discovery & live failover test (~5s, auto-cleans 16 MB temp files)
+# 1. Fast parity, online bucketer, UDP discovery, live failover & HMAC auth test (~5s)
 python goldwave-fabric/test_fabric.py
 
 # 2. Measure your own PC's CPU L3, DDR4, PCIe, and direct NVMe rooflines (1 GiB temp file, auto-deleted)
@@ -88,6 +98,10 @@ python goldwave-fabric/probe_pc_hierarchy.py
 # 3. Full 1.50 GiB cold NVMe + 512 MiB scrambled online bucketer + 4-node failover benchmark
 python goldwave-fabric/bench_fabric.py
 
-# 4. Real 28k-token Qwen/Qwen3-1.7B 3.2 GiB cold NVMe offload & needle retrieval proof (requires transformers)
-python goldwave-fabric/bench_nvme_llm.py
+# 4. Real 28k Qwen/Qwen3-1.7B cold NVMe offload benchmark & OpenAI server (requires transformers)
+python goldwave-fabric/goldwave_llm_server.py --bench
+python goldwave-fabric/goldwave_llm_server.py --serve --port 8088
+
+# 5. Authenticated WAN/LAN peer self-test
+python goldwave-fabric/goldwave_peer.py --demo
 ```
