@@ -115,6 +115,9 @@ class DirectNVMeReader:
         self.use_cuda = use_cuda and torch.cuda.is_available()
         self.file_bytes = os.path.getsize(path)
         self.num_pages = self.file_bytes // page_bytes
+        self._io_mu = threading.Lock()
+        kernel32.CancelIoEx.argtypes = [wintypes.HANDLE, ctypes.c_void_p]
+        kernel32.CancelIoEx.restype = wintypes.BOOL
 
         self.h = kernel32.CreateFileW(
             path, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, None, OPEN_EXISTING,
@@ -201,9 +204,30 @@ class DirectNVMeReader:
                         for s_i, p_id in enumerate(ch):
                             submit_dq.append((b_id, s_i, p_id))
 
+                first_err = 0
+                cancelled = False
+
+                def drain_inflight():
+                    nonlocal inflight, cancelled
+                    if not cancelled and inflight > 0 and self.h:
+                        kernel32.CancelIoEx(self.h, None)
+                        cancelled = True
+                    while inflight > 0:
+                        d_bx = wintypes.DWORD(0)
+                        d_ck = ctypes.c_void_p(0)
+                        d_ov = ctypes.POINTER(OVERLAPPED)()
+                        d_ok = kernel32.GetQueuedCompletionStatus(
+                            self.iocp, ctypes.byref(d_bx), ctypes.byref(d_ck),
+                            ctypes.byref(d_ov), 0xFFFFFFFF
+                        )
+                        if d_ov:
+                            inflight -= 1
+                        elif not d_ok:
+                            break
+
                 def pump_nvme():
-                    nonlocal inflight
-                    while inflight < self.qd:
+                    nonlocal inflight, first_err
+                    while inflight < self.qd and first_err == 0:
                         if not submit_dq:
                             fill_submits()
                             if not submit_dq:
@@ -223,6 +247,8 @@ class DirectNVMeReader:
                         if not ok:
                             err = ctypes.get_last_error()
                             if err != ERROR_IO_PENDING:
+                                first_err = err
+                                drain_inflight()
                                 raise OSError(err, f"ReadFile failed for page {p_id}")
                         inflight += 1
 
@@ -233,10 +259,20 @@ class DirectNVMeReader:
                         ctypes.byref(ov_ptr), 30000
                     )
                     if not ok:
-                        raise OSError(ctypes.get_last_error(), "GetQueuedCompletionStatus failed")
-                    assert bytes_x.value == pb
-                    b_id, _ = self._ov_to_bs[ctypes.addressof(ov_ptr.contents)]
-                    inflight -= 1
+                        err = ctypes.get_last_error()
+                        if ov_ptr:
+                            inflight -= 1
+                        drain_inflight()
+                        raise OSError(err, "GetQueuedCompletionStatus failed")
+                    if ov_ptr:
+                        b_id, _ = self._ov_to_bs[ctypes.addressof(ov_ptr.contents)]
+                        inflight -= 1
+                    else:
+                        drain_inflight()
+                        raise OSError("GetQueuedCompletionStatus returned null OVERLAPPED")
+                    if bytes_x.value != pb:
+                        drain_inflight()
+                        raise OSError(38, f"Short NVMe read: got {bytes_x.value}/{pb}")
                     st = active[b_id]
                     st[0] -= 1
                     if st[0] == 0:
@@ -248,19 +284,20 @@ class DirectNVMeReader:
                 ready_q.put(("ERR", exc))
 
     def close(self):
-        if getattr(self, "_worker", None) is not None:
-            try:
-                self._job_q.put(None)
-                self._worker.join(timeout=2.0)
-            except Exception:
-                pass
-            self._worker = None
-        if getattr(self, "iocp", None):
-            kernel32.CloseHandle(self.iocp)
-            self.iocp = None
-        if getattr(self, "h", None):
-            kernel32.CloseHandle(self.h)
-            self.h = None
+        with self._io_mu:
+            if getattr(self, "_worker", None) is not None:
+                try:
+                    self._job_q.put(None)
+                    self._worker.join()
+                except Exception:
+                    pass
+                self._worker = None
+            if getattr(self, "iocp", None):
+                kernel32.CloseHandle(self.iocp)
+                self.iocp = None
+            if getattr(self, "h", None):
+                kernel32.CloseHandle(self.h)
+                self.h = None
 
     def __del__(self):
         self.close()
@@ -268,13 +305,15 @@ class DirectNVMeReader:
     def stream_pages_sliding(self, page_ids: list[int], consume_fn, force_cpu: bool = False) -> int:
         """
         TRUE CONTINUOUS SLIDING-WINDOW 3-WAY PIPELINE (ZERO QUEUE DRAIN, EXACT PAGE ORDER!):
-          - Fast zero-thread inline path for sparse reads (<= batch_dispatch pages, e.g. <= 4 MiB).
-          - Persistent background IOCP producer thread for larger bursts, keeping NVMe QD=64
-            continuously saturated across contiguous 4 MiB pinned banks while the consumer executes
-            ONE single 4 MiB non-blocking H2D DMA + overlapped GPU/CPU compute.
-          - Passes `(buf_u8, n_pages, chunk_pids)` to `consume_fn`.
-        Returns total NVMe bytes read.
+          - Serialized via _io_mu against concurrent calls and close() (K02).
+          - Cancels & drains all in-flight I/O before returning on any error/timeout/short-read.
         """
+        with self._io_mu:
+            if not self.h or not self.iocp:
+                raise RuntimeError("DirectNVMeReader is closed")
+            return self._stream_pages_locked(page_ids, consume_fn, force_cpu)
+
+    def _stream_pages_locked(self, page_ids: list[int], consume_fn, force_cpu: bool = False) -> int:
         n_total = len(page_ids)
         if n_total == 0:
             return 0
@@ -288,6 +327,28 @@ class DirectNVMeReader:
         if n_total <= bp:
             base = self._bank_ptrs[0]
             br = wintypes.DWORD(0)
+            inflight = 0
+            first_err = 0
+            cancelled = False
+
+            def _drain_inline():
+                nonlocal inflight, cancelled
+                if not cancelled and inflight > 0:
+                    kernel32.CancelIoEx(self.h, None)
+                    cancelled = True
+                while inflight > 0:
+                    d_bx = wintypes.DWORD(0)
+                    d_ck = ctypes.c_void_p(0)
+                    d_ov = ctypes.POINTER(OVERLAPPED)()
+                    d_ok = kernel32.GetQueuedCompletionStatus(
+                        self.iocp, ctypes.byref(d_bx), ctypes.byref(d_ck),
+                        ctypes.byref(d_ov), 0xFFFFFFFF
+                    )
+                    if d_ov:
+                        inflight -= 1
+                    elif not d_ok:
+                        break
+
             for s, pid in enumerate(sorted_ids):
                 ov = self.ovs[s]
                 file_off = int(pid) * pb
@@ -303,18 +364,32 @@ class DirectNVMeReader:
                 if not ok:
                     err = ctypes.get_last_error()
                     if err != ERROR_IO_PENDING:
-                        raise OSError(err, f"ReadFile failed for page {pid}")
+                        first_err = err
+                        _drain_inline()
+                        raise OSError(first_err, f"ReadFile failed for page {pid}")
+                inflight += 1
             bytes_x = wintypes.DWORD(0)
             comp_key = ctypes.c_void_p(0)
             ov_ptr = ctypes.POINTER(OVERLAPPED)()
-            for _ in range(n_total):
+            while inflight > 0:
                 ok = kernel32.GetQueuedCompletionStatus(
                     self.iocp, ctypes.byref(bytes_x), ctypes.byref(comp_key),
                     ctypes.byref(ov_ptr), 30000
                 )
                 if not ok:
-                    raise OSError(ctypes.get_last_error(), "GetQueuedCompletionStatus failed")
-                assert bytes_x.value == pb
+                    err = ctypes.get_last_error()
+                    if ov_ptr:
+                        inflight -= 1
+                    _drain_inline()
+                    raise OSError(err, "GetQueuedCompletionStatus failed")
+                if ov_ptr:
+                    inflight -= 1
+                else:
+                    _drain_inline()
+                    raise OSError("GetQueuedCompletionStatus returned null OVERLAPPED")
+                if bytes_x.value != pb:
+                    _drain_inline()
+                    raise OSError(38, f"Short NVMe read: got {bytes_x.value}/{pb}")
             if use_gpu:
                 self.gpu_banks[0][:n_total].copy_(self.banks[0][:n_total], non_blocking=True)
                 consume_fn(self.gpu_banks[0][:n_total], n_total, sorted_ids)

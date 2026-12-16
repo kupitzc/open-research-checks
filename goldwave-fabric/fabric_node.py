@@ -115,6 +115,7 @@ class GoldwaveLocalShard:
         self.reader = DirectNVMeReader(
             nvme_path, page_bytes=PAGE_BYTES, qd=qd, batch_dispatch=64, use_cuda=self.has_cuda
         )
+        self._io_lock = threading.Lock()
         self.num_pages = self.reader.num_pages
         assert mu_b.shape == (self.num_pages, HEAD_DIM)
 
@@ -194,7 +195,8 @@ class GoldwaveLocalShard:
                 state["o"] = state["o"] * alpha.unsqueeze(-1) + (p @ v)
                 state["m"] = m_new
 
-            nvme_bytes = self.reader.stream_pages_sliding(page_ids, consume, force_cpu=(not use_gpu))
+            with self._io_lock:
+                nvme_bytes = self.reader.stream_pages_sliding(page_ids, consume, force_cpu=(not use_gpu))
         else:
             full_ids = [pid for pid in page_ids if int(self.valid_counts[pid].item()) == TOKS_PER_PAGE]
             part_ids = [pid for pid in page_ids if int(self.valid_counts[pid].item()) < TOKS_PER_PAGE]
@@ -214,7 +216,8 @@ class GoldwaveLocalShard:
                     state["o"] = state["o"] * alpha.unsqueeze(-1) + (p @ v)
                     state["m"] = m_new
 
-                nvme_bytes += self.reader.stream_pages_sliding(full_ids, consume_full, force_cpu=(not use_gpu))
+                with self._io_lock:
+                    nvme_bytes += self.reader.stream_pages_sliding(full_ids, consume_full, force_cpu=(not use_gpu))
 
             if part_ids:
                 def consume_part(buf_u8: torch.Tensor, n_pages: int, batch_pids: list[int]):
@@ -234,7 +237,8 @@ class GoldwaveLocalShard:
                         state["o"] = state["o"] * alpha.unsqueeze(-1) + (p @ v)
                         state["m"] = m_new
 
-                nvme_bytes += self.reader.stream_pages_sliding(part_ids, consume_part, force_cpu=True)
+                with self._io_lock:
+                    nvme_bytes += self.reader.stream_pages_sliding(part_ids, consume_part, force_cpu=True)
 
         return state["o"].cpu(), state["m"].cpu(), state["l"].cpu(), nvme_bytes, ("gpu" if use_gpu else "cpu")
 
@@ -372,6 +376,7 @@ class GoldwaveLocalShard:
             "pages_total": self.num_pages,
             "pruned_pct": 100.0 * (1.0 - pages_read / self.num_pages),
             "cert_bound": cert_bound,
+            "omitted_mass_mg": cert_raw,
             "tier": ref_tier,
         }
 
@@ -483,8 +488,11 @@ class GoldwavePeerServer:
                     ctx = self.shard.wave_seed_phase(q, mode=mode, n_seeds=n_seeds)
                     ctx["_eps"] = eps
                     ctx["_margin"] = margin
+                    non_seed_toks = int(
+                        self.shard.valid_counts[ctx["U_rem"][0].cpu() > -1e8].sum().item()
+                    )
                     ack = (
-                        struct.pack("!IQ", Hq, ctx["seed_nvme_bytes"])
+                        struct.pack("!IQQ", Hq, ctx["seed_nvme_bytes"], non_seed_toks)
                         + ctx["m_seed"].float().numpy().tobytes()
                         + ctx["l_seed"].float().numpy().tobytes()
                         + ctx["max_rem_u"].float().numpy().tobytes()
@@ -492,27 +500,36 @@ class GoldwavePeerServer:
                     )
                     send_frame(conn, OP_SEED_ACK, ack)
                 elif op == OP_SKIP:
+                    non_seed_mask = ctx["U_rem"][0].cpu() > -1e8
+                    omitted_raw = torch.zeros(ctx["m_seed"].shape[0], dtype=torch.float32)
+                    if non_seed_mask.any():
+                        vc_ns = self.shard.valid_counts[non_seed_mask].float().unsqueeze(0)
+                        u_ns = ctx["U_rem"][:, non_seed_mask].cpu().float()
+                        m_ref = ctx["m_seed"].float().unsqueeze(-1)
+                        omitted_raw = (vc_ns * torch.exp((u_ns - m_ref).clamp(max=30.0))).sum(dim=-1)
                     resp = (
                         struct.pack("!QII", ctx["seed_nvme_bytes"], len(ctx["seed_set"]), self.shard.num_pages)
                         + ctx["o_seed"].float().numpy().tobytes()
                         + ctx["m_seed"].float().numpy().tobytes()
                         + ctx["l_seed"].float().numpy().tobytes()
+                        + omitted_raw.float().numpy().tobytes()
                     )
                     send_frame(conn, OP_PARTIAL, resp)
                 elif op == OP_REFINE:
-                    Hq = struct.unpack("!I", payload[:4])[0]
-                    off = 4
+                    Hq, eps_override = struct.unpack("!If", payload[:8])
+                    off = 8
                     m_g = torch.frombuffer(bytearray(payload[off:off + Hq * 4]), dtype=torch.float32).clone()
                     off += Hq * 4
                     l_g = torch.frombuffer(bytearray(payload[off:off + Hq * 4]), dtype=torch.float32).clone()
                     o_p, m_p, l_p, st = self.shard.refine_phase(
-                        ctx, m_g, l_g, eps=ctx["_eps"], margin=ctx["_margin"]
+                        ctx, m_g, l_g, eps=eps_override, margin=ctx["_margin"]
                     )
                     resp = (
                         struct.pack("!QII", st["nvme_bytes"], st["pages_read"], st["pages_total"])
                         + o_p.float().numpy().tobytes()
                         + m_p.float().numpy().tobytes()
                         + l_p.float().numpy().tobytes()
+                        + st["omitted_mass_mg"].float().numpy().tobytes()
                     )
                     send_frame(conn, OP_PARTIAL, resp)
         except (EOFError, OSError):
@@ -642,8 +659,8 @@ class GoldwaveCoordinator:
                 if op != OP_SEED_ACK:
                     raise OSError("Unexpected opcode")
                 rx_counts[i] = rxb
-                hq_r, seed_b = struct.unpack("!IQ", pay[:12])
-                off = 12
+                hq_r, seed_b, rem_toks = struct.unpack("!IQQ", pay[:20])
+                off = 20
                 m_s = torch.frombuffer(bytearray(pay[off:off + hq_r * 4]), dtype=torch.float32).clone()
                 off += hq_r * 4
                 l_s = torch.frombuffer(bytearray(pay[off:off + hq_r * 4]), dtype=torch.float32).clone()
@@ -651,7 +668,7 @@ class GoldwaveCoordinator:
                 u_m = torch.frombuffer(bytearray(pay[off:off + hq_r * 4]), dtype=torch.float32).clone()
                 off += hq_r * 4
                 q_sh = torch.frombuffer(bytearray(pay[off:off + hq_r * 4]), dtype=torch.float32).clone()
-                acks[i] = (m_s, l_s, u_m, q_sh, seed_b)
+                acks[i] = (m_s, l_s, u_m, q_sh, seed_b, rem_toks)
             except (OSError, EOFError):
                 try:
                     s.close()
@@ -672,70 +689,100 @@ class GoldwaveCoordinator:
         if not live_idx:
             raise RuntimeError("All mesh peers failed or timed out!")
 
-        m_glob = torch.stack([acks[i][0] for i in live_idx], dim=0).max(dim=0).values
-        l_glob = torch.zeros(Hq, dtype=torch.float32)
-        for i in live_idx:
-            m_s, l_s = acks[i][0], acks[i][1]
-            l_glob = l_glob + l_s * torch.exp(m_s - m_glob)
+        def _run_round2(active_ids: list[int]):
+            nonlocal wire_tx, wire_rx
+            m_g = torch.stack([acks[i][0] for i in active_ids], dim=0).max(dim=0).values
+            l_g = torch.zeros(Hq, dtype=torch.float32)
+            for i in active_ids:
+                m_s, l_s = acks[i][0], acks[i][1]
+                l_g = l_g + l_s * torch.exp(m_s - m_g)
 
-        refine_pay = struct.pack("!I", Hq) + m_glob.numpy().tobytes() + l_glob.numpy().tobytes()
-        partials = [None] * n_peers
-        tx_counts = [0] * n_peers
-        rx_counts = [0] * n_peers
-        peers_skipped = 0
+            eps_share = float(eps) / max(1, len(active_ids))
+            refine_pay = struct.pack("!If", Hq, eps_share) + m_g.numpy().tobytes() + l_g.numpy().tobytes()
+            r2_partials: dict[int, tuple] = {}
+            r2_tx = [0] * n_peers
+            r2_rx = [0] * n_peers
+            skipped_n = 0
 
-        def r2_worker(i: int, skip_peer: bool):
-            s = self.conns[i]
-            if s is None:
-                return
-            try:
-                if skip_peer:
-                    tx_counts[i] = send_frame(s, OP_SKIP, b"")
-                else:
-                    tx_counts[i] = send_frame(s, OP_REFINE, refine_pay)
-                op, pay, rxb = recv_frame(s)
-                if op != OP_PARTIAL:
-                    raise OSError("Unexpected opcode")
-                rx_counts[i] = rxb
-                nvme_b, p_rd, p_tot = struct.unpack("!QII", pay[:16])
-                off = 16
-                o_sz = Hq * HEAD_DIM * 4
-                o_p = torch.frombuffer(bytearray(pay[off:off + o_sz]), dtype=torch.float32).view(Hq, HEAD_DIM).clone()
-                off += o_sz
-                m_p = torch.frombuffer(bytearray(pay[off:off + Hq * 4]), dtype=torch.float32).clone()
-                off += Hq * 4
-                l_p = torch.frombuffer(bytearray(pay[off:off + Hq * 4]), dtype=torch.float32).clone()
-                partials[i] = (o_p, m_p, l_p, nvme_b, p_rd, p_tot)
-            except (OSError, EOFError):
+            def r2_worker(i: int, skip_peer: bool):
+                s = self.conns[i]
+                if s is None:
+                    return
                 try:
-                    s.close()
-                except OSError:
-                    pass
-                self.conns[i] = None
+                    if skip_peer:
+                        r2_tx[i] = send_frame(s, OP_SKIP, b"")
+                    else:
+                        r2_tx[i] = send_frame(s, OP_REFINE, refine_pay)
+                    op, pay, rxb = recv_frame(s)
+                    if op != OP_PARTIAL:
+                        raise OSError("Unexpected opcode")
+                    r2_rx[i] = rxb
+                    nvme_b, p_rd, p_tot = struct.unpack("!QII", pay[:16])
+                    off = 16
+                    o_sz = Hq * HEAD_DIM * 4
+                    o_p = torch.frombuffer(bytearray(pay[off:off + o_sz]), dtype=torch.float32).view(Hq, HEAD_DIM).clone()
+                    off += o_sz
+                    m_p = torch.frombuffer(bytearray(pay[off:off + Hq * 4]), dtype=torch.float32).clone()
+                    off += Hq * 4
+                    l_p = torch.frombuffer(bytearray(pay[off:off + Hq * 4]), dtype=torch.float32).clone()
+                    off += Hq * 4
+                    om_raw = (
+                        torch.frombuffer(bytearray(pay[off:off + Hq * 4]), dtype=torch.float32).clone()
+                        if len(pay) >= off + Hq * 4
+                        else torch.zeros(Hq, dtype=torch.float32)
+                    )
+                    r2_partials[i] = (o_p, m_p, l_p, nvme_b, p_rd, p_tot, om_raw, skip_peer)
+                except (OSError, EOFError):
+                    try:
+                        s.close()
+                    except OSError:
+                        pass
+                    self.conns[i] = None
 
-        ths = []
-        for i in live_idx:
-            _, _, u_max, q_sh, _ = acks[i]
-            if mode == "certified":
-                skip = bool(((u_max - m_glob) < -24.0).all().item())
-            else:
-                skip = bool((u_max < ((m_glob - q_sh) - margin)).all().item())
-            if skip:
-                peers_skipped += 1
-            ths.append(threading.Thread(target=r2_worker, args=(i, skip)))
-        for th in ths:
-            th.start()
-        for th in ths:
-            th.join()
+            w_ths = []
+            for i in active_ids:
+                _, _, u_max, q_sh, _, rem_toks = acks[i]
+                if mode == "certified":
+                    skip_ub = float(rem_toks) * torch.exp((u_max - m_g).clamp(max=30.0))
+                    skip = bool((rem_toks == 0) or (skip_ub <= eps_share * l_g).all().item())
+                else:
+                    skip = bool((u_max < ((m_g - q_sh) - margin)).all().item())
+                if skip:
+                    skipped_n += 1
+                w_ths.append(threading.Thread(target=r2_worker, args=(i, skip)))
+            for th in w_ths:
+                th.start()
+            for th in w_ths:
+                th.join()
 
-        wire_tx += sum(tx_counts)
-        wire_rx += sum(rx_counts)
+            wire_tx += sum(r2_tx)
+            wire_rx += sum(r2_rx)
+            return m_g, l_g, r2_partials, skipped_n
 
-        good_partials = [p for p in partials if p is not None]
-        if not good_partials:
+        recomputed = False
+        m_glob, l_glob, partials_map, peers_skipped = _run_round2(live_idx)
+        surviving_idx = [i for i in live_idx if i in partials_map]
+        if not surviving_idx:
             raise RuntimeError("All mesh peers failed during refine phase!")
+        if len(surviving_idx) < len(live_idx):
+            recomputed = True
+            m_glob, l_glob, partials_map, peers_skipped = _run_round2(surviving_idx)
+            surviving_idx = [i for i in surviving_idx if i in partials_map]
+            if not surviving_idx:
+                raise RuntimeError("All mesh peers failed during refine recomputation!")
 
-        out, _, _ = online_softmax_merge([(p[0], p[1], p[2]) for p in good_partials])
+        good_partials = [partials_map[i] for i in surviving_idx]
+        out, m_out, l_out = online_softmax_merge([(p[0], p[1], p[2]) for p in good_partials])
+
+        omitted_total = torch.zeros(Hq, dtype=torch.float32)
+        for p in good_partials:
+            om_raw = p[6]
+            was_skip = p[7]
+            ref_m = p[1] if was_skip else m_glob
+            omitted_total = omitted_total + om_raw * torch.exp((ref_m - m_out).clamp(max=30.0))
+        global_omitted_mass_ratio = float((omitted_total / (l_out + omitted_total + 1e-30)).max().item())
+        certified_ok = (mode == "certified") and (global_omitted_mass_ratio <= float(eps) * 1.05 + 1e-7)
+
         dt_ms = (time.perf_counter() - t0) * 1000.0
         total_nvme = sum(p[3] for p in good_partials)
         total_pages_read = sum(p[4] for p in good_partials)
@@ -751,4 +798,7 @@ class GoldwaveCoordinator:
             "peers_healthy": len(good_partials),
             "peers_failed": n_peers - len(good_partials),
             "peers_skipped": peers_skipped,
+            "recomputed_after_dropout": recomputed,
+            "global_omitted_mass_ratio": global_omitted_mass_ratio,
+            "certified_mass_bound_ok": certified_ok,
         }

@@ -3,8 +3,13 @@
 // CreateIoCompletionPort (QD=64 continuous sliding window, ZERO per-op Event handles,
 // ZERO batch-tail drain!) directly into 4096B-aligned CUDA pinned staging banks.
 //
-// Also includes an inline C++ LRU slot cache (`SuperblockLRU`) for zero-Python-overhead
-// GPU superblock hit/miss planning (inspired by PocketKV's C++ SlotCache architecture).
+// Safety guarantees (R01 K02 / K03):
+//   - All reads and close() are serialized via io_mu_.
+//   - On any error, short read, or GetQueuedCompletionStatus timeout (ov_ptr == nullptr),
+//     no phantom I/O is retired: CancelIoEx(file_, nullptr) is called and EVERY submitted
+//     in-flight completion is drained until inflight == 0 before returning or throwing.
+//   - SuperblockLRU supports transactional acquire(pids, commit=false) + commit_pending()
+//     + rollback_pending() so a failed NVMe read or GPU upload NEVER becomes a cache hit.
 #define NOMINMAX
 #include <windows.h>
 #include <pybind11/pybind11.h>
@@ -12,11 +17,13 @@
 #include <algorithm>
 #include <cstdint>
 #include <list>
+#include <mutex>
 #include <stdexcept>
 #include <string>
 #include <system_error>
 #include <tuple>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 namespace py = pybind11;
@@ -26,6 +33,7 @@ namespace py = pybind11;
 }
 
 class IOCPFileReader {
+    std::mutex io_mu_;
     HANDLE file_ = INVALID_HANDLE_VALUE;
     HANDLE iocp_ = nullptr;
     DWORD page_bytes_ = 65536;
@@ -62,6 +70,7 @@ public:
     IOCPFileReader(const IOCPFileReader&) = delete;
 
     void close() {
+        std::lock_guard<std::mutex> guard(io_mu_);
         if (iocp_) {
             CloseHandle(iocp_);
             iocp_ = nullptr;
@@ -74,19 +83,17 @@ public:
 
     ~IOCPFileReader() { close(); }
 
-    // Continuous sliding-window QD=qd_ direct NVMe read into exact destination slots:
-    // `entries` is a vector of (page_id, dst_slot). As EVERY single I/O completes via
-    // GetQueuedCompletionStatus, its slot is immediately refilled -> NVMe queue stays
-    // continuously saturated at QD=qd_ with ZERO Event kernel handles and ZERO Python GIL!
     void read_pages(uintptr_t dst_base_addr, size_t max_slots,
-                    const std::vector<std::pair<uint64_t, size_t>>& entries) {
+                    const std::vector<std::pair<uint64_t, size_t>>& entries,
+                    DWORD timeout_ms = 30000) {
+        std::lock_guard<std::mutex> guard(io_mu_);
         const size_t total = entries.size();
         if (total == 0) return;
         if (file_ == INVALID_HANDLE_VALUE || !iocp_) {
             throw std::runtime_error("IOCPFileReader is closed");
         }
-        if ((dst_base_addr % 4096) != 0) {
-            throw std::invalid_argument("dst_base_addr must be 4096-byte aligned");
+        if (dst_base_addr == 0 || (dst_base_addr % 4096) != 0) {
+            throw std::invalid_argument("dst_base_addr must be non-null and 4096-byte aligned");
         }
         for (const auto& [pid, slot] : entries) {
             if (slot >= max_slots) {
@@ -102,10 +109,17 @@ public:
 
         size_t next_i = 0;
         size_t inflight = 0;
-        size_t completed = 0;
         DWORD first_err = ERROR_SUCCESS;
+        bool cancelled = false;
 
-        while (completed < total) {
+        auto trigger_cancel = [&]() {
+            if (!cancelled && inflight > 0) {
+                CancelIoEx(file_, nullptr);
+                cancelled = true;
+            }
+        };
+
+        while (true) {
             while (inflight < q && next_i < total && first_err == ERROR_SUCCESS) {
                 size_t qi = free_idx.back();
                 free_idx.pop_back();
@@ -130,28 +144,53 @@ public:
                     if (err != ERROR_IO_PENDING) {
                         first_err = err;
                         free_idx.push_back(qi);
+                        trigger_cancel();
                         break;
                     }
                 }
                 ++inflight;
             }
-            if (inflight == 0) break;
+
+            if (inflight == 0) {
+                break;
+            }
 
             DWORD bytes_x = 0;
             ULONG_PTR comp_key = 0;
             LPOVERLAPPED ov_ptr = nullptr;
-            BOOL ok = GetQueuedCompletionStatus(iocp_, &bytes_x, &comp_key, &ov_ptr, 30000);
+            // After cancellation is triggered, wait INFINITE until every kernel I/O truly drains
+            // so caller buffers and ovs_ are NEVER freed while the kernel still holds pointers!
+            DWORD wait_ms = cancelled ? INFINITE : timeout_ms;
+            BOOL ok = GetQueuedCompletionStatus(iocp_, &bytes_x, &comp_key, &ov_ptr, wait_ms);
             if (!ok) {
-                if (first_err == ERROR_SUCCESS) first_err = GetLastError();
-            } else if (bytes_x != page_bytes_) {
-                if (first_err == ERROR_SUCCESS) first_err = ERROR_HANDLE_EOF;
-            }
-            if (ov_ptr) {
+                DWORD err = GetLastError();
+                if (first_err == ERROR_SUCCESS) {
+                    first_err = err;
+                }
+                if (ov_ptr == nullptr) {
+                    // Timeout or no packet dequeued: DO NOT decrement inflight! Cancel and drain.
+                    trigger_cancel();
+                    continue;
+                }
+                // A real failed completion packet arrived for ov_ptr.
                 size_t qi = static_cast<size_t>(ov_ptr - ovs_.data());
                 free_idx.push_back(qi);
+                --inflight;
+                trigger_cancel();
+                continue;
             }
-            --inflight;
-            ++completed;
+            // ok == TRUE: real completion packet arrived.
+            if (ov_ptr != nullptr) {
+                size_t qi = static_cast<size_t>(ov_ptr - ovs_.data());
+                free_idx.push_back(qi);
+                --inflight;
+            }
+            if (bytes_x != page_bytes_) {
+                if (first_err == ERROR_SUCCESS) {
+                    first_err = ERROR_HANDLE_EOF;
+                }
+                trigger_cancel();
+            }
         }
 
         if (first_err != ERROR_SUCCESS) {
@@ -160,47 +199,107 @@ public:
     }
 };
 
-// Fast C++ LRU slot cache for GPU-resident 64 KB superblocks.
+// Transactional C++ LRU slot cache for GPU-resident 64 KB superblocks.
 // Protects all hits in the current layer's batch before evicting any LRU victim.
+// Supports two-phase commit: acquire(pids, commit=false) + commit_pending() / rollback_pending()
+// so failed NVMe reads or GPU uploads NEVER publish stale/zero slots as cache hits (K03).
 class SuperblockLRU {
     using Order = std::list<uint64_t>;
     struct Entry {
         int slot;
         Order::iterator it;
+        bool committed;
     };
     int capacity_;
     Order order_;
     std::unordered_map<uint64_t, Entry> map_;
+    std::vector<int> free_slots_;
+    std::vector<uint64_t> pending_pids_;
+
+    void rollback_pending_internal() {
+        for (uint64_t pid : pending_pids_) {
+            auto it = map_.find(pid);
+            if (it != map_.end() && !it->second.committed) {
+                free_slots_.push_back(it->second.slot);
+                order_.erase(it->second.it);
+                map_.erase(it);
+            }
+        }
+        pending_pids_.clear();
+    }
 
 public:
     explicit SuperblockLRU(int capacity) : capacity_(capacity) {
-        if (capacity_ > 0) map_.reserve(static_cast<size_t>(capacity_));
+        if (capacity_ > 0) {
+            map_.reserve(static_cast<size_t>(capacity_));
+            free_slots_.reserve(static_cast<size_t>(capacity_));
+            for (int i = capacity_ - 1; i >= 0; --i) {
+                free_slots_.push_back(i);
+            }
+        }
     }
 
     void reset() {
         order_.clear();
         map_.clear();
+        pending_pids_.clear();
+        free_slots_.clear();
+        for (int i = capacity_ - 1; i >= 0; --i) {
+            free_slots_.push_back(i);
+        }
     }
 
     int capacity() const { return capacity_; }
     int size() const { return static_cast<int>(map_.size()); }
 
+    void commit_pending() {
+        for (uint64_t pid : pending_pids_) {
+            auto it = map_.find(pid);
+            if (it != map_.end()) {
+                it->second.committed = true;
+            }
+        }
+        pending_pids_.clear();
+    }
+
+    void rollback_pending() {
+        rollback_pending_internal();
+    }
+
+    void invalidate(const std::vector<uint64_t>& pids) {
+        for (uint64_t pid : pids) {
+            auto it = map_.find(pid);
+            if (it != map_.end()) {
+                free_slots_.push_back(it->second.slot);
+                order_.erase(it->second.it);
+                map_.erase(it);
+            }
+        }
+    }
+
     // Given global page IDs for one layer's selected superblocks:
     // Returns (gpu_slots, miss_entries[(pid, staging_slot)], upload_gpu_slots, hits)
-    auto acquire(const std::vector<uint64_t>& pids) {
-        const size_t n = pids.size();
-        if (static_cast<int>(n) > capacity_) {
-            throw std::invalid_argument("batch exceeds SuperblockLRU capacity");
+    auto acquire(const std::vector<uint64_t>& pids, bool commit = true) {
+        // Auto-evict any uncommitted fills from a prior aborted/failed call!
+        if (!pending_pids_.empty()) {
+            rollback_pending_internal();
         }
+        const size_t n = pids.size();
+        // Guard against unique pages exceeding capacity (not duplicate positions!)
+        std::unordered_set<uint64_t> uniq(pids.begin(), pids.end());
+        if (static_cast<int>(uniq.size()) > capacity_) {
+            throw std::invalid_argument("unique batch pages exceed SuperblockLRU capacity");
+        }
+
         std::vector<int> slots(n, -1);
         std::vector<size_t> miss_pos;
         miss_pos.reserve(n);
         int hits = 0;
 
-        // Pass 1: mark and protect all hits in LRU order first!
+        // Pass 1: mark and protect all committed hits in LRU order first!
         for (size_t i = 0; i < n; ++i) {
             auto it = map_.find(pids[i]);
-            if (it != map_.end()) {
+            if (it != map_.end() && it->second.committed) {
                 order_.splice(order_.end(), order_, it->second.it);
                 slots[i] = it->second.slot;
                 ++hits;
@@ -222,8 +321,11 @@ public:
                 slots[pos] = dup->second.slot;
                 continue;
             }
-            int slot = static_cast<int>(map_.size());
-            if (slot == capacity_) {
+            int slot = -1;
+            if (!free_slots_.empty()) {
+                slot = free_slots_.back();
+                free_slots_.pop_back();
+            } else {
                 uint64_t victim_pid = order_.front();
                 auto vit = map_.find(victim_pid);
                 slot = vit->second.slot;
@@ -231,7 +333,10 @@ public:
                 order_.pop_front();
             }
             order_.push_back(pid);
-            map_.emplace(pid, Entry{slot, std::prev(order_.end())});
+            map_.emplace(pid, Entry{slot, std::prev(order_.end()), commit});
+            if (!commit) {
+                pending_pids_.push_back(pid);
+            }
             slots[pos] = slot;
             reads.emplace_back(pid, upload_slots.size());
             upload_slots.push_back(slot);
@@ -242,18 +347,22 @@ public:
 };
 
 PYBIND11_MODULE(_goldwave_iocp, m) {
-    m.doc() = "Goldwave-Fabric v3 native Win32 sliding-window IOCP NVMe reader + C++ SuperblockLRU";
+    m.doc() = "Goldwave-Fabric v3 native Win32 sliding-window IOCP NVMe reader + transactional C++ SuperblockLRU";
     py::class_<IOCPFileReader>(m, "IOCPFileReader")
         .def(py::init<const std::wstring&, DWORD, size_t>(),
              py::arg("path"), py::arg("page_bytes") = 65536, py::arg("qd") = 64)
         .def("read_pages", &IOCPFileReader::read_pages,
              py::call_guard<py::gil_scoped_release>(),
-             py::arg("dst_base_addr"), py::arg("max_slots"), py::arg("entries"))
+             py::arg("dst_base_addr"), py::arg("max_slots"), py::arg("entries"),
+             py::arg("timeout_ms") = 30000)
         .def("close", &IOCPFileReader::close);
     py::class_<SuperblockLRU>(m, "SuperblockLRU")
         .def(py::init<int>(), py::arg("capacity"))
         .def("reset", &SuperblockLRU::reset)
         .def("capacity", &SuperblockLRU::capacity)
         .def("size", &SuperblockLRU::size)
-        .def("acquire", &SuperblockLRU::acquire);
+        .def("commit_pending", &SuperblockLRU::commit_pending)
+        .def("rollback_pending", &SuperblockLRU::rollback_pending)
+        .def("invalidate", &SuperblockLRU::invalidate, py::arg("pids"))
+        .def("acquire", &SuperblockLRU::acquire, py::arg("pids"), py::arg("commit") = true);
 }

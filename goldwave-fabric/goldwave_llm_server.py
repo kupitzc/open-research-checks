@@ -184,20 +184,29 @@ class FastDoubleBufferedNVMeReader:
         self.nvme_fetches += len(miss_slots)
 
         if miss_slots:
-            # Sliding-window QD=64 direct IOCP right into exact destination slots!
+            # Sliding-window QD=64 direct IOCP with CancelIoEx + full drain on error/timeout/short-read (K02)
+            kernel32.CancelIoEx.argtypes = [wintypes.HANDLE, ctypes.c_void_p]
+            kernel32.CancelIoEx.restype = wintypes.BOOL
             qd = self.qd
             free_q = list(range(qd - 1, -1, -1))
             next_i = 0
             m_tot = len(miss_slots)
             inflight = 0
-            completed = 0
+            first_err = 0
+            cancelled = False
             br = wintypes.DWORD(0)
             bytes_x = wintypes.DWORD(0)
             comp_key = ctypes.c_void_p(0)
             ov_ptr = ctypes.POINTER(OVERLAPPED)()
 
-            while completed < m_tot:
-                while inflight < qd and next_i < m_tot:
+            def _cancel():
+                nonlocal cancelled
+                if not cancelled and inflight > 0:
+                    kernel32.CancelIoEx(self.h, None)
+                    cancelled = True
+
+            while True:
+                while inflight < qd and next_i < m_tot and first_err == 0:
                     qi = free_q.pop()
                     dst_slot, pid = miss_slots[next_i]
                     next_i += 1
@@ -215,20 +224,43 @@ class FastDoubleBufferedNVMeReader:
                     if not ok:
                         err = ctypes.get_last_error()
                         if err != ERROR_IO_PENDING:
-                            raise OSError(err, f"ReadFile failed for page {pid}")
+                            first_err = err
+                            free_q.append(qi)
+                            _cancel()
+                            break
                     inflight += 1
 
+                if inflight == 0:
+                    break
+
+                wait_ms = 0xFFFFFFFF if cancelled else 30000
                 ok = kernel32.GetQueuedCompletionStatus(
                     self.iocp, ctypes.byref(bytes_x), ctypes.byref(comp_key),
-                    ctypes.byref(ov_ptr), 30000,
+                    ctypes.byref(ov_ptr), wait_ms,
                 )
                 if not ok:
-                    raise OSError(ctypes.get_last_error(), "GetQueuedCompletionStatus failed")
-                assert bytes_x.value == PAGE_BYTES
-                qi = self._ov_to_q[ctypes.addressof(ov_ptr.contents)]
-                free_q.append(qi)
-                inflight -= 1
-                completed += 1
+                    err = ctypes.get_last_error()
+                    if first_err == 0:
+                        first_err = err
+                    if not ov_ptr:
+                        _cancel()
+                        continue
+                    qi = self._ov_to_q[ctypes.addressof(ov_ptr.contents)]
+                    free_q.append(qi)
+                    inflight -= 1
+                    _cancel()
+                    continue
+                if ov_ptr:
+                    qi = self._ov_to_q[ctypes.addressof(ov_ptr.contents)]
+                    free_q.append(qi)
+                    inflight -= 1
+                if bytes_x.value != PAGE_BYTES:
+                    if first_err == 0:
+                        first_err = 38
+                    _cancel()
+
+            if first_err != 0:
+                raise OSError(first_err, "Phase3 IOCP read failed")
 
             # Populate RAM LRU pool with freshly read cold superblocks (if enabled!)
             if self.ram_lru_pages > 0:
@@ -519,7 +551,8 @@ def fast_batched_nvme_attention(
 
     P = wht_q.shape[1]
     keep_frac = _P3_STATE["keep_frac"]
-    k_pages = P if keep_frac >= 0.999 else max(2, int(round(P * keep_frac)))
+    # K05: Always clamp k_pages <= P (handles 1-page prompts 161..288 cleanly!)
+    k_pages = P if keep_frac >= 0.999 else min(P, max(1, int(round(P * keep_frac))))
 
     # 2. Vectorized 8-head Wave Scan on GPU -> sort per head -> globally LBA-sorted [Hkv, k_pages]!
     qh = fwht_128(qf)
@@ -564,6 +597,7 @@ def fast_batched_nvme_attention(
         # Multi-chunk fallback for full 100% NVMe baseline (1 head per chunk)
         for h_i in range(Hkv):
             h_pids = [starts[h_i] + lp for lp in sel_cpu[h_i]]
+            last_global_pid = starts[h_i] + last_local
             for off in range(0, len(h_pids), reader.max_pages):
                 sub = h_pids[off:off + reader.max_pages]
                 gpu_u8, nb, bank_id = reader.fetch_exact_order_to_gpu(sub)
@@ -572,6 +606,11 @@ def fast_batched_nvme_attention(
                 k_c = kv[:, 0].reshape(-1, D).float()
                 v_c = kv[:, 1].reshape(-1, D).float()
                 lg = qf[h_i] @ k_c.T
+                # K04: Mask zero-padded tail slots in EVERY chunk that includes the partial final page!
+                if tail_valid < TOKS_PER_PAGE:
+                    for j_sub, gpid in enumerate(sub):
+                        if gpid == last_global_pid:
+                            lg[:, j_sub * TOKS_PER_PAGE + tail_valid:] = -1e9
                 mb = lg.max(dim=-1).values
                 mn = torch.maximum(m_cur[h_i], mb)
                 al = torch.exp(m_cur[h_i] - mn)

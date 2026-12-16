@@ -1,0 +1,945 @@
+{
+  "utc": "2026-12-16T19:33:55Z",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.13.12",
+  "torch": "2.12.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "io_benchmark": {
+    "file_mib": 512,
+    "qd": 64,
+    "repeats": 10,
+    "writer_direct_io": true,
+    "rows": [
+      {
+        "workload": "16 KiB x 8",
+        "page_bytes": 16384,
+        "count": 8,
+        "payload_mb": 0.131,
+        "repeats": 10,
+        "backends": {
+          "native": {
+            "backend": "win32_native_iocp",
+            "direct_io": true,
+            "median_ms": 0.189,
+            "p25_ms": 0.1625,
+            "p75_ms": 0.2169,
+            "median_mb_s": 693.5,
+            "raw_ms": [
+              0.2169,
+              0.165,
+              0.2689,
+              0.1625,
+              0.1566,
+              0.1575,
+              0.2195,
+              0.1975,
+              0.1805,
+              0.2039
+            ]
+          },
+          "fallback": {
+            "backend": "win32_python_iocp",
+            "direct_io": true,
+            "median_ms": 0.2156,
+            "p25_ms": 0.2081,
+            "p75_ms": 0.2411,
+            "median_mb_s": 607.9,
+            "raw_ms": [
+              0.2668,
+              0.2211,
+              0.2785,
+              0.2081,
+              0.1743,
+              0.2158,
+              0.2411,
+              0.2089,
+              0.1766,
+              0.2154
+            ]
+          }
+        }
+      },
+      {
+        "workload": "16 KiB x 128",
+        "page_bytes": 16384,
+        "count": 128,
+        "payload_mb": 2.097,
+        "repeats": 10,
+        "backends": {
+          "native": {
+            "backend": "win32_native_iocp",
+            "direct_io": true,
+            "median_ms": 1.2996,
+            "p25_ms": 1.2897,
+            "p75_ms": 1.3812,
+            "median_mb_s": 1613.7,
+            "raw_ms": [
+              1.2897,
+              1.2946,
+              1.4512,
+              1.2977,
+              1.241,
+              1.3486,
+              1.3015,
+              1.5998,
+              1.3812,
+              1.2104
+            ]
+          },
+          "fallback": {
+            "backend": "win32_python_iocp",
+            "direct_io": true,
+            "median_ms": 2.0543,
+            "p25_ms": 2.0287,
+            "p75_ms": 2.0692,
+            "median_mb_s": 1020.8,
+            "raw_ms": [
+              2.1482,
+              2.0248,
+              2.0691,
+              2.0382,
+              2.1658,
+              2.0692,
+              2.0582,
+              2.0287,
+              2.0505,
+              2.0215
+            ]
+          }
+        }
+      },
+      {
+        "workload": "64 KiB x 32",
+        "page_bytes": 65536,
+        "count": 32,
+        "payload_mb": 2.097,
+        "repeats": 10,
+        "backends": {
+          "native": {
+            "backend": "win32_native_iocp",
+            "direct_io": true,
+            "median_ms": 1.1355,
+            "p25_ms": 1.0464,
+            "p75_ms": 1.1888,
+            "median_mb_s": 1846.9,
+            "raw_ms": [
+              1.1888,
+              1.1546,
+              1.1164,
+              1.0362,
+              1.2337,
+              1.3258,
+              1.0464,
+              1.1627,
+              1.0145,
+              1.0955
+            ]
+          },
+          "fallback": {
+            "backend": "win32_python_iocp",
+            "direct_io": true,
+            "median_ms": 1.1286,
+            "p25_ms": 1.0699,
+            "p75_ms": 1.1959,
+            "median_mb_s": 1858.1,
+            "raw_ms": [
+              1.1959,
+              1.1366,
+              1.1207,
+              1.0237,
+              1.2358,
+              1.3372,
+              1.0813,
+              1.1642,
+              1.0354,
+              1.0699
+            ]
+          }
+        }
+      },
+      {
+        "workload": "64 KiB x 512",
+        "page_bytes": 65536,
+        "count": 512,
+        "payload_mb": 33.554,
+        "repeats": 10,
+        "backends": {
+          "native": {
+            "backend": "win32_native_iocp",
+            "direct_io": true,
+            "median_ms": 14.3756,
+            "p25_ms": 14.3137,
+            "p75_ms": 14.4901,
+            "median_mb_s": 2334.1,
+            "raw_ms": [
+              14.3137,
+              14.1082,
+              14.901,
+              14.1827,
+              14.4901,
+              14.4533,
+              14.7625,
+              14.3321,
+              14.4191,
+              14.3192
+            ]
+          },
+          "fallback": {
+            "backend": "win32_python_iocp",
+            "direct_io": true,
+            "median_ms": 14.3347,
+            "p25_ms": 14.2179,
+            "p75_ms": 14.5071,
+            "median_mb_s": 2340.8,
+            "raw_ms": [
+              14.5031,
+              14.0935,
+              14.8851,
+              14.1286,
+              14.5071,
+              14.288,
+              14.7929,
+              14.2251,
+              14.3814,
+              14.2179
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "llm_ablation": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dtype": "bfloat16",
+    "target_tokens": 15696,
+    "steps": 48,
+    "k_pages": 16,
+    "cold_budget_tokens": 2048,
+    "gpu_lru_mib": 112.0,
+    "reader_backend": "win32_native_iocp",
+    "reader_direct_io": true,
+    "writer_direct_io": true,
+    "parity_checks": [
+      {
+        "task": "niah_single",
+        "seed": 0,
+        "layout": "kmeans64k",
+        "max_abs_logit_diff_lru_vs_cold0": 0.0
+      },
+      {
+        "task": "niah_multikey",
+        "seed": 0,
+        "layout": "kmeans64k",
+        "max_abs_logit_diff_lru_vs_cold0": 0.0
+      }
+    ],
+    "summary": {
+      "niah_single": {
+        "n_seeds": 6,
+        "chrono_decode_ms_mean": 81.24,
+        "chrono_decode_ms_std": 7.04,
+        "kmeans_decode_ms_mean": 74.12,
+        "kmeans_decode_ms_std": 7.52,
+        "chrono_ssd_mb_mean": 5.478,
+        "kmeans_ssd_mb_mean": 1.258,
+        "ssd_reduction_x": 4.35,
+        "chrono_lru_hit_mean": 88.44,
+        "kmeans_lru_hit_mean": 95.5,
+        "chrono_prefill_s_mean": 4.51,
+        "kmeans_prefill_s_mean": 5.134,
+        "kmeans_cluster_s_mean": 0.665,
+        "chrono_e2e_s_mean": 8.399,
+        "kmeans_e2e_s_mean": 8.689,
+        "breakeven_steps_vs_chrono": 87.6,
+        "chrono_ruler_score": "6/6",
+        "kmeans_ruler_score": "6/6"
+      },
+      "niah_multikey": {
+        "n_seeds": 6,
+        "chrono_decode_ms_mean": 75.58,
+        "chrono_decode_ms_std": 5.65,
+        "kmeans_decode_ms_mean": 72.08,
+        "kmeans_decode_ms_std": 6.15,
+        "chrono_ssd_mb_mean": 4.913,
+        "kmeans_ssd_mb_mean": 1.274,
+        "ssd_reduction_x": 3.86,
+        "chrono_lru_hit_mean": 89.41,
+        "kmeans_lru_hit_mean": 95.46,
+        "chrono_prefill_s_mean": 4.536,
+        "kmeans_prefill_s_mean": 5.219,
+        "kmeans_cluster_s_mean": 0.657,
+        "chrono_e2e_s_mean": 8.15,
+        "kmeans_e2e_s_mean": 8.679,
+        "breakeven_steps_vs_chrono": 195.2,
+        "chrono_ruler_score": "5/6",
+        "kmeans_ruler_score": "5/6"
+      }
+    },
+    "runs": [
+      {
+        "task": "niah_single",
+        "seed": 0,
+        "prompt_len": 13528,
+        "prompt_sha16": "58b19fbd4c8598b1",
+        "answer": "252954",
+        "order": [
+          "chrono64k",
+          "kmeans64k"
+        ],
+        "layouts": {
+          "chrono64k": {
+            "prefill_total_s": 4.7277,
+            "offload_write_s": 0.3454,
+            "cluster_s": 0.0,
+            "decode_total_s": 4.2311,
+            "end_to_end_s": 8.9588,
+            "steady_decode_ms": 87.723,
+            "steady_tok_s": 11.4,
+            "steady_ssd_mb_step": 5.776,
+            "lru_hit_pct": 87.93,
+            "peak_prefill_alloc_mib": 5887.9,
+            "peak_prefill_res_mib": 11426.0,
+            "peak_decode_alloc_mib": 3129.6,
+            "peak_decode_res_mib": 3338.0,
+            "hot_init_tokens": 216,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.84,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "252954  The special magic number for quartz-falc"
+          },
+          "kmeans64k": {
+            "prefill_total_s": 5.087,
+            "offload_write_s": 1.0561,
+            "cluster_s": 0.7311,
+            "decode_total_s": 3.1299,
+            "end_to_end_s": 8.2169,
+            "steady_decode_ms": 64.656,
+            "steady_tok_s": 15.47,
+            "steady_ssd_mb_step": 1.413,
+            "lru_hit_pct": 95.22,
+            "peak_prefill_alloc_mib": 6028.2,
+            "peak_prefill_res_mib": 11534.0,
+            "peak_decode_alloc_mib": 3129.6,
+            "peak_decode_res_mib": 3362.0,
+            "hot_init_tokens": 216,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.84,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "252954  The special magic number for quartz-falc"
+          }
+        },
+        "dense_ref_pass": true,
+        "dense_ref_preview": "252954  The special magic number for quartz-falc"
+      },
+      {
+        "task": "niah_single",
+        "seed": 1,
+        "prompt_len": 13509,
+        "prompt_sha16": "f381bbe9d1506abf",
+        "answer": "264630",
+        "order": [
+          "kmeans64k",
+          "chrono64k"
+        ],
+        "layouts": {
+          "kmeans64k": {
+            "prefill_total_s": 5.116,
+            "offload_write_s": 1.0786,
+            "cluster_s": 0.6323,
+            "decode_total_s": 3.2642,
+            "end_to_end_s": 8.3802,
+            "steady_decode_ms": 67.737,
+            "steady_tok_s": 14.76,
+            "steady_ssd_mb_step": 1.212,
+            "lru_hit_pct": 95.56,
+            "peak_prefill_alloc_mib": 6028.2,
+            "peak_prefill_res_mib": 11534.0,
+            "peak_decode_alloc_mib": 3129.1,
+            "peak_decode_res_mib": 3360.0,
+            "hot_init_tokens": 197,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.84,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "264630  The special magic number for obsidian-sa"
+          },
+          "chrono64k": {
+            "prefill_total_s": 4.5036,
+            "offload_write_s": 0.477,
+            "cluster_s": 0.0,
+            "decode_total_s": 4.019,
+            "end_to_end_s": 8.5226,
+            "steady_decode_ms": 84.819,
+            "steady_tok_s": 11.79,
+            "steady_ssd_mb_step": 5.236,
+            "lru_hit_pct": 88.88,
+            "peak_prefill_alloc_mib": 6000.6,
+            "peak_prefill_res_mib": 11534.0,
+            "peak_decode_alloc_mib": 3129.1,
+            "peak_decode_res_mib": 3346.0,
+            "hot_init_tokens": 197,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.84,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "264630  The special magic number for obsidian-sa"
+          }
+        }
+      },
+      {
+        "task": "niah_single",
+        "seed": 2,
+        "prompt_len": 13344,
+        "prompt_sha16": "64f018de3fc4ef62",
+        "answer": "897129",
+        "order": [
+          "chrono64k",
+          "kmeans64k"
+        ],
+        "layouts": {
+          "chrono64k": {
+            "prefill_total_s": 4.3629,
+            "offload_write_s": 0.3298,
+            "cluster_s": 0.0,
+            "decode_total_s": 3.3914,
+            "end_to_end_s": 7.7543,
+            "steady_decode_ms": 70.325,
+            "steady_tok_s": 14.22,
+            "steady_ssd_mb_step": 5.4,
+            "lru_hit_pct": 88.62,
+            "peak_prefill_alloc_mib": 6000.4,
+            "peak_prefill_res_mib": 11534.0,
+            "peak_decode_alloc_mib": 3128.3,
+            "peak_decode_res_mib": 3336.0,
+            "hot_init_tokens": 160,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.82,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "897129  The special magic number for obsidian-ce"
+          },
+          "kmeans64k": {
+            "prefill_total_s": 4.908,
+            "offload_write_s": 0.9703,
+            "cluster_s": 0.6378,
+            "decode_total_s": 3.9353,
+            "end_to_end_s": 8.8433,
+            "steady_decode_ms": 82.675,
+            "steady_tok_s": 12.1,
+            "steady_ssd_mb_step": 1.302,
+            "lru_hit_pct": 95.45,
+            "peak_prefill_alloc_mib": 6026.2,
+            "peak_prefill_res_mib": 11534.0,
+            "peak_decode_alloc_mib": 3127.6,
+            "peak_decode_res_mib": 3346.0,
+            "hot_init_tokens": 160,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.82,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "897129  The special magic number for obsidian-ce"
+          }
+        }
+      },
+      {
+        "task": "niah_single",
+        "seed": 3,
+        "prompt_len": 13407,
+        "prompt_sha16": "b912be48801c5443",
+        "answer": "705110",
+        "order": [
+          "kmeans64k",
+          "chrono64k"
+        ],
+        "layouts": {
+          "kmeans64k": {
+            "prefill_total_s": 5.1544,
+            "offload_write_s": 1.1616,
+            "cluster_s": 0.6578,
+            "decode_total_s": 3.844,
+            "end_to_end_s": 8.9984,
+            "steady_decode_ms": 80.489,
+            "steady_tok_s": 12.42,
+            "steady_ssd_mb_step": 1.136,
+            "lru_hit_pct": 95.64,
+            "peak_prefill_alloc_mib": 6027.5,
+            "peak_prefill_res_mib": 11534.0,
+            "peak_decode_alloc_mib": 3130.1,
+            "peak_decode_res_mib": 3360.0,
+            "hot_init_tokens": 223,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.82,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "705110  The special magic number for garnet-ospr"
+          },
+          "chrono64k": {
+            "prefill_total_s": 4.3894,
+            "offload_write_s": 0.411,
+            "cluster_s": 0.0,
+            "decode_total_s": 3.59,
+            "end_to_end_s": 7.9794,
+            "steady_decode_ms": 74.844,
+            "steady_tok_s": 13.36,
+            "steady_ssd_mb_step": 5.499,
+            "lru_hit_pct": 88.35,
+            "peak_prefill_alloc_mib": 6001.1,
+            "peak_prefill_res_mib": 11536.0,
+            "peak_decode_alloc_mib": 3130.1,
+            "peak_decode_res_mib": 3336.0,
+            "hot_init_tokens": 223,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.82,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "705110  The special magic number for garnet-ospr"
+          }
+        }
+      },
+      {
+        "task": "niah_single",
+        "seed": 4,
+        "prompt_len": 13290,
+        "prompt_sha16": "c36bc1b8ea1c1926",
+        "answer": "773552",
+        "order": [
+          "chrono64k",
+          "kmeans64k"
+        ],
+        "layouts": {
+          "chrono64k": {
+            "prefill_total_s": 4.4459,
+            "offload_write_s": 0.3997,
+            "cluster_s": 0.0,
+            "decode_total_s": 3.9641,
+            "end_to_end_s": 8.41,
+            "steady_decode_ms": 83.081,
+            "steady_tok_s": 12.04,
+            "steady_ssd_mb_step": 5.565,
+            "lru_hit_pct": 88.35,
+            "peak_prefill_alloc_mib": 6000.2,
+            "peak_prefill_res_mib": 11536.0,
+            "peak_decode_alloc_mib": 3130.6,
+            "peak_decode_res_mib": 3338.0,
+            "hot_init_tokens": 234,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.79,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "773552  The special magic number for vermilion-c"
+          },
+          "kmeans64k": {
+            "prefill_total_s": 4.9919,
+            "offload_write_s": 1.0597,
+            "cluster_s": 0.6373,
+            "decode_total_s": 3.7721,
+            "end_to_end_s": 8.764,
+            "steady_decode_ms": 78.953,
+            "steady_tok_s": 12.67,
+            "steady_ssd_mb_step": 1.317,
+            "lru_hit_pct": 95.46,
+            "peak_prefill_alloc_mib": 6026.0,
+            "peak_prefill_res_mib": 11536.0,
+            "peak_decode_alloc_mib": 3130.6,
+            "peak_decode_res_mib": 3360.0,
+            "hot_init_tokens": 234,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.79,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "773552  The special magic number for vermilion-c"
+          }
+        }
+      },
+      {
+        "task": "niah_single",
+        "seed": 5,
+        "prompt_len": 13472,
+        "prompt_sha16": "0e06b793ac3e251b",
+        "answer": "964465",
+        "order": [
+          "kmeans64k",
+          "chrono64k"
+        ],
+        "layouts": {
+          "kmeans64k": {
+            "prefill_total_s": 5.5475,
+            "offload_write_s": 1.0677,
+            "cluster_s": 0.6951,
+            "decode_total_s": 3.3843,
+            "end_to_end_s": 8.9318,
+            "steady_decode_ms": 70.202,
+            "steady_tok_s": 14.24,
+            "steady_ssd_mb_step": 1.169,
+            "lru_hit_pct": 95.65,
+            "peak_prefill_alloc_mib": 6028.3,
+            "peak_prefill_res_mib": 11534.0,
+            "peak_decode_alloc_mib": 3127.6,
+            "peak_decode_res_mib": 3350.0,
+            "hot_init_tokens": 160,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.84,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "964465  The special magic number for kestrel-bas"
+          },
+          "chrono64k": {
+            "prefill_total_s": 4.6322,
+            "offload_write_s": 0.516,
+            "cluster_s": 0.0,
+            "decode_total_s": 4.1343,
+            "end_to_end_s": 8.7665,
+            "steady_decode_ms": 86.649,
+            "steady_tok_s": 11.54,
+            "steady_ssd_mb_step": 5.394,
+            "lru_hit_pct": 88.54,
+            "peak_prefill_alloc_mib": 5999.5,
+            "peak_prefill_res_mib": 11532.0,
+            "peak_decode_alloc_mib": 3126.8,
+            "peak_decode_res_mib": 3368.0,
+            "hot_init_tokens": 160,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.84,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "964465  The special magic number for kestrel-bas"
+          }
+        }
+      },
+      {
+        "task": "niah_multikey",
+        "seed": 0,
+        "prompt_len": 13148,
+        "prompt_sha16": "f5928f8439b129c0",
+        "answer": "480198",
+        "order": [
+          "chrono64k",
+          "kmeans64k"
+        ],
+        "layouts": {
+          "chrono64k": {
+            "prefill_total_s": 4.4702,
+            "offload_write_s": 0.3463,
+            "cluster_s": 0.0,
+            "decode_total_s": 3.7895,
+            "end_to_end_s": 8.2597,
+            "steady_decode_ms": 78.937,
+            "steady_tok_s": 12.67,
+            "steady_ssd_mb_step": 5.215,
+            "lru_hit_pct": 88.98,
+            "peak_prefill_alloc_mib": 5999.2,
+            "peak_prefill_res_mib": 11534.0,
+            "peak_decode_alloc_mib": 3130.4,
+            "peak_decode_res_mib": 3346.0,
+            "hot_init_tokens": 220,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.76,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "480198  What is the special magic number for gar"
+          },
+          "kmeans64k": {
+            "prefill_total_s": 5.1908,
+            "offload_write_s": 1.111,
+            "cluster_s": 0.6727,
+            "decode_total_s": 3.7295,
+            "end_to_end_s": 8.9203,
+            "steady_decode_ms": 78.045,
+            "steady_tok_s": 12.81,
+            "steady_ssd_mb_step": 1.292,
+            "lru_hit_pct": 95.49,
+            "peak_prefill_alloc_mib": 6026.5,
+            "peak_prefill_res_mib": 11534.0,
+            "peak_decode_alloc_mib": 3130.4,
+            "peak_decode_res_mib": 3358.0,
+            "hot_init_tokens": 220,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.76,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "480198  What is the special magic number for gar"
+          }
+        },
+        "dense_ref_pass": true,
+        "dense_ref_preview": "480198  What is the special magic number for gar"
+      },
+      {
+        "task": "niah_multikey",
+        "seed": 1,
+        "prompt_len": 13653,
+        "prompt_sha16": "60f3762fee3160c4",
+        "answer": "233082",
+        "order": [
+          "kmeans64k",
+          "chrono64k"
+        ],
+        "layouts": {
+          "kmeans64k": {
+            "prefill_total_s": 5.4998,
+            "offload_write_s": 1.0317,
+            "cluster_s": 0.6786,
+            "decode_total_s": 3.4507,
+            "end_to_end_s": 8.9505,
+            "steady_decode_ms": 70.876,
+            "steady_tok_s": 14.11,
+            "steady_ssd_mb_step": 1.394,
+            "lru_hit_pct": 95.26,
+            "peak_prefill_alloc_mib": 6029.9,
+            "peak_prefill_res_mib": 11534.0,
+            "peak_decode_alloc_mib": 3129.3,
+            "peak_decode_res_mib": 3366.0,
+            "hot_init_tokens": 213,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.87,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "233082  What is the special magic number for qua"
+          },
+          "chrono64k": {
+            "prefill_total_s": 4.6037,
+            "offload_write_s": 0.3552,
+            "cluster_s": 0.0,
+            "decode_total_s": 4.0416,
+            "end_to_end_s": 8.6453,
+            "steady_decode_ms": 84.902,
+            "steady_tok_s": 11.78,
+            "steady_ssd_mb_step": 5.359,
+            "lru_hit_pct": 88.64,
+            "peak_prefill_alloc_mib": 6001.2,
+            "peak_prefill_res_mib": 11534.0,
+            "peak_decode_alloc_mib": 3129.8,
+            "peak_decode_res_mib": 3352.0,
+            "hot_init_tokens": 213,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.87,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "233082  What is the special magic number for qua"
+          }
+        }
+      },
+      {
+        "task": "niah_multikey",
+        "seed": 2,
+        "prompt_len": 13403,
+        "prompt_sha16": "bf0852cb962428e1",
+        "answer": "544269",
+        "order": [
+          "chrono64k",
+          "kmeans64k"
+        ],
+        "layouts": {
+          "chrono64k": {
+            "prefill_total_s": 4.5802,
+            "offload_write_s": 0.4646,
+            "cluster_s": 0.0,
+            "decode_total_s": 3.5767,
+            "end_to_end_s": 8.1569,
+            "steady_decode_ms": 75.368,
+            "steady_tok_s": 13.27,
+            "steady_ssd_mb_step": 3.985,
+            "lru_hit_pct": 90.91,
+            "peak_prefill_alloc_mib": 6001.0,
+            "peak_prefill_res_mib": 11536.0,
+            "peak_decode_alloc_mib": 3130.0,
+            "peak_decode_res_mib": 3338.0,
+            "hot_init_tokens": 219,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.82,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "544269  The special magic number for kestrel-cyp"
+          },
+          "kmeans64k": {
+            "prefill_total_s": 5.2104,
+            "offload_write_s": 1.1397,
+            "cluster_s": 0.6455,
+            "decode_total_s": 3.8049,
+            "end_to_end_s": 9.0153,
+            "steady_decode_ms": 80.444,
+            "steady_tok_s": 12.43,
+            "steady_ssd_mb_step": 1.225,
+            "lru_hit_pct": 95.53,
+            "peak_prefill_alloc_mib": 6027.6,
+            "peak_prefill_res_mib": 11534.0,
+            "peak_decode_alloc_mib": 3130.0,
+            "peak_decode_res_mib": 3362.0,
+            "hot_init_tokens": 219,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.82,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "544269  The special magic number for kestrel-cyp"
+          }
+        }
+      },
+      {
+        "task": "niah_multikey",
+        "seed": 3,
+        "prompt_len": 13261,
+        "prompt_sha16": "046bcd3defacff46",
+        "answer": "502084",
+        "order": [
+          "kmeans64k",
+          "chrono64k"
+        ],
+        "layouts": {
+          "kmeans64k": {
+            "prefill_total_s": 5.0578,
+            "offload_write_s": 0.9963,
+            "cluster_s": 0.6409,
+            "decode_total_s": 3.1798,
+            "end_to_end_s": 8.2376,
+            "steady_decode_ms": 65.734,
+            "steady_tok_s": 15.21,
+            "steady_ssd_mb_step": 1.302,
+            "lru_hit_pct": 95.45,
+            "peak_prefill_alloc_mib": 6025.5,
+            "peak_prefill_res_mib": 11538.0,
+            "peak_decode_alloc_mib": 3129.4,
+            "peak_decode_res_mib": 3364.0,
+            "hot_init_tokens": 205,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.79,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "502084  What is the special magic number for osp"
+          },
+          "chrono64k": {
+            "prefill_total_s": 4.577,
+            "offload_write_s": 0.55,
+            "cluster_s": 0.0,
+            "decode_total_s": 3.3998,
+            "end_to_end_s": 7.9768,
+            "steady_decode_ms": 70.556,
+            "steady_tok_s": 14.17,
+            "steady_ssd_mb_step": 4.834,
+            "lru_hit_pct": 89.59,
+            "peak_prefill_alloc_mib": 5999.3,
+            "peak_prefill_res_mib": 11536.0,
+            "peak_decode_alloc_mib": 3129.4,
+            "peak_decode_res_mib": 3336.0,
+            "hot_init_tokens": 205,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.79,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "502084  What is the special magic number for osp"
+          }
+        }
+      },
+      {
+        "task": "niah_multikey",
+        "seed": 4,
+        "prompt_len": 13353,
+        "prompt_sha16": "578419772c5ca03f",
+        "answer": "940207",
+        "order": [
+          "chrono64k",
+          "kmeans64k"
+        ],
+        "layouts": {
+          "chrono64k": {
+            "prefill_total_s": 4.4429,
+            "offload_write_s": 0.353,
+            "cluster_s": 0.0,
+            "decode_total_s": 3.3254,
+            "end_to_end_s": 7.7683,
+            "steady_decode_ms": 69.814,
+            "steady_tok_s": 14.32,
+            "steady_ssd_mb_step": 4.403,
+            "lru_hit_pct": 90.22,
+            "peak_prefill_alloc_mib": 6000.5,
+            "peak_prefill_res_mib": 11534.0,
+            "peak_decode_alloc_mib": 3127.9,
+            "peak_decode_res_mib": 3336.0,
+            "hot_init_tokens": 169,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.82,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": false,
+            "output_preview": "804953  The special magic number for saffron-jas"
+          },
+          "kmeans64k": {
+            "prefill_total_s": 5.1925,
+            "offload_write_s": 1.1491,
+            "cluster_s": 0.6392,
+            "decode_total_s": 3.1692,
+            "end_to_end_s": 8.3617,
+            "steady_decode_ms": 65.614,
+            "steady_tok_s": 15.24,
+            "steady_ssd_mb_step": 1.175,
+            "lru_hit_pct": 95.56,
+            "peak_prefill_alloc_mib": 6026.4,
+            "peak_prefill_res_mib": 11534.0,
+            "peak_decode_alloc_mib": 3127.9,
+            "peak_decode_res_mib": 3346.0,
+            "hot_init_tokens": 169,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.82,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": false,
+            "output_preview": "804953  The special magic number for saffron-jas"
+          }
+        }
+      },
+      {
+        "task": "niah_multikey",
+        "seed": 5,
+        "prompt_len": 13596,
+        "prompt_sha16": "eb9c82735a54e809",
+        "answer": "462759",
+        "order": [
+          "kmeans64k",
+          "chrono64k"
+        ],
+        "layouts": {
+          "kmeans64k": {
+            "prefill_total_s": 5.1654,
+            "offload_write_s": 1.0136,
+            "cluster_s": 0.6672,
+            "decode_total_s": 3.4256,
+            "end_to_end_s": 8.591,
+            "steady_decode_ms": 71.756,
+            "steady_tok_s": 13.94,
+            "steady_ssd_mb_step": 1.258,
+            "lru_hit_pct": 95.47,
+            "peak_prefill_alloc_mib": 6027.7,
+            "peak_prefill_res_mib": 11532.0,
+            "peak_decode_alloc_mib": 3127.5,
+            "peak_decode_res_mib": 3362.0,
+            "hot_init_tokens": 156,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.87,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "462759  What is the special magic number for bas"
+          },
+          "chrono64k": {
+            "prefill_total_s": 4.5428,
+            "offload_write_s": 0.3419,
+            "cluster_s": 0.0,
+            "decode_total_s": 3.5478,
+            "end_to_end_s": 8.0906,
+            "steady_decode_ms": 73.893,
+            "steady_tok_s": 13.53,
+            "steady_ssd_mb_step": 5.681,
+            "lru_hit_pct": 88.11,
+            "peak_prefill_alloc_mib": 5999.6,
+            "peak_prefill_res_mib": 11530.0,
+            "peak_decode_alloc_mib": 3127.5,
+            "peak_decode_res_mib": 3350.0,
+            "hot_init_tokens": 156,
+            "cold_budget_tokens": 2048,
+            "index_mib": 2.87,
+            "gpu_pool_mib": 112.0,
+            "ruler_pass": true,
+            "output_preview": "462759  What is the special magic number for gar"
+          }
+        }
+      }
+    ]
+  }
+}
